@@ -238,8 +238,9 @@
   }
   function gust(u) { return u <= 0 || u >= 1 ? 0 : Math.sin(PI * u) * (1 + 0.28 * Math.sin(2 * PI * 2.2 * u)); }
   function drawBR(t) {
-    var br = G.BR, c = S[2].cues[2], p = (t - c.t0) / (c.t1 - c.t0), i;
-    var op = p <= 0 || p >= 1 ? 0 : ss(0, 0.12, p) * (1 - ss(0.9, 1, p));
+    var br = G.BR, c = S[2].cues[2], n = S[2].cues[3], i;
+    var b0 = c.t0 - 0.28, b1 = n.t0 + 0.4, p = (t - b0) / (b1 - b0);   // 从句前的静音里进来，停够一拍，下一句开口时才叠回去
+    var op = p <= 0 || p >= 1 ? 0 : ss(0, 0.12, p) * (1 - ss(0.87, 1, p));
     show(br.g, op); if (op <= 0) return;
     var B = window.BRIDGE, k = lerp(1, 1.055, ss(0.08, 0.78, p)), cx = 960, cy = 1080 * 0.2;
     tf(br.cam, 'translate(' + cx + ',' + cy + ') scale(' + f1(k * 10000) / 10000 + ') translate(' + (-cx) + ',' + (-cy) + ')');
