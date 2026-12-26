@@ -218,7 +218,7 @@
     br.px = el('g', { transform: 'scale(' + (1920 / B.w) + ')' }, br.cam);   // 以下都是原图像素坐标
     el('image', { href: 'img/bridge.png', width: B.w, height: B.h, preserveAspectRatio: 'none' }, br.px);
     br.water = [];
-    for (i = 0; i < B.water.length; i += 5) {
+    for (i = 0; i < B.water.length; i += 2) {
       var w = B.water[i], cp = el('clipPath', { id: 'cpW' + i }, df);
       el('rect', { x: w[0], y: w[1], width: w[2], height: w[3] }, cp);
       var g = el('g', { 'clip-path': 'url(#cpW' + i + ')' }, br.px);
@@ -226,6 +226,15 @@
       var dim = el('rect', { x: w[0], y: w[1], width: w[2], height: w[3], fill: '#182846', opacity: 0 }, g);
       br.water.push({ im: im, dim: dim, ph: i * 1.37 });
     }
+    // 前景两角的芒草：同一张原画的副本，绕画面底边轻轻斜过去；用圆形渐变蒙版收边，不碰桥和人
+    br.grass = [[0, 330, 0], [B.w, 400, 1.3]].map(function (c, j) {
+      var rg = el('radialGradient', { id: 'gGr' + j, gradientUnits: 'userSpaceOnUse', cx: c[0], cy: B.h, r: c[1] }, df);
+      el('stop', { offset: 0, 'stop-color': '#fff' }, rg); el('stop', { offset: 0.5, 'stop-color': '#fff' }, rg); el('stop', { offset: 1, 'stop-color': '#000' }, rg);
+      var mk = el('mask', { id: 'mGr' + j, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: B.w, height: B.h }, df);
+      el('circle', { cx: c[0], cy: B.h, r: c[1], fill: 'url(#gGr' + j + ')' }, mk);
+      var g = el('g', { mask: 'url(#mGr' + j + ')' }, br.px);
+      var im = el('image', { href: 'img/bridge.png', width: B.w, height: B.h, preserveAspectRatio: 'none' }, g); im._ph = c[2]; return im;
+    });
     br.pc = B.pieces.map(function (p) {
       var e = el('image', { href: p.src, x: p.x, y: p.y, width: p.w, height: p.h }, br.px); e._p = p; return e;
     });
@@ -236,28 +245,32 @@
     br.len = br.arc.getTotalLength();
     (new Image()).src = 'img/bridge.png';
   }
-  function gust(u) { return u <= 0 || u >= 1 ? 0 : Math.sin(PI * u) * (1 + 0.28 * Math.sin(2 * PI * 2.2 * u)); }
+  function gust(u) { return u <= 0 || u >= 1 ? 0 : Math.sin(PI * u) * (0.72 + 0.28 * Math.sin(2 * PI * 2.6 * u - 1)); }
   function drawBR(t) {
     var br = G.BR, c = S[2].cues[2], n = S[2].cues[3], i;
     var b0 = c.t0 - 0.28, b1 = n.t0 + 0.4, p = (t - b0) / (b1 - b0);   // 从句前的静音里进来，停够一拍，下一句开口时才叠回去
     var op = p <= 0 || p >= 1 ? 0 : ss(0, 0.12, p) * (1 - ss(0.87, 1, p));
     show(br.g, op); if (op <= 0) return;
-    var B = window.BRIDGE, k = lerp(1, 1.055, ss(0.08, 0.78, p)), cx = 960, cy = 1080 * 0.2;
+    var B = window.BRIDGE, k = lerp(1, 1.10, ss(0.06, 0.8, p)), cx = 960, cy = 1080 * 0.2;
     tf(br.cam, 'translate(' + cx + ',' + cy + ') scale(' + f1(k * 10000) / 10000 + ') translate(' + (-cx) + ',' + (-cy) + ')');
     for (i = 0; i < br.water.length; i++) {
       var w = br.water[i];
-      tf(w.im, 'translate(' + f1(Math.sin(t * 1.7 + w.ph) * 16) / 10 + ',0)');
-      w.dim.setAttribute('opacity', f1((0.5 + 0.5 * Math.sin(t * 2.6 + w.ph * 1.9)) * 3.4) / 10);
+      tf(w.im, 'translate(' + f1(Math.sin(t * 2.1 + w.ph) * 38) / 10 + ',0)');
+      w.dim.setAttribute('opacity', f1((0.5 + 0.5 * Math.sin(t * 3.1 + w.ph * 1.9)) * 6.2) / 10);
     }
     for (i = 0; i < br.pc.length; i++) {
       var e = br.pc[i], q = e._p, a;
-      if (q.kind === 'f') a = 4.4 * (1 - q.k * 0.22) * gust((p - 0.20 - q.k * 0.03) / 0.42);       // 流苏先动，末端约 3–5 像素
-      else a = 3.2 * gust((p - 0.27 - q.k * 0.03) / 0.38);                                          // 发梢跟上，约 1–2 像素
+      if (q.kind === 'f') a = 12 * (1 - q.k * 0.2) * gust((p - 0.18 - q.k * 0.03) / 0.5);       // 流苏先动，末端约 3–5 像素
+      else a = 9 * gust((p - 0.24) / 0.46);                                          // 发梢跟上，约 1–2 像素
       tf(e, 'rotate(' + f1(a * 100) / 100 + ' ' + q.px + ' ' + q.py + ')');
     }
-    var gp = br.arc.getPointAtLength(br.len * lerp(0.3, 0.52, ss(0, 1, p)));
+    for (i = 0; i < br.grass.length; i++) {
+      var ga = 0.9 * Math.sin(t * 1.5 + br.grass[i]._ph) + 3.2 * gust((p - 0.12 - i * -0.05) / 0.6);
+      tf(br.grass[i], 'translate(0,' + B.h + ') skewX(' + f1(ga * 100) / 100 + ') translate(0,' + (-B.h) + ')');
+    }
+    var gp = br.arc.getPointAtLength(br.len * lerp(0.2, 0.62, ss(0, 1, p)));
     tf(br.glint, 'translate(' + f1(gp.x) + ',' + f1(gp.y) + ')');
-    show(br.glint, 0.5 * ss(0.1, 0.3, p) * (1 - ss(0.72, 0.9, p)));
+    show(br.glint, 0.9 * ss(0.1, 0.3, p) * (1 - ss(0.72, 0.9, p)));
   }
 
   /* ================= C · 星图纸 ================= */
