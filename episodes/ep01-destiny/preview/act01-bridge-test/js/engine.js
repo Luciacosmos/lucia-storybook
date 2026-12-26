@@ -146,7 +146,7 @@
     function setPlay(on) {
       playing = on; pp.textContent = on ? '暂停' : '播放'; big.style.display = on ? 'none' : '';
       if (au) { if (on) { var pr = au.play(); if (pr && pr.catch) pr.catch(function () { }); } else au.pause(); }
-      last = performance.now();
+      last = performance.now(); if (cine()) wake();
     }
     function go(x) { t = SB.clamp(x, 0, TL.dur); if (au) { try { au.currentTime = Math.min(t, (au.duration || TL.dur) - 0.05); } catch (e) { } } paint(); }
     function toggle() { if (!playing && t >= TL.dur - 0.05) go(0); setPlay(!playing); }
@@ -158,22 +158,36 @@
       }
       last = now; requestAnimationFrame(loop);
     }
-    pp.onclick = toggle; big.onclick = toggle; svg.onclick = toggle;
+    pp.onclick = toggle; big.onclick = toggle;
+    svg.onclick = function () { if (cine() && root.classList.contains('hidebar')) { wake(); return; } toggle(); wake(); };
     $('re').onclick = function () { go(0); setPlay(true); };
     seek.oninput = function () { dragging = true; go(seek.value / 1000 * TL.dur); };
     seek.onchange = function () { dragging = false; };
-    $('fs').onclick = function () {
+    /* 横屏观看（见 player.css 的 html.cine）：能真全屏、能锁横屏的浏览器就用；不能的（iPhone）靠样式自己转过来 */
+    var root = document.documentElement, fsb = $('fs'), hideT = 0;
+    function cine() { return root.classList.contains('cine'); }
+    function wake() { root.classList.remove('hidebar'); clearTimeout(hideT); if (cine()) hideT = setTimeout(function () { if (cine() && playing && !dragging) root.classList.add('hidebar'); else wake(); }, 2800); }
+    function setCine(on) {
+      root.classList.toggle('cine', on); root.classList.remove('hidebar'); fsb.textContent = on ? '退出' : '横屏';
       var w = $('wrap');
-      if (document.fullscreenElement) document.exitFullscreen();
-      else if (w.requestFullscreen) w.requestFullscreen();
-      else if (w.webkitRequestFullscreen) w.webkitRequestFullscreen();
-    };
+      try {
+        if (on) {
+          var pr = w.requestFullscreen ? w.requestFullscreen() : (w.webkitRequestFullscreen ? w.webkitRequestFullscreen() : null);
+          if (pr && pr.then) pr.then(function () { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () { }); }).catch(function () { });
+        } else if (document.fullscreenElement) document.exitFullscreen();
+      } catch (e) { }
+      fit(); wake();
+    }
+    fsb.onclick = function () { setCine(!cine()); };
+    document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && cine()) setCine(false); });
+    $('bar').addEventListener('pointerdown', wake); $('bar').addEventListener('input', wake);
+    if (/[?&]cine=1/.test(location.search)) { root.classList.add('cine'); fsb.textContent = '退出'; }
     document.addEventListener('keydown', function (e) {
       if (e.code === 'Space') { e.preventDefault(); toggle(); }
       if (e.code === 'ArrowRight') go(t + 5);
       if (e.code === 'ArrowLeft') go(t - 5);
     });
-    function fit() { sub.style.fontSize = Math.max(13, box.clientWidth * 0.0265) + 'px'; }
+    function fit() { sub.style.fontSize = Math.max(15, box.clientWidth * 0.033) + 'px'; }   // 字幕按手机横屏看得清来定
     window.addEventListener('resize', fit); fit();
     window.__seek = go;
     if (au && t > 0) au.addEventListener('loadedmetadata', function () { try { au.currentTime = t; } catch (e) { } });

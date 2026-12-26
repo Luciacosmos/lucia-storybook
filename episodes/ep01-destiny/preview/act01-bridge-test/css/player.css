@@ -14,10 +14,20 @@ body { font-family: "SBKai", "Kaiti SC", "STKaiti", "KaiTi", serif; -webkit-text
 #seek { flex: 1; min-width: 60px; height: 28px; accent-color: #d9a94a; }
 #tm { font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; font-family: system-ui, sans-serif; color: #b9ad92; }
 #note { font-size: 13px; color: #8f876f; margin: 8px 2px 0; line-height: 1.6; }
-#wrap:fullscreen { max-width: none; padding: 0; background: #000; display: flex; flex-direction: column; justify-content: center; }
-#wrap:fullscreen #stagebox { border-radius: 0; max-height: calc(100vh - 60px); margin: 0 auto; width: min(100vw, calc((100vh - 60px) * 16 / 9)); }
-#wrap:fullscreen #note { display: none; }
-#wrap:fullscreen #bar { padding: 8px 12px; }
+/* 横屏观看：画面铺满屏幕；手机竖着拿时整体转 90°（iPhone 的网页没有全屏接口，所以自己转）；控制条浮在底下，几秒后自己藏起来 */
+html.cine, html.cine body { overflow: hidden; height: 100%; overscroll-behavior: none; }
+html.cine #wrap { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; margin: 0; padding: 0; background: #000; z-index: 10; }
+html.cine #stagebox { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 0; box-shadow: none; width: min(100vw, 177.78vh); width: min(100vw, 177.78dvh); }
+@media (orientation: portrait) {
+  html.cine #wrap { width: 100vh; width: 100dvh; height: 100vw; transform-origin: 0 0; transform: rotate(90deg) translateY(-100%); }
+  html.cine #stagebox { width: min(100vh, 177.78vw); width: min(100dvh, 177.78vw); }
+}
+html.cine #note { display: none; }
+html.cine #bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 18px 12px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.78)); transition: opacity .35s; }
+html.cine.hidebar #bar { opacity: 0; pointer-events: none; }
+html.cine.hidebar #stage { cursor: none; }
+html.cine #sub { transition: bottom .3s; }
+html.cine:not(.hidebar) #sub { bottom: 17%; }
 @media (max-width: 600px) {
   #wrap { padding: 0 0 16px; }
   #stagebox { border-radius: 0; }

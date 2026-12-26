@@ -61,7 +61,7 @@
     a.len = a.arc.getTotalLength();
     a.black = el('rect', { width: 1920, height: 1080, fill: '#000' }, a.g);
     a.title = el('g', {}, a.g);
-    el('text', { x: 150, y: 250, 'font-size': 34, fill: '#e9d7a6', 'letter-spacing': 6, text: '占星世界观 · 第一集' }, a.title);
+    el('text', { x: 150, y: 250, 'font-size': 44, fill: '#e9d7a6', 'letter-spacing': 6, text: '占星世界观 · 第一集' }, a.title);
     el('text', { x: 146, y: 348, 'font-size': 76, fill: '#f6e6b8', 'letter-spacing': 4, text: '命运真的可以' }, a.title);
     el('text', { x: 146, y: 452, 'font-size': 76, fill: '#f6e6b8', 'letter-spacing': 4, text: '被计算和预测吗？' }, a.title);
   }
@@ -330,7 +330,7 @@
     c.t10 = tag('十年后', 230); c.t20 = tag('二十年后', 290);
     c.note = el('g', { transform: 'translate(1640,905)' }, c.lab);
     el('rect', { x: -66, y: -34, width: 132, height: 60, rx: 5, fill: '#f4e7c6', 'fill-opacity': 0.9, stroke: '#b9a57a' }, c.note);
-    el('text', { x: 0, y: 8, 'text-anchor': 'middle', 'font-size': 34, fill: SB.SEPIA, 'letter-spacing': 6, text: '示意' }, c.note);
+    el('text', { x: 0, y: 11, 'text-anchor': 'middle', 'font-size': 44, fill: SB.SEPIA, 'letter-spacing': 6, text: '示意' }, c.note);
     // 画面 06：圆周的一段铺平成一行日期格
     c.strip = el('g', {}, c.g);
     c.top = el('polyline', { fill: 'none', stroke: SB.INK, 'stroke-width': 3 * 2.2, 'stroke-linecap': 'round' }, c.strip);
