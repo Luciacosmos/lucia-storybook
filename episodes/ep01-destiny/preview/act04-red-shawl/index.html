@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第四幕 · 混沌</title>
+<style>body{background:#081626;color:#efd8ab;margin:0;display:grid;place-items:center;min-height:100vh;font-family:serif}main{width:min(100%,145vh)}canvas{display:block;width:100%}nav{display:flex;gap:.6rem;align-items:center;padding:10px}button,select{background:#132a40;color:inherit;border:1px solid #927651;padding:.45em}input{min-width:40px;flex:1;accent-color:#e7b767}output{font-variant-numeric:tabular-nums}</style>
+<main><canvas width="1280" height="720"></canvas><nav><button disabled id="play">载入</button><input id="bar" type="range" min="0" step=".01" value="0"><output></output><button id="sub">字幕开</button><select><option value="0">开场</option><option value="7">曲线</option><option value="10">双摆</option><option value="19">风雨</option><option value="25">出门</option><option value="27">荐书</option><option value="31">涟漪</option></select></nav></main>
+<script src="physics.js"></script><script src="timing.js"></script><script src="scene.js"></script>
+<script>
+const q=s=>document.querySelector(s),c=q('canvas').getContext('2d'),art={},bar=q('input'),play=q('#play')
+let t=0,on=false,sub=true,last
+bar.max=timing.duration
+function paint(){render(c,art,t,sub);bar.value=t;q('output').value=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function tick(now){if(!on)return;t=Math.min(timing.duration,t+(now-last)/1000);last=now;paint();if(t>=timing.duration){on=false;play.textContent='重播'}else requestAnimationFrame(tick)}
+Promise.all('01 02 03 05 06 08 08a 09 10 11a 11b 12 13 14'.split(' ').map(id=>{let img=art[id]=new Image();img.src='../../images/act04-red-shawl/'+id+'.png';return img.decode()})).then(()=>{
+paint();play.disabled=false;play.textContent='播放'
+play.onclick=()=>{if(t>=timing.duration)t=0;on=!on;play.textContent=on?'暂停':'播放';last=performance.now();if(on)requestAnimationFrame(tick)}
+bar.oninput=()=>{t=+bar.value;paint()}
+q('select').onchange=e=>{t=S[+e.target.value];paint()}
+q('#sub').onclick=e=>{sub=!sub;e.target.textContent=sub?'字幕开':'字幕关';paint()}
+}).catch(()=>play.textContent='请先解压完整目录')
+</script></html>
