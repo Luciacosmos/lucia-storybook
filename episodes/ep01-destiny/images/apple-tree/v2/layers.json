@@ -1,0 +1,167 @@
+{
+  "width": 1672,
+  "height": 941,
+  "origin": "top-left",
+  "layers": [
+    {
+      "file": "base.png"
+    },
+    {
+      "file": "moon.png",
+      "pivot": [
+        1242,
+        299
+      ],
+      "boundsInclusive": [
+        1127,
+        184,
+        1357,
+        414
+      ]
+    },
+    {
+      "file": "stars.png",
+      "pivot": [
+        0,
+        0
+      ],
+      "boundsInclusive": [
+        322,
+        227,
+        1082,
+        467
+      ]
+    },
+    {
+      "file": "reflections.png",
+      "pivot": [
+        0,
+        0
+      ],
+      "boundsInclusive": [
+        375,
+        779,
+        1178,
+        917
+      ]
+    },
+    {
+      "file": "crown-center.png",
+      "pivot": [
+        931,
+        151
+      ],
+      "boundsInclusive": [
+        916,
+        152,
+        1005,
+        254
+      ]
+    },
+    {
+      "file": "crown-right.png",
+      "pivot": [
+        1530,
+        151
+      ],
+      "boundsInclusive": [
+        1502,
+        146,
+        1585,
+        252
+      ]
+    },
+    {
+      "file": "crown-pair.png",
+      "pivot": [
+        1070,
+        130
+      ],
+      "boundsInclusive": [
+        1066,
+        107,
+        1172,
+        187
+      ]
+    },
+    {
+      "file": "twig.png",
+      "pivot": [
+        481,
+        198
+      ],
+      "boundsInclusive": [
+        472,
+        185,
+        613,
+        323
+      ]
+    },
+    {
+      "file": "../leaf-01.png",
+      "pivot": [
+        570,
+        295
+      ],
+      "boundsInclusive": [
+        413,
+        269,
+        575,
+        388
+      ]
+    },
+    {
+      "file": "../leaf-02.png",
+      "pivot": [
+        601,
+        305
+      ],
+      "boundsInclusive": [
+        600,
+        257,
+        740,
+        310
+      ]
+    },
+    {
+      "file": "../apple.png",
+      "pivot": [
+        601,
+        306
+      ],
+      "boundsInclusive": [
+        536,
+        306,
+        672,
+        461
+      ]
+    },
+    {
+      "file": "grass-left.png",
+      "pivot": [
+        269,
+        940
+      ],
+      "boundsInclusive": [
+        163,
+        721,
+        519,
+        940
+      ]
+    },
+    {
+      "file": "grass-right.png",
+      "pivot": [
+        1450,
+        940
+      ],
+      "boundsInclusive": [
+        1044,
+        631,
+        1671,
+        940
+      ]
+    }
+  ],
+  "auxiliaryMask": "water-mask.png"
+}
