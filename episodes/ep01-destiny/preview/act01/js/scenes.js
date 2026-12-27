@@ -516,7 +516,9 @@
       kf = [lerp(c1x, 360, e2), lerp(c1y, -61.25, e2), c1s * Math.pow(2.25 / c1s, e2)];
       if (t > s12.c0) {
         var ax = 60 + 1330 / 3.2, ay = -230 + 436 / 3.2;
-        kf = [lerp(lerp(360, ax, a12), 360, b12), lerp(lerp(-61.25, ay, a12), -61.25, b12), 2.25 * Math.pow(6.4 / 2.25, a12) * Math.pow(3.32 / 6.4, b12)];
+        // 推近到红苹果后不再拉远：把它挪到原画里苹果的位置和大小（屏幕 881,529，宽约 265），好叠化过去
+        var m12 = ss(s12.c0 + d12 * 0.3, s12.c0 + d12 * 0.5, t);
+        kf = [lerp(lerp(360, ax, a12), ax + 79 / 9.4, m12), lerp(lerp(-61.25, ay, a12), ay + 11 / 9.4, m12), 2.25 * Math.pow(6.4 / 2.25, a12) * Math.pow(9.4 / 6.4, m12)];
       }
     }
     cx = kf[0]; cy = kf[1]; sc = kf[2];
@@ -583,10 +585,28 @@
     }
   }
 
+  /* ================= AP · 画面 12 后半：铜版画化成苹果树原画（分层，见 js/apple-scene.js） =================
+     Lucia 2026-12-27 采用落果试镜 v3，放回第一幕。苹果留在枝上，落果在第二幕。
+     铜版画先推近到红苹果，和原画里的苹果对上位置和大小，再叠化；原画从 1.7 倍慢慢拉远到全景，月亮入画，风停，定格。 */
+  var AP0 = [-300, -250, 1.7];                       // 叠化那一刻原画的镜头：translate(x,y) scale(z)
+  function apT0() { var s12 = S[12]; return s12.c0 + (s12.n1 - s12.c0) * 0.48; }
+  function buildAP(svg, df) {
+    var ap = G.AP = { g: el('g', {}, svg) };
+    ap.cam = el('g', {}, ap.g); ap.px = el('g', { transform: 'scale(' + (1920 / window.APPLE.w) + ')' }, ap.cam);
+    ap.sc = SB.appleScene(ap.px, df);
+  }
+  function drawAP(t) {
+    var ap = G.AP, s12 = S[12], T0 = apT0(), op = ss(T0, T0 + 1.7, t);
+    show(ap.g, op); if (op <= 0) return;
+    var q = ss(T0 + 1.2, s12.c0 + 11.3, t), z = lerp(AP0[2], 1, q);
+    tf(ap.cam, 'translate(' + f1(lerp(AP0[0], 0, q)) + ',' + f1(lerp(AP0[1], 0, q)) + ') scale(' + Math.round(z * 10000) / 10000 + ')');
+    ap.sc.draw(t - (T0 + 0.6), ss(T.dur - 1.6, T.dur - 0.3, t));
+  }
+
   SB.build = function (svg, TL) {
     T = TL; TL.shots.forEach(function (s) { S.push(s); });
     var df = defs(svg);
-    buildA(svg); buildB(svg); buildC(svg); buildD(svg, df);
+    buildA(svg); buildB(svg); buildC(svg); buildD(svg, df); buildAP(svg, df);
   };
-  SB.render = function (t) { drawA(t); drawB(t); drawC(t); drawD(t); };
+  SB.render = function (t) { drawA(t); drawB(t); drawC(t); drawD(t); drawAP(t); };
 })();
