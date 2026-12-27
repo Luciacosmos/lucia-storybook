@@ -1,7 +1,7 @@
 /* build/build.py 生成，别手改 */
 window.TIMELINE = {
  "dur": 27.0,
- "audio": "audio/act02-manuscript.mp3?v=2700",
+ "audio": "audio/act02-manuscript.mp3?v=2700b",
  "provisional": false,
  "shots": [
   {
@@ -32,13 +32,13 @@ window.TIMELINE = {
    "n1": 21.22,
    "cues": [
     {
-     "t0": 13.28,
-     "t1": 17.31,
+     "t0": 13.33,
+     "t1": 17.28,
      "text": "人类第一次能够\n如此系统地用数学语言，"
     },
     {
-     "t0": 17.31,
-     "t1": 21.46,
+     "t0": 17.28,
+     "t1": 21.4,
      "text": "描绘一个\n从大地延伸到星空的世界。"
     }
    ],

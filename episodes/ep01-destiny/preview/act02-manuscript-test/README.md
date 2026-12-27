@@ -4,6 +4,7 @@ Claude Code 2026-12-27 按 [animation/act02-shot03-05.md](../../animation/act02-
 
 - 服务器预览：https://sandbox.luciacosmos.com/static/storybook/ep01-destiny/act02-manuscript-test/index.html
 - 全长 27.0 秒，**有旁白**：用的是第二幕已经配好的第 3–5 句（家里 Qwen3-TTS，`build/voice/n03–n05.wav`，原样、没为试镜另录）。没有音乐和音效。
+- 2026-12-27 Lucia 听出第 4 句「系统地」读成了 dì。已重配：朗读稿里写成「系统的」让它读轻声 de（to-seat/tts/2026-12-27-storybook-ep01-act02-fix1 的 n04x.wav，现在的 `build/voice/n04.wav`），字幕仍是原文「地」。长度没变（8.32 秒）。做第二幕整幕时这一句也要用这条。
 - 原画 `images/act02-newton-manuscript.png` 整张原样使用（只转成 jpg，像素没缩放、没拆图、没重画）；左页的图全是 SVG，和原画在同一个镜头变换里，正片叠底，纸纹透得出来。没有加环境动效。
 
 ## 时间（秒）

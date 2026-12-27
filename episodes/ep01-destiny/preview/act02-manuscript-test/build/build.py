@@ -26,7 +26,7 @@ CUES = [
 START = [2.0, 12.9, 21.9]
 TAIL = 1.9                                  # 最后一句说完后定格多久
 # 句中切点（录音里的秒数，取停顿正中）
-CUTS = [[2.51, 6.42], [4.41], []]
+CUTS = [[2.51, 6.42], [4.38], []]
 
 
 def main():
@@ -70,7 +70,7 @@ def main():
     flt.append(f'{mix}amix=inputs=4:normalize=0:duration=first,alimiter=limit=0.95[o]')
     args += ['-filter_complex', ';'.join(flt), '-map', '[o]', '-c:a', 'libmp3lame', '-b:a', '128k', str(OUT / 'audio/act02-manuscript.mp3')]
     subprocess.run(args, check=True)
-    tl = {'dur': dur, 'audio': 'audio/act02-manuscript.mp3?v=' + str(int(dur * 100)), 'provisional': False, 'shots': shots}
+    tl = {'dur': dur, 'audio': 'audio/act02-manuscript.mp3?v=' + str(int(dur * 100)) + 'b', 'provisional': False, 'shots': shots}
     (OUT / 'js/timeline.js').write_text('/* build/build.py 生成，别手改 */\nwindow.TIMELINE = ' + json.dumps(tl, ensure_ascii=False, indent=1) + ';\n', encoding='utf-8')
 
     from PIL import Image
