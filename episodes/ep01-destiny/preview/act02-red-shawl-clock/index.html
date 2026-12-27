@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第一集 · 第二幕｜牛顿力学：宇宙是一台精密的机器吗？（红披肩女子绘本版 · 钟表分层对照）</title>
+<link rel="stylesheet" href="css/player.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="stagebox">
+    <canvas id="clock" width="1672" height="941" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
+    <svg id="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="sub"></div>
+    <button id="big" aria-label="播放">▶</button>
+  </div>
+  <div id="bar">
+    <button id="pp">播放</button>
+    <button id="re">重播</button>
+    <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="进度">
+    <span id="tm">0:00</span>
+    <button id="fs">横屏</button>
+  </div>
+  <p id="note">占星世界观 · 第一集 · <b>第二幕「牛顿力学：宇宙是一台精密的机器吗？」红披肩女子绘本版 · <u>钟表宇宙分层对照版</u>（整幕，有旁白）</b>　｜　只有画面 07「钟表宇宙」（约 1:58–2:26）换成了会转的分层动画，其余和原版一样　｜　开场落果沿用已采用的第三版；其余十张原画原样使用，只做推拉、横移和切换　｜　空格键播放 / 暂停，进度条可以拖动　｜　手机上点「横屏」</p>
+</div>
+<audio id="au" preload="auto"></audio>
+<script src="js/timeline.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/layers-data.js"></script>
+<script src="js/apple-fall.js"></script>
+<script src="js/clock-scene.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>
