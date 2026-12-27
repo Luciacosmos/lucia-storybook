@@ -2,10 +2,13 @@
    ① 包进函数，对外是 SB.clock = { ready, ok, render(本镜秒数, a, b) }；② 画布改成页面里的 #clock；
    ③ 图层路径 clock/*.webp（sky 是 jpg；尺寸没动，支点坐标照旧）；④ 传动轮直接用 drive / follower 图层，去掉 cog() 和 init()；
    ⑤ 镜头进度 a（齿轮 → 女子）、b（拉远到全景）由播放器按旁白落点传进来，原来是按 0–28 秒写死的。
+   ⑥ 人物默认换成侧后方（见下面 SIDE）。
    图层顺序、位置、转速（主轮 1.55°/秒，从轮反向 ×32/20，半齿距 9°）、天体支杆都没改。 */
 (function(){
+// 人物：默认用侧后方（跨集素材 05「回头张望」左右翻转，脸朝右边的太阳；Lucia 2026-12-27 问起后换的）；网址加 ?woman=back 看交付时的背影（09）
+const SIDE=!/[?&]woman=back/.test(location.search),SIDE_X=507,SIDE_Y=1507;
 const W=1672,H=941, rad=Math.PI/180;
-const assets='sky flora plain leaf rosette sun moon mars jupiter walk woman drive follower'.split(' '),pics={};
+const assets='sky flora plain leaf rosette sun moon mars jupiter walk woman woman-side drive follower'.split(' '),pics={};
 const stage=document.getElementById('clock'),ctx=stage.getContext('2d');
 const ready=Promise.all(assets.map(async n=>{let p=pics[n]=new Image;p.src='clock/'+n+(n==='sky'?'.jpg':'.webp');await p.decode()}));
 function place(c,n,x,y,w,a=0,alpha=1,cx=pics[n].width/2,cy=pics[n].height/2){
@@ -47,7 +50,7 @@ function render(t,a,b){
  place(c,'follower',1496,570,448,phi+180+9-1.55*t*32/20);
  place(c,'walk',-146,464,1230,0,1,0,0);
  brass(c,1077,678,1077,892,23);for(let yy of [678,744,758,869,884])brass(c,1059,yy,1095,yy,10);for(let [rr,col] of [[25,'#38251f'],[22,'#e0a551'],[17,'#885225'],[13,'#eec577']])circle(c,1077,675,rr,col);
- place(c,'woman',342,614,234,0,1,509,1497);
+ if(SIDE)place(c,'woman-side',342,614,234,0,1,SIDE_X,SIDE_Y);else place(c,'woman',342,614,234,0,1,509,1497);
  let g=c.createLinearGradient(0,760,0,H);g.addColorStop(0,'#03172b00');g.addColorStop(1,'#041a30e6');c.fillStyle=g;c.fillRect(0,760,W,181);c.restore()
 }
 window.SB.clock={ready:ready,ok:false,render:render};ready.then(function(){window.SB.clock.ok=true});
