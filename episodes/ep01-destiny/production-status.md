@@ -6,6 +6,8 @@
 
 **当前试做**　第二幕 03–05 使用[手稿原画](images/act02-newton-manuscript.png)和[连续试镜说明](animation/act02-shot03-05.md)。连续试片已出：[preview/act02-manuscript-test](preview/act02-manuscript-test/index.html)，27.0 秒，有旁白，等 Lucia 看整体讲解是否清楚。
 
+**第四幕整幕试片（红披肩绘本版，有配音）**　Lucia 2026-12-27 让 Claude Code 接手第四幕。用 ChatGPT 的十四张原画和 `physics.js` 的式子，接上已配好的 33 句旁白和本集共用播放器：[preview/act04-red-shawl-voiced](preview/act04-red-shawl-voiced/index.html)，296.5 秒，等 Lucia 看。ChatGPT 的无声版 `preview/act04-red-shawl/` 没动，留作对照。时间表、叠加示意的做法、已测未测见[该目录 README](preview/act04-red-shawl-voiced/README.md)。同日 Lucia 定：此后动画只在 Claude Code 这边做，ChatGPT 只照要图单画图（见 [WORKFLOW.md](../../WORKFLOW.md)）。
+
 **第三幕整幕试片（红披肩绘本版）**　Lucia 2026-12-27 让做第三幕。已按[逐镜说明](images/act03-red-shawl/README.md)合成整幕：[preview/act03-red-shawl](preview/act03-red-shawl/index.html)，153.4 秒，有旁白（已配好的 18 句），等 Lucia 看。时间表、半衰期做法、已测未测见[该目录 README](preview/act03-red-shawl/README.md)。第二幕两个版本未动。
 
 **第二幕整幕试片（红披肩绘本版）**　Lucia 2026-12-27 让做第二幕。已按[逐镜说明](images/act02-red-shawl/README.md)合成整幕：[preview/act02-red-shawl](preview/act02-red-shawl/index.html)，220.9 秒，有旁白（已配好的 23 句），等 Lucia 看。Lucia 听出「拉普拉斯妖」末字被吞，第 13 句已重配换入（全长现为 221.5 秒）。时间表、已测未测见该目录 README。
@@ -119,4 +121,4 @@
 | act02-red-shawl-clock 修改（Claude Code 2026-12-27） | Lucia：咬合处「确实有点久了。5 秒吧」「为什么不能是侧后方？」。咬合处改为看 5 秒（约 118.2–123.2 秒），6.7 秒移向她。人物由 09 背影换成 05「回头张望」左右翻转的侧后方，位置大小不变；`?woman=back` 看原背影。已测：模拟浏览器截图 122.5、126.5、131、136、145 秒及背影对照 1 帧。未测：连续播放、真机 | Lucia 看；05 是平视，若要仰头的侧后方需新画 |
 | 第三幕红披肩绘本原画 | [02–10 原画与逐镜制作说明](images/act03-red-shawl/README.md)已交付，01 复用第二幕苹果。04 需要后期叠加半衰期光点 | 待合成独立试片与配音同步，保留第二幕现有版本 |
 | act03-red-shawl 整幕试片（Claude Code 2026-12-27） | Lucia 让按第三幕原画和制作说明做整幕，配旁白和字幕，另建独立入口。新建 [preview/act03-red-shawl](preview/act03-red-shawl/index.html)，**153.4 秒**，旁白用已配好的 18 句（第 8 句用 fix1 重配的），没有另录；字幕 35 条与文稿第三节逐字一致，每行 ≤16 字、≤2 行，04 和 08 全用单行。01 复用第二幕 10 号原画，02–10 九张原画整张原样使用，只做推拉、平移、切镜和叠化。04 叠加 400 个光点（固定种子，t = −T·log₂U，T = 4.4 秒；这次模拟 1 个半衰期剩 208、2 个剩 95；变蓝的点留在原处）、三个时间标签和「约」数量。05→06 叠化、06→07 在 75.2 秒直接切，三幅里她注视的光点换画时落在屏幕同一处，始终金色。结尾移向远处云层。说明之外加的：很淡的呼吸光、04 右上角的图例。已测：无头浏览器截图 45 个时间点；脚本实际操作播放、暂停、拖动（暂停时 / 播放中 / 往回）、重播、播到结尾再播、空格键；模拟手机横屏（横拿与竖拿自动转）截图和横屏内的播放、唤出控制条、拖动、退出；均无报错。未测：没有人听过声音、没有按正常速度连看；真机、微信内打开、真机流畅度；17 处字幕切点是程序按停顿找的（1 处按字数估）；第 10 句「时刻」句尾偏紧待听。已知：手机横屏里控制条露出的 3 秒字幕上移，会压到 04 标签、08 骰子、03 矿石。第二幕两个版本及其它试片未动 | Lucia 看整幕：04 看不看得懂、14 秒够不够；06→07 的切换；各处停顿；右上角图例和呼吸光要不要。第四幕原画到后再接云层过渡 |
-| 第四幕《混沌》红披肩版 | [原画及 Claude 制作说明](images/act04-red-shawl/README.md) · [无声试片](preview/act04-red-shawl/index.html) · 242 秒，14 组镜头，含双摆、洛伦兹模型演示及 54 条估时字幕 | 待接入旁白、按实录校时，检查第三幕云层过渡及手机横屏 |
+| 第四幕《混沌》红披肩版 | [原画及 Claude 制作说明](images/act04-red-shawl/README.md) · [无声试片](preview/act04-red-shawl/index.html) · 242 秒，14 组镜头，含双摆、洛伦兹模型演示及 54 条估时字幕 | 无声对照版。有配音的整幕试片见 [act04-red-shawl-voiced](preview/act04-red-shawl-voiced/index.html)（Claude Code，296.5 秒），待 Lucia 看 |
