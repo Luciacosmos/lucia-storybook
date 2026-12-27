@@ -6,7 +6,7 @@
 
 **当前试做**　第二幕 03–05 使用[手稿原画](images/act02-newton-manuscript.png)和[连续试镜说明](animation/act02-shot03-05.md)。连续试片已出：[preview/act02-manuscript-test](preview/act02-manuscript-test/index.html)，27.0 秒，有旁白，等 Lucia 看整体讲解是否清楚。
 
-**第二幕整幕试片（红披肩绘本版）**　Lucia 2026-12-27 让做第二幕。已按[逐镜说明](images/act02-red-shawl/README.md)合成整幕：[preview/act02-red-shawl](preview/act02-red-shawl/index.html)，220.9 秒，有旁白（已配好的 23 句），等 Lucia 看。时间表、已测未测见该目录 README。
+**第二幕整幕试片（红披肩绘本版）**　Lucia 2026-12-27 让做第二幕。已按[逐镜说明](images/act02-red-shawl/README.md)合成整幕：[preview/act02-red-shawl](preview/act02-red-shawl/index.html)，220.9 秒，有旁白（已配好的 23 句），等 Lucia 看。Lucia 听出「拉普拉斯妖」末字被吞，第 13 句已重配换入（全长现为 221.5 秒）。时间表、已测未测见该目录 README。
 
 ## 第一幕｜[分镜](storyboard-act01.md)
 
