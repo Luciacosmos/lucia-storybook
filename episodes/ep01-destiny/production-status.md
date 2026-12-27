@@ -2,7 +2,7 @@
 
 建表基线为 [119c4bb](https://github.com/Luciacosmos/lucia-storybook/commit/119c4bb2d38df4b037841e1618b95272777730a1)。本表根据仓库记录建立，后续按镜头更新。参见[协作流程](../../WORKFLOW.md)、[原稿](script.md)、[手机横屏规矩](preview/MOBILE.md)。
 
-**下一步建议**　Lucia 看过 [v2](preview/act02-apple-test-v2/index.html)，认为动作幅度太小。Claude Code 按 [v3 试镜要求](animation/act02-apple-v3.md) 制作独立大幅度对照版。保留 [v1](preview/act02-apple-test/index.html) 和 v2，暂不合入正片。
+**下一步建议**　Lucia 对比落果试镜 [v2](preview/act02-apple-test-v2/index.html)（https://sandbox.luciacosmos.com/static/storybook/ep01-destiny/act02-apple-test-v2/index.html ）与 [v3](preview/act02-apple-test-v3/index.html)（https://sandbox.luciacosmos.com/static/storybook/ep01-destiny/act02-apple-test-v3/index.html ）。v1 也保留。选版后再接正式配音；三版都未合入正片。
 
 ## 第一幕｜[分镜](storyboard-act01.md)
 
@@ -39,7 +39,7 @@
 | 画面 | 内容 | 素材与动作建议 | 动画 |
 | --- | --- | --- | --- |
 | 01 | 暮色苹果树 | 共用苹果树，v2 分层已交付 | 有预览（apple-test v1 / v2 首帧，独立无声） |
-| 02 | 果柄松开与落果 | 苹果与双叶沿用，新增回弹枝与环境层 | 有预览（apple-test v1 已看；v2 已看，v3 待制作，尚未选版） |
+| 02 | 果柄松开与落果 | 苹果与双叶沿用，新增回弹枝与环境层 | 有预览（apple-test v1 已看；v2 已看，幅度太小；v3 待看） |
 | 03 | 苹果与月亮的引力 | SVG，箭头各自指向地心 | 待制作 |
 | 04 | 从抛体到绕地运动 | SVG，先画地球轮廓 | 待制作 |
 | 05 | 手稿亮起 | 复用 04 | 待制作 |
@@ -77,5 +77,6 @@
 | apple-test v1（Claude Code 2026-12-27） | 独立无声落果试镜 [preview/act02-apple-test](preview/act02-apple-test/index.html)，约 9 秒，四层原画原样使用、同一变换，动作见该目录 README。先核对：四层叠回与 reference.png 最大差 43（569 个像素差超过 12，属交付说明里的补绘边缘）。已测（模拟浏览器截图）：0、1.2、2.4、2.8、3.2、4.2、5.4、6.6、7、9 秒，无残果、黑边、跳位和脚本报错；390×844 竖屏转横 2.75 秒一帧。未测：连续播放的快慢和打旋是否自然、真机、微信内打开。第一幕原版和 bridge-test 未动，未配音 | Lucia 审看；之后是否接配音、是否接入第一幕 12 与第二幕 01–02 由 Lucia 定 |
 | apple-test v1 审看 | Lucia 2026-12-27 看过：「做的蛮好的」。未说是否采用，状态记为待决定 | 等 Lucia 定：接正式配音对齐、接入第一幕 12 与第二幕 01–02 |
 | apple-test v2（Claude Code 2026-12-27） | 独立无声试镜 [preview/act02-apple-test-v2](preview/act02-apple-test-v2/index.html)，9 秒，13 层，动作与参数见该目录 README；未偏离 act02-apple-v2.md 的建议参数。先核对：13 层叠回与 reference.png 的差异和 v1 相同（最大 43）。已测（模拟浏览器截图）：0、1.6、2.4、2.56、2.68、3.05、3.2、4.0、4.55、5.3、5.6、6.2、8.8 秒；放大看了 2.56 秒枝根与叶柄、1.6 和 5.6 秒两侧芒草与右边缘、8.8 秒右上边缘，无重影、断枝、露底、黑线和脚本报错；芒草小格之间原有细缝，已各多盖 1 像素消掉；390×844 竖屏转横 4.5 秒一帧。未测：连续播放（风的节奏、回弹力度、叶片翻面是否轻盈）、真机是否卡顿（芒草约 440 个小格、倒影 24 条带每帧更新，手机上若卡先减这两项）、微信内打开、拖动手感 | Lucia 对比两版后选；v1 保留 |
+| apple-test v3（Claude Code 2026-12-27） | 独立无声试镜 [preview/act02-apple-test-v3](preview/act02-apple-test-v3/index.html)，9 秒，素材同 v2。做法、实测位移表、量法和参数偏差见该目录 README。实测（换算到 700 宽）：右芒草 13.5、左芒草 14.1、三组树冠 8.9 / 9.7 / 9.7、承重枝尖 10.0 px，均在 v3 目标内；同法量 v2 为 1.7–3.6 px。倒影和苹果果心未单独实测。已查（模拟浏览器截图放大）：1.2 秒树冠叶柄、1.5 秒两侧草根与分行、2.56 秒枝根、2.68 / 2.69 秒左叶脱枝前后无跳位、3.2 秒右叶、4.5 秒翻面、8.65 秒四边，无露缝、断枝、黑边和脚本报错；390×844 竖屏转横 1.3 秒一帧。有一次截图整幅是黑的，原因是图层没加载完之前画面先藏着，等够就正常；已加 6 秒兜底显示。未测：正常速度连续播放（包括和 v2 并排看前 2.4 秒）、真机流畅度、微信内打开、拖动手感 | Lucia 对比 v2 / v3 后选版 |
 | apple-test v2 素材 | 13 层画面及倒影蒙版，已检查归位和位移模拟。保留 v1 | Claude Code 独立试做 v2，检查回弹、双叶、字幕避让与收尾运镜 |
 | apple-test v3 要求 | Lucia 反馈两版差异小。已写[第三版动作与验收要求](animation/act02-apple-v3.md)，继续使用 v2 原画分层 | Claude Code 独立试做，比较草尖、叶尖和枝尖位移，交付两版预览链接 |
