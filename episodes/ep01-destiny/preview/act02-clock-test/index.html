@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>钟表宇宙 · 第二幕 07</title>
+<style>body{margin:auto;background:#041426;color:#efcf9a;width:min(100vw,154vh);font:16px system-ui}canvas{width:100%;display:block}footer,header{display:flex;align-items:center;gap:1em;padding:12px}input{flex:1;min-width:40px;accent-color:#cd954b}button{background:#163049;border:1px solid #9d7d54;border-radius:5px;padding:7px;color:inherit;cursor:pointer}small{margin-left:auto}</style>
+<header>钟表宇宙 <small>第二幕　/　07　·　无声试装</small></header><canvas width="1672" height="941"></canvas>
+<footer><button id="play">暂停</button><input type="range" aria-label="进度" min="0" max="28" step=".01" value="0"><output></output><button id="view">固定全景</button></footer>
+<script src="scene.js"></script><script>
+let t=0,run=true,wide=false,last=0,range=document.querySelector('input'),btn=document.querySelector('#play'),mode=document.querySelector('#view');
+function show(){render(t,wide);range.value=t;document.querySelector('output').value=t.toFixed(1)+' / 28 s';btn.textContent=run?'暂停':t>=28?'重播':'播放'}
+btn.onclick=()=>{if(t>=28)t=0;run=!run;show()};range.oninput=()=>{run=false;t=+range.value;show()};mode.onclick=()=>{wide=!wide;mode.textContent=wide?'镜头运动':'固定全景';show()};
+function loop(now){if(run){if(last)t=Math.min(28,t+(now-last)/1000);if(t>=28)run=false;show()}last=now;requestAnimationFrame(loop)}
+ready.then(()=>{init();show();window.ok=true;requestAnimationFrame(loop)})
+</script></html>
