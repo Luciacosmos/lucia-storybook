@@ -1,6 +1,6 @@
 # 第一集 · 第六幕｜要图单
 
-给 ChatGPT / Codex。Claude Code 2026-12-27 写，对应[第六幕分镜草稿](../storyboard-act06.md)。**分镜还在等 Lucia 看；她定了以后这份单子才算数，请等这一行改成「可以照这份单子画」再开画。**
+给 ChatGPT / Codex。Claude Code 2026-12-27 写，对应[第六幕分镜草稿](../storyboard-act06.md)。**Lucia 2026-12-27 已看过分镜并定了方向，可以照这份单子画。**
 
 只要画图。动画、字幕、时间表、试片都不用做（见 [AGENTS.md](../../../AGENTS.md)）。
 
