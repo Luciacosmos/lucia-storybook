@@ -2,7 +2,7 @@
 
 建表基线为 [119c4bb](https://github.com/Luciacosmos/lucia-storybook/commit/119c4bb2d38df4b037841e1618b95272777730a1)。本表根据仓库记录建立，后续按镜头更新。参见[协作流程](../../WORKFLOW.md)、[原稿](script.md)、[手机横屏规矩](preview/MOBILE.md)。
 
-**下一步建议**　Lucia 对比落果试镜两版：[v1](preview/act02-apple-test/index.html)（https://sandbox.luciacosmos.com/static/storybook/ep01-destiny/act02-apple-test/index.html ）与 [v2](preview/act02-apple-test-v2/index.html)（https://sandbox.luciacosmos.com/static/storybook/ep01-destiny/act02-apple-test-v2/index.html ）。选定后再定：接正式配音对齐「落下」「明月」，并把同一组合成接到第一幕 12 末帧。两版都未合入正片。
+**下一步建议**　Lucia 看过 [v2](preview/act02-apple-test-v2/index.html)，认为动作幅度太小。Claude Code 按 [v3 试镜要求](animation/act02-apple-v3.md) 制作独立大幅度对照版。保留 [v1](preview/act02-apple-test/index.html) 和 v2，暂不合入正片。
 
 ## 第一幕｜[分镜](storyboard-act01.md)
 
@@ -39,7 +39,7 @@
 | 画面 | 内容 | 素材与动作建议 | 动画 |
 | --- | --- | --- | --- |
 | 01 | 暮色苹果树 | 共用苹果树，v2 分层已交付 | 有预览（apple-test v1 / v2 首帧，独立无声） |
-| 02 | 果柄松开与落果 | 苹果与双叶沿用，新增回弹枝与环境层 | 有预览（apple-test v1 已看；v2 待看，两版待决定） |
+| 02 | 果柄松开与落果 | 苹果与双叶沿用，新增回弹枝与环境层 | 有预览（apple-test v1 已看；v2 已看，v3 待制作，尚未选版） |
 | 03 | 苹果与月亮的引力 | SVG，箭头各自指向地心 | 待制作 |
 | 04 | 从抛体到绕地运动 | SVG，先画地球轮廓 | 待制作 |
 | 05 | 手稿亮起 | 复用 04 | 待制作 |
@@ -78,3 +78,4 @@
 | apple-test v1 审看 | Lucia 2026-12-27 看过：「做的蛮好的」。未说是否采用，状态记为待决定 | 等 Lucia 定：接正式配音对齐、接入第一幕 12 与第二幕 01–02 |
 | apple-test v2（Claude Code 2026-12-27） | 独立无声试镜 [preview/act02-apple-test-v2](preview/act02-apple-test-v2/index.html)，9 秒，13 层，动作与参数见该目录 README；未偏离 act02-apple-v2.md 的建议参数。先核对：13 层叠回与 reference.png 的差异和 v1 相同（最大 43）。已测（模拟浏览器截图）：0、1.6、2.4、2.56、2.68、3.05、3.2、4.0、4.55、5.3、5.6、6.2、8.8 秒；放大看了 2.56 秒枝根与叶柄、1.6 和 5.6 秒两侧芒草与右边缘、8.8 秒右上边缘，无重影、断枝、露底、黑线和脚本报错；芒草小格之间原有细缝，已各多盖 1 像素消掉；390×844 竖屏转横 4.5 秒一帧。未测：连续播放（风的节奏、回弹力度、叶片翻面是否轻盈）、真机是否卡顿（芒草约 440 个小格、倒影 24 条带每帧更新，手机上若卡先减这两项）、微信内打开、拖动手感 | Lucia 对比两版后选；v1 保留 |
 | apple-test v2 素材 | 13 层画面及倒影蒙版，已检查归位和位移模拟。保留 v1 | Claude Code 独立试做 v2，检查回弹、双叶、字幕避让与收尾运镜 |
+| apple-test v3 要求 | Lucia 反馈两版差异小。已写[第三版动作与验收要求](animation/act02-apple-v3.md)，继续使用 v2 原画分层 | Claude Code 独立试做，比较草尖、叶尖和枝尖位移，交付两版预览链接 |
