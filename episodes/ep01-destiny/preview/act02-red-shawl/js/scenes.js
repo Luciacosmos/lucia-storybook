@@ -1,5 +1,6 @@
 /* 第二幕 · 红披肩女子绘本版（EP01）整幕
-   01 落果：js/apple-fall.js（已采用的 v3）。02a–10：十张完整原画原样使用，只动镜头（推拉、横移）和切换；
+   01 落果：js/apple-fall.js（已采用的 v3）；第 1 句旁白中间插了 01a 书房一镜：js/study-open.js（2026-12-28）。
+   02a–10：十张完整原画原样使用，只动镜头（推拉、横移）和切换；
    另在月亮、油灯、日食、太阳这些本来就发光的地方叠了一层很淡的呼吸光（GLOW，不改原画像素）。
    每一帧只由时间 t 算出来：暂停、拖动、重播、跳到任意一秒，都和从头播到那里一样。
    坐标是原画像素（1672×941）。镜头关键帧写成 [时刻, 中心x, 中心y, 倍数]，贴边时自动收回来，不会露黑边。 */
@@ -76,6 +77,7 @@
     var df = el('defs', {}, svg);
     el('rect', { width: 1920, height: 1080, fill: '#0d1424' }, svg);
     G.apple = el('g', {}, svg); G.appleIn = el('g', {}, G.apple); SB.appleFall(G.appleIn);
+    SB.studyBuild(svg, df);                                 // 01a 十七世纪的书房（js/study-open.js）：盖在苹果树上面，只在第 1 句那几秒出现
     SHOTS.forEach(function (s, i) {
       s.end = i + 1 < SHOTS.length ? SHOTS[i + 1].t0 + SHOTS[i + 1].fade / 2 : TL.dur + 1;
       s.g = el('g', {}, svg); s.g.style.display = 'none'; s._hid = 1;
@@ -95,6 +97,7 @@
   SB.render = function (t) {
     var i, j, s, e, q, c, v;
     if (t <= G.appleEnd) { SB.show(G.apple, 1); SB.appleDraw(t - T0); } else SB.show(G.apple, 0);
+    SB.studyDraw(t);
     for (i = 0; i < SHOTS.length; i++) {
       s = SHOTS[i];
       v = t >= s.end ? 0 : (s.fade ? ss(s.t0 - s.fade / 2, s.t0 + s.fade / 2, t) : (t >= s.t0 ? 1 : 0));

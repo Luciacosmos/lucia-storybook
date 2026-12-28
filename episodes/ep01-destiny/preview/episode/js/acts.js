@@ -35,6 +35,7 @@ window.EPISODE = {
     "js/engine.js",
     "js/layers-data.js",
     "js/apple-fall.js",
+    "js/study-open.js",
     "js/clock-scene.js",
     "js/scenes.js"
    ],

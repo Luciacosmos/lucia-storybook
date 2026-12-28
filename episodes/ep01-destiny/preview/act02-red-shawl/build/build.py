@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parent
 EP = OUT.parent.parent
 FONT = Path.home() / '.local/share/fonts/LXGWWenKai-Regular.ttf'
-IMGS = ['02a', '02b', '03', '04', '05', '06', '07', '08', '09', '10']
+IMGS = ['01a', '02a', '02b', '03', '04', '05', '06', '07', '08', '09', '10']
 
 # 字幕分条（「|」分条，「/」换行）；拼起来必须和文稿第二节一字不差。每行含标点最多 16 字、最多两行
 CUES = [

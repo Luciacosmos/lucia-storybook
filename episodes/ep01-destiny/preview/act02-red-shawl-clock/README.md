@@ -37,3 +37,8 @@ Claude Code 2026-12-27 按 [act02-clock-test/README.md](../act02-clock-test/READ
 
 - 镜头落点：`js/scenes.js` 画面 07 的 a（移向她）、b（拉远）。转速、位置：`js/clock-scene.js`。改完跑 `build/publish.sh`。
 - 配音、字幕改在 act02-red-shawl 里（`build/build.py`），两版同时生效；之后两个目录的 publish.sh 各跑一次。
+
+
+## 2026-12-28 开头补了 01a 书房一镜
+
+和 `act02-red-shawl` 同改（共用 `js/study-open.js`、`img/01a.jpg`），说明见那边 README 的「开头补的一镜」。

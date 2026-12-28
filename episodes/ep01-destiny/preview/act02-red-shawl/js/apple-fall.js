@@ -70,7 +70,7 @@
     G.cam = el('g', {}, svg);
     G.px = el('g', { transform: 'scale(' + K + ')' }, G.cam);
     watch(el('image', { href: 'img/apple/base.png', width: W, height: H, preserveAspectRatio: 'none' }, G.px));
-    watch(img('moon', G.px));
+    G.moon = watch(img('moon', G.px));
     G.stars = A.stars.map(function (s, k) { var e = el('image', { href: s.src, x: s.x, y: s.y, width: s.w, height: s.h }, G.px); e._ph = k * 2.4 + 0.7; e._per = 3.1 + (k * 1.37) % 2.6; return e; });
 
     // 河面倒影：6 像素一条横带，各自左右移、轻微明暗；裁切框不动，所以岸线和窗户不受影响
@@ -185,5 +185,5 @@
     var tx = lerp(mx, 0.68 * 1920, p) - k * mx, ty = lerp(my, 0.38 * 1080, p) - k * my;
     tf(G.cam, 'translate(' + r2(tx) + ',' + r2(ty) + ') scale(' + Math.round(k * 10000) / 10000 + ')');
   };
-  SB._apple = { wind: wind, twigAngle: twigAngle };
+  SB._apple = { wind: wind, twigAngle: twigAngle, moon: function () { return G.moon; } };   // moon：开头书房一镜（study-open.js）要暂时藏起这层月亮
 })();

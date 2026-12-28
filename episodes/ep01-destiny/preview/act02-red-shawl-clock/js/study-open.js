@@ -1,0 +1,1 @@
+../../act02-red-shawl/js/study-open.js
