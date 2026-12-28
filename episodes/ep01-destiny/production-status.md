@@ -46,6 +46,8 @@
 
 ## 第二幕｜[分镜草稿](storyboard-act02.md)
 
+**Lucia 2026-12-28 定：第二幕采用钟表宇宙对照版** [preview/act02-red-shawl-clock](preview/act02-red-shawl-clock/index.html)（07 用分层钟表动画，其余和红披肩绘本版相同）。`preview/act02-red-shawl/` 留作对照。
+
 **红披肩绘本版（新方案，11 镜）**　01 落果 v3 + 02a–10 十张原画，整幕试片已出（[preview/act02-red-shawl](preview/act02-red-shawl/index.html)，待看）。下面的 22 镜表是旧的分镜草稿与手稿方案，保留作对照。
 
 22 镜旁白已与文稿第二节核对，忽略段间换行后文字一致。下表为建议分工，全部分镜待 Lucia 审看。原画与程序图形的分工可随试片调整。
