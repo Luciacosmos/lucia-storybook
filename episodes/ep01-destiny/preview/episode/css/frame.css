@@ -1,0 +1,8 @@
+/* 整集播放器里的一格：只留画面和字幕 */
+html, body { height: 100%; overflow: hidden; background: #000; }
+#wrap { max-width: none; margin: 0; padding: 0; width: 100%; height: 100%; }
+#stagebox { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+#bar, #note, #big { display: none !important; }
+#stage { cursor: default; pointer-events: none; }
+#sub { transition: bottom .3s; }
+html.lift #sub { bottom: 17%; }
