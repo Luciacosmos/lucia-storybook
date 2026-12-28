@@ -15,16 +15,27 @@ ACTS = [
     ('act06-red-shawl',        '第六幕', '一颗苹果种子的命运'),
     ('act07-red-shawl',        '第七幕', '我们应该如何理解命运？'),
 ]
+# 整集里从某一幕的尾巴裁掉几秒（旁白说完后的停顿）；各幕自己的试片不受影响。
+CUT = {
+    'act05-red-shawl-v2': 6.0,     # 第五幕旁白说完后停 10.5 秒（提灯下的苹果，镜头已经停住），加上第六幕开头，一共 15 秒没有声音；整集里少停 6 秒
+}
+# 取景对位：这一幕第一帧和上一幕最后一帧是同一幅画、但镜头大小位置不一样时，写 [倍数, 中心x, 中心y, 垫的倍数]：
+# 把这一幕第一帧放大「倍数」、画面中心挪到 (x, y)（画面宽高的比例）就和上一幕最后一帧重合（2026-12-28 用特征点量的）。
+# 播放器让这一幕从对齐的取景开始，6 秒里缓缓回到它自己的镜头；「垫的倍数」是上一幕最后 6 秒先缓推的量（挪动大于放大留出的边时才需要）。
+MATCH = {
+    'act03-red-shawl':        [1.196, 0.500, 0.431, 1.0],     # 草地上的大苹果：第二幕结尾比第三幕开头近两成
+    'act04-red-shawl-voiced': [1.006, 0.515, 0.485, 1.03],    # 光点之海：差一点点
+}
 out, off, ins, flt = [], 0.0, [], []
 for i, (d, no, title) in enumerate(ACTS):
     html = open(os.path.join(PV, d, 'index.html'), encoding='utf-8').read()
     scripts = [s for s in re.findall(r'<script src="([^"]+)"', html) if not s.endswith('boot.js')]
     s = open(os.path.join(PV, d, 'js/timeline.js'), encoding='utf-8').read()
-    T = json.loads(s[s.index('{'):s.rindex('}') + 1]); dur = float(T['dur'])
+    T = json.loads(s[s.index('{'):s.rindex('}') + 1]); dur = float(T['dur']); ln = round(dur - CUT.get(d, 0), 3)
     mp3 = os.path.join(PV, d, T['audio'].split('?')[0])
     m = re.search(r'<div id="stagebox">(.*?)<svg id="stage"', html, re.S)          # 有的幕在画面底下还垫了别的东西（第二幕钟表的画布），一起带上
-    out.append({'dir': d, 'no': no, 'title': title, 'dur': dur, 'off': round(off, 3), 'scripts': scripts, 'pre': m.group(1).strip() if m else ''})
-    ins += ['-i', mp3]; flt.append('[%d:a]aresample=44100,atrim=0:%.3f,apad=whole_dur=%.3f,asetpts=N/SR/TB[a%d]' % (i, dur, dur, i)); off += dur
+    out.append({'dir': d, 'no': no, 'title': title, 'dur': dur, 'len': ln, 'off': round(off, 3), 'scripts': scripts, 'match': MATCH.get(d), 'pre': m.group(1).strip() if m else ''})
+    ins += ['-i', mp3]; flt.append('[%d:a]aresample=44100,atrim=0:%.3f,apad=whole_dur=%.3f,asetpts=N/SR/TB[a%d]' % (i, ln, ln, i)); off += ln
 total = round(off, 3)
 os.makedirs(os.path.join(EP, 'audio'), exist_ok=True)
 if '--no-audio' not in sys.argv:
@@ -32,4 +43,4 @@ if '--no-audio' not in sys.argv:
     subprocess.check_call(['ffmpeg', '-loglevel', 'error', '-y'] + ins + ['-filter_complex', fc, '-map', '[o]', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '80k', os.path.join(EP, 'audio/ep01.mp3')])
 open(os.path.join(EP, 'js/acts.js'), 'w', encoding='utf-8').write('/* 由 build/build.py 生成，别手改 */\nwindow.EPISODE = ' + json.dumps({'dur': total, 'audio': 'audio/ep01.mp3?v=%d' % round(total * 100), 'acts': out}, ensure_ascii=False, indent=1) + ';\n')
 print('全长 %.2f 秒 = %d:%02d' % (total, total // 60, total % 60))
-for a in out: print(' ', a['no'], a['dir'], a['dur'], '起点', a['off'])
+for a in out: print(' ', a['no'], a['dir'], a['len'], '起点', a['off'])

@@ -4,6 +4,8 @@
 
 **整集试片（2026-12-28）**　Lucia：「请你把七幕现在合成一集，并看一下是否连贯。」新建 [preview/episode](preview/episode/index.html)：七幕连着放，23 分 16 秒，一条整集配音，各幕画面程序原样使用（没拷贝、没改）。用的版本和连贯性检查见 [preview/episode/README.md](preview/episode/README.md)。要点：六处交界里五处画面是同一幅接同一幅，六 → 七是暗下去换场；五 → 六之间无旁白 15.3 秒偏长；全片没有音乐。第一幕暂用 act01-v2-ending（Lucia 还没选）。等 Lucia 看。
 
+**整集试片 · 衔接修改（2026-12-28）**　Lucia：「不同的幕之间的衔接还是不太顺，你再看看。」查到并改了三处（只改整集播放器，各幕没动）：各幕自己开头结尾的暗场在整集里按住，同一幅画不再暗一下；二 → 三、三 → 四幕的取景对齐（原来差 1.196 倍和 1.006 倍，化入有重影）；第五幕结尾在整集里少停 6 秒。全长 23 分 10 秒。没解决：全片没有音乐，幕间 4–10 秒无声。详见 [preview/episode/README.md](preview/episode/README.md)。等 Lucia 看。
+
 **下一步建议**　Lucia 2026-12-27 采用落果试镜 v3，并让放回第一幕：第一幕 12 后半已换成分层原画（苹果留在枝上，见交接记录）。请 Lucia 看第一幕结尾（原版约 1:57–2:12）。之后：第二幕 01–02 用 v3 接正式配音；桥景版本仍待选。
 
 **当前试做**　第二幕 03–05 使用[手稿原画](images/act02-newton-manuscript.png)和[连续试镜说明](animation/act02-shot03-05.md)。连续试片已出：[preview/act02-manuscript-test](preview/act02-manuscript-test/index.html)，27.0 秒，有旁白，等 Lucia 看整体讲解是否清楚。
