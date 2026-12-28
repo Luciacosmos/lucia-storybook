@@ -54,6 +54,8 @@
 
 ## 第二幕｜[分镜草稿](storyboard-act02.md)
 
+**第二幕开头补一张画（2026-12-28）**　Lucia：「第二幕一开始牛顿力学的建立这个，我觉得要加一个画面。」Claude Code 的方案：十七世纪的书房，门敞开着，门外是苹果树和月亮（分镜画面 01a）。[要图单](art-requests/act02-01a.md) 已写，方案等 Lucia 认可（她把通告交给 ChatGPT 即认可）；图到了由 Claude Code 另建对照版接进第二幕。
+
 **Lucia 2026-12-28 定：第二幕采用钟表宇宙对照版** [preview/act02-red-shawl-clock](preview/act02-red-shawl-clock/index.html)（07 用分层钟表动画，其余和红披肩绘本版相同）。`preview/act02-red-shawl/` 留作对照。
 
 **红披肩绘本版（新方案，11 镜）**　01 落果 v3 + 02a–10 十张原画，整幕试片已出（[preview/act02-red-shawl](preview/act02-red-shawl/index.html)，待看）。下面的 22 镜表是旧的分镜草稿与手稿方案，保留作对照。
