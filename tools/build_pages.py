@@ -160,6 +160,7 @@ DOCS = [  # (md 相对仓库根, 输出文件, 网页标题)
  ('episodes/ep02-yogacara-world/art-requests/act01.md', O2 + '/art-requests-act01.html', '第一幕要图单'),
  ('episodes/ep02-yogacara-world/art-requests/act02.md', O2 + '/art-requests-act02.html', '第二幕要图单'),
  ('episodes/ep02-yogacara-world/art-requests/act03.md', O2 + '/art-requests-act03.html', '第三幕要图单'),
+ ('episodes/ep02-yogacara-world/art-requests/act03-addendum.md', O2 + '/art-requests-act03-addendum.html', '第三幕要图单补充（Lucia 已定）'),
  ('episodes/ep02-yogacara-world/art-review-act01.md', O2 + '/art-review-act01.html', '第一幕原画验收和镜头调整记录'),
  ('episodes/ep02-yogacara-world/README.md', O2 + '/readme.html', '上集说明'),
  ('episodes/ep03-yogacara-experience/README.md', O3 + '/index.html', '下集入口'),
@@ -167,6 +168,7 @@ DOCS = [  # (md 相对仓库根, 输出文件, 网页标题)
 SITE = 'https://sandbox.luciacosmos.com/static/storybook/'
 for src, dst, _ in DOCS: LINKS[src] = SITE + os.path.relpath(dst, OUT)
 LINKS['episodes/ep02-yogacara-world/preview/act01/index.html'] = SITE + 'ep02-yogacara-world/act01/index.html'
+LINKS['episodes/ep02-yogacara-world/storyboard-act03-check.md'] = SITE + 'ep02-yogacara-world/storyboard-act03-check.html'
 for _n in ('01', '02', '03'): LINKS[f'episodes/ep02-yogacara-world/storyboard-act{_n}.md'] = SITE + f'ep02-yogacara-world/storyboard-act{_n}.html'
 for k in ('assets/art-library/README.md', 'assets/art-library/index.md', 'assets/art-library/gallery.html'): LINKS[k] = SITE + 'art-library/gallery.html'
 for src, dst, t in DOCS:

@@ -106,7 +106,7 @@ def publish(D, page, conv, inline, O2, raw):
     kind = lambda a: ('old', '第二幕旧画 · 复用') if a in OLD else ('svgk', '书中插画 · 程序画，已有第一版') if a == 'P01' else ('new', '新增原画 · 待画（ChatGPT）')
     b = ['<h1>第二集 · 第三幕｜心灵与身体</h1><p class="sub">《唯识学对占星学的启发（一）· 上》　分镜与要图单审阅页 · <b>分镜和要图单由 ChatGPT 编写（2026-12-29 第一版），这一页照两份源稿原样排出来，源稿没有改动；十二张原画还没交</b></p>',
          '<p class="legend"><span class="k old">第二幕旧画 · 复用</span><span class="k new">新增原画 · 待画</span><span class="k svgk">书中插画（程序画）</span><span class="k ask">制作上要留意</span></p>',
-         '<p>页内：<a href="#strip">连续画面</a> · <a href="#map">配音和画面对照</a> · <a href="#frames">逐个画面</a> · <a href="#new">十二张新画</a> · <a href="#join">幕间交接</a>　｜　<a href="storyboard-act03-check.html"><b>制作检查（先看这个）</b></a> · <a href="act03-p01/index.html"><b>P01 书中插画</b></a> · <a href="art-requests-act03.html">要图单全文</a></p>',
+         '<p>页内：<a href="#strip">连续画面</a> · <a href="#map">配音和画面对照</a> · <a href="#frames">逐个画面</a> · <a href="#new">十二张新画</a> · <a href="#join">幕间交接</a>　｜　<a href="storyboard-act03-check.html"><b>制作检查（先看这个）</b></a> · <a href="act03-p01/index.html"><b>P01 书中插画</b></a> · <a href="art-requests-act03.html">要图单全文</a> · <a href="art-requests-act03-addendum.html"><b>要图单补充（Lucia 已定，现在是 14 张）</b></a></p>',
          conv(D['head'].split('\n', 1)[1], SB),
          f'<h2 id="strip">连续画面（按顺序，左右滑动）</h2><p class="sm">旧画是整幅的小图，没有照分镜的取景裁；虚线框是还没画的；P01 是照分镜取景裁过的。秒数是按字数在真实录音里估的。</p><div class="strip">']
     for f in F: b.append(f'<a href="#f{f["n"]}" class="cell">{thumb(f)}<i>{f["n"]:02d} {html.escape(f["title"])} · {f["art"]}<br>约 {f["len"]:.1f} 秒</i></a>')
