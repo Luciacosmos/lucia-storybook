@@ -4,6 +4,7 @@
    ② 10 她膝上那一页的星图（照网站星图的样式画，贴在书页的透视上）；
    ③ 16、28–29 玻璃上的倒影（原画另交的图层 03-reflection.png，由淡到显 / 由显到淡）；
    ④ 17 纸上的星图和火星、土星的四分相（照网站星图的样式，一步步画出来）；
+   ⑦ 24–26「同一个星体配置」那一句：纸上三栏，每栏一幅小画（取自原画）加一行字；
    ⑤ 20 另一只手按住他的手腕（图层 05-hand.png，从右上方滑进来）；
    ⑥ 30 苹果树分层原画和风（js/apple-scene.js，第一集做好的），苹果不落。
    星图只是书上、纸上的一张图：不发光，不向人连线。
@@ -66,12 +67,7 @@
       [X(12) - 0.8, 640, 470, 1.3], [L(12).s0 + 0.7, 640, 470, 1.3], [C(12, 2) - 0.3, 1030, 428, 1.32], [C(12, 2) + 0.7, 1036, 427, 1.33]] },
     { n: '23', img: 'bridge', t0: C(12, 2), fade: 1.3, cam: [                                              // 23 在与他有着重要关系的人身上（桥上相遇）
       [C(12, 2) - 0.65, 836, 430, 1.1], [L(12).s1, 812, 345, 1.42], [X(13) + 0.7, 812, 343, 1.44]] },
-    { n: '24', img: 'p04', t0: X(13), fade: 1.3, cam: [                                                    // 24 我的心理活动（她的脸）
-      [X(13) - 0.65, 650, 400, 1.24], [C(13, 2) + 0.5, 612, 384, 1.36]] },
-    { n: '25', img: 'p01', t0: C(13, 2), fade: 1.0, cam: [                                                 // 25 他人的行为（她眼里的提灯人）
-      [C(13, 2) - 0.5, 730, 500, 1.4], [C(13, 3) + 0.5, 695, 490, 1.5]] },
-    { n: '26', img: 'n08', t0: C(13, 3), fade: 1.0, kind: 'lamp', lamp: [681, 640, 300], cam: [            // 26 我与他人之间（提灯人眼里的她）
-      full(C(13, 3) - 0.5), [X(14) + 0.9, 930, 420, 1.22]] },
+    { n: '24–26', kind: 'tri', t0: X(13), fade: 1.3 },                                                    // 24–26 同一个星体配置：纸上三栏，文字配小画（Lucia 2026-12-29：这句抽象，用文字表达）
     { n: '27', img: 'n09', t0: X(14), fade: 2.0, cam: [                                                    // 27 在梦里（长路与高墙，只是一瞥）
       full(X(14) - 1), [X(15) + 1, 836, 500, 1.3]] },
     { n: '28–29', img: 'n03', t0: X(15), fade: 2.0, kind: 'refl', cam: [                                   // 28「我」（玻璃上的脸）→「我所经验的世界」（拉开）→ 29 倒影淡去，找到窗外的苹果
@@ -196,6 +192,39 @@
     if (pen) tf(q.pen, 'translate(' + f1(pen[0] - 3) + ',' + f1(pen[1] - 3) + ')');
   }
 
+
+  /* ---------- 24–26：同一个星体配置 → 三种描述（纸上：上面是火星、土星和四分相，下面三栏，每栏一幅小画加一行字） ---------- */
+  var TRI = [['p04', '240 155 720 450', '我的心理活动'], ['p01', '420 290 560 350', '他人的行为'], ['n08', '180 40 1400 875', '我与他人之间发生的事情']];
+  function buildTri(g, df) {
+    var q = { col: [], br: [] }, rg = el('radialGradient', { id: 'pvig2', cx: 0.5, cy: 0.46, r: 0.78 }, df), PC2 = SB.chartCol;
+    el('stop', { offset: 0.55, 'stop-color': '#7a5a28', 'stop-opacity': 0 }, rg); el('stop', { offset: 1, 'stop-color': '#7a5a28', 'stop-opacity': 0.3 }, rg);
+    el('rect', { width: 1920, height: 1080, fill: '#EDE2C8' }, g); el('rect', { width: 1920, height: 1080, fill: 'url(#pvig2)' }, g);
+    q.head = el('g', {}, g);
+    [['mars', 820], ['saturn', 1100]].forEach(function (m) {
+      el('circle', { cx: m[1], cy: 120, r: 50, fill: '#f6ecd4', stroke: PC2[m[0]], 'stroke-width': 3 }, q.head);
+      SB.glyph(q.head, m[0], 62, PC2[m[0]], 1.7).setAttribute('transform', 'translate(' + m[1] + ',120)');
+    });
+    el('line', { x1: 880, y1: 120, x2: 1040, y2: 120, stroke: '#DD3333', 'stroke-width': 4, 'stroke-dasharray': '15 9', 'stroke-linecap': 'round' }, q.head);
+    el('text', { x: 960, y: 236, 'font-size': 50, 'text-anchor': 'middle', fill: INK, stroke: INK, 'stroke-width': 0.8, 'letter-spacing': 8, text: '同一个星体配置' }, q.head);
+    TRI.forEach(function (c, i) {
+      var cx = 345 + i * 615, w = 520, h = 325, x = cx - w / 2, y = 352, cg = el('g', {}, g);
+      q.br.push(SB.ink(g, SB.seg(960 + (i - 1) * 60, 262, cx, y - 22, 1.2, 40 + i), { w: 2.4, c: SB.SEPIA, o: 0.7 }));
+      var cp = el('clipPath', { id: 'tric' + i }, df); el('rect', { x: x, y: y, width: w, height: h, rx: 14 }, cp);
+      el('rect', { x: x + 7, y: y + 9, width: w, height: h, rx: 14, fill: '#1a2030', opacity: 0.22 }, cg);
+      var sv = el('svg', { x: x, y: y, width: w, height: h, viewBox: c[1], preserveAspectRatio: 'xMidYMid slice' }, el('g', { 'clip-path': 'url(#tric' + i + ')' }, cg));
+      el('image', { href: 'img/' + c[0] + '.jpg', width: W, height: H }, sv);
+      el('rect', { x: x, y: y, width: w, height: h, rx: 14, fill: 'none', stroke: '#8a744a', 'stroke-width': 3 }, cg);
+      el('text', { x: cx, y: y + h + 82, 'font-size': 50, 'text-anchor': 'middle', fill: INK, stroke: INK, 'stroke-width': 0.8, 'letter-spacing': 3, text: c[2] }, cg);
+      q.col.push(cg);
+    });
+    return q;
+  }
+  function drawTri(q, t) {
+    var i, a;
+    SB.show(q.head, ss(L(13).s0 - 0.2, L(13).s0 + 0.9, t));
+    for (i = 0; i < 3; i++) { a = C(13, i + 1); SB.drawTo(q.br[i], ss(a - 0.3, a + 0.4, t)); SB.show(q.col[i], ss(a + 0.1, a + 1.0, t)); }
+  }
+
   function camAt(ks, t) {
     var a, b, u, i;
     if (t <= ks[0][0]) a = b = ks[0], u = 0;
@@ -215,6 +244,7 @@
       if (s.canvas) return;
       s.g = el('g', {}, svg); s.g.style.display = 'none'; s.g._hid = 1;
       if (s.kind === 'paper') { s.q = buildPaper(s.g, df); return; }
+      if (s.kind === 'tri') { s.q = buildTri(s.g, df); return; }
       s.cg = el('g', {}, s.g);
       if (s.kind === 'apple') { s.q = SB.appleScene(s.cg, df); return; }
       el('image', { href: 'img/' + s.img + '.jpg', width: W, height: H, preserveAspectRatio: 'none' }, s.cg);
@@ -245,6 +275,7 @@
       }
       SB.show(s.g, v); if (v <= 0.004) continue;
       if (s.kind === 'paper') { drawPaper(s.q, t); continue; }
+      if (s.kind === 'tri') { drawTri(s.q, t); continue; }
       c = camAt(s.cam, t);
       tf(s.cg, 'translate(' + f1(960 - c[0] * c[2] * K) + ',' + f1(540 - c[1] * c[2] * K) + ') scale(' + Math.round(c[2] * K * 10000) / 10000 + ')');
       if (s.kind === 'stars') drawStars(s.q, t);
