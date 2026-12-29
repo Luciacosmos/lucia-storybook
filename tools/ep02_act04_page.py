@@ -19,6 +19,8 @@ CUE = {2: '进一步移向', 3: '理解整个宇宙', 5: '近代机械论', 7: '
        12: '人类的主观世界', 15: '浩瀚与神秘', 18: '生命的无常', 21: '月亮', 22: '树叶本身', 24: '外在的客观世界', 27: '很少意识到',
        30: '为什么', 32: '又为什么'}
 GAP, GAP_SEC, LEAD, NF, NP = 0.45, 1.2, 1.5, 34, 18
+TLJS = os.path.join(EP2, 'preview/act04/js/timeline.js')
+REAL = {2: 1, 3: 4, 5: 1, 7: 4, 8: 6, 10: 2, 11: 4, 12: 5, 15: 1, 18: 1, 21: 1, 22: 2, 24: 2, 27: 1, 30: 1, 32: 1}   # 画面 → 这一段的第几条字幕
 
 def parse():
     md = open(SB, encoding='utf-8').read()
@@ -66,6 +68,12 @@ def check(paras):
             c = CUE[f['n']]; assert txt.count(c) == 1, (f['n'], c)
             f['cue'] = c; f['t0'] = p_t0 + d * txt.index(c) / len(txt)
     total = f_end + 4.0   # 末帧留 4 秒给幕间
+    real = os.path.exists(TLJS)
+    if real:                                    # 有试片了：用它的真实时间表。REAL = 试片里实际换画的字幕条（有几处比分镜提前，见制作准备）
+        js = open(TLJS, encoding='utf-8').read(); TLD = json.loads(js[js.index('{'):js.rindex('}') + 1]); total = TLD['dur']
+        for f in F:
+            sh = TLD['shots'][f['p'] - 1]
+            f['t0'] = sh['n0'] if f['own'] else sh['cues'][REAL[f['n']]]['t0']
     for a, b in zip(F, F[1:] + [dict(t0=total)]): a['len'] = b['t0'] - a['t0']
     F[0]['len'] += F[0]['t0']; F[0]['t0'] = 0
     arts = {}
@@ -81,7 +89,7 @@ def check(paras):
         s = sum(x['len'] for x in fs)
         for x in fs: x['run'] = (s, [y['n'] for y in fs])
     print(f'第四幕（手写源稿，没有改动）：{len(F)} 个画面，{len(own)} 段旁白逐字核对通过，承接 {len(F) - len(own)} 个；'
-          f'新画 {len(N)} 张，旧画 {len(OLD)} 张用 {sum(len(arts[a]) for a in OLD)} 次；录音合计 {sum(dur.values()):.0f} 秒，全幕约 {total:.0f} 秒（估）')
+          f'新画 {len(N)} 张，旧画 {len(OLD)} 张用 {sum(len(arts[a]) for a in OLD)} 次；录音合计 {sum(dur.values()):.0f} 秒，全幕 {total:.1f} 秒' + ('（试片的真实时间表）' if real else '（估）'))
     if os.environ.get('ACT04_TABLE'):
         for f in F: print(f'{f["n"]:02d} {f["art"]:<14} n{f["p"]:02d} t0 {f["t0"]:6.1f} len {f["len"]:4.1f}  {f["cue"] or ""}')
     return dict(md=md, head=head, F=F, N=N, dur=dur, total=total, arts=arts, paras=paras)
@@ -102,13 +110,13 @@ def publish(D, page, conv, inline, O2):
         if s > 9.5 and ns[0] == f['n']: out.append(f'<span class="k ask">同一幅连着 {s:.0f} 秒</span>')
         return ''.join(out)
     kind = lambda a: ('old', '旧画 · 复用') if a in OLD else ('new', '新增原画 · ' + ('已交付' if a in have else '待画'))
-    b = ['<h1>第二集 · 第四幕｜当心灵与世界分离</h1><p class="sub">《唯识学对占星学的启发（一）· 上》　分镜与要图单审阅页 · <b>分镜和要图单由 ChatGPT 编写（第二版），这一页照两份源稿原样排出来，没有改动；配音已有，原画还没交。</b></p>',
+    b = ['<h1>第二集 · 第四幕｜当心灵与世界分离</h1><p class="sub">《唯识学对占星学的启发（一）· 上》　分镜与要图单审阅页 · <b>分镜和要图单由 ChatGPT 编写（第二版），这一页照两份源稿原样排出来，没有改动；十七张原画和三张配套图已交付，<a href="act04/index.html">看第四幕试片</a> · <a href="episode/index.html">前四幕连续</a></b></p>',
          '<p class="legend"><span class="k old">旧画 · 复用</span><span class="k new">新增原画</span><span class="k ask">制作上要留意</span></p>',
-         '<p>页内：<a href="#strip">连续画面</a> · <a href="#map">配音和画面对照</a> · <a href="#frames">逐个画面</a> · <a href="#new">十七张新画</a>　｜　<a href="storyboard-act04-check.html"><b>制作准备（先看这个：我能做的动画、建议补的几样）</b></a> · <a href="art-requests-act04.html">要图单全文</a></p>',
+         '<p>页内：<a href="#strip">连续画面</a> · <a href="#map">配音和画面对照</a> · <a href="#frames">逐个画面</a> · <a href="#new">十七张新画</a>　｜　<a href="storyboard-act04-check.html"><b>制作准备和原画验收</b></a> · <a href="art-requests-act04.html">要图单全文</a></p>',
          conv(D['head'].split('\n', 1)[1], SB),
-         '<h2 id="strip">连续画面（按顺序，左右滑动）</h2><p class="sm">旧画的小图是整幅的，没有照取景裁；新画还没交，先用虚线框占位。秒数是按字数在真实录音里估的。</p><div class="strip">']
+         '<h2 id="strip">连续画面（按顺序，左右滑动）</h2><p class="sm">小图是整幅的，没有照取景裁。秒数取自试片的时间表（真实配音）。</p><div class="strip">']
     for f in F: b.append(f'<a href="#f{f["n"]}" class="cell">{thumb(f)}<i>{f["n"]:02d} {html.escape(f["title"])} · {f["art"]}<br>约 {f["len"]:.1f} 秒</i></a>')
-    b.append(f'</div><h2 id="map">配音和画面对照（18 段录音 ↔ 34 个画面）</h2><p class="sm">18 段都是 2026-12-29 已配好的原录音，逐字和文稿、分镜核对过，一段只起一次，句尾都完整，不用重配。「承接上画」的 16 个画面不另起旁白，换在表里那几个字上。全幕估计约 {mmss(D["total"])}（录音 {sum(D["dur"].values()):.0f} 秒 + 句间停顿，还没算为偏短的画面加的停顿）。</p>'
+    b.append(f'</div><h2 id="map">配音和画面对照（18 段录音 ↔ 34 个画面）</h2><p class="sm">18 段都是 2026-12-29 已配好的原录音，逐字和文稿、分镜核对过，一段只起一次，句尾都完整，不用重配。「承接上画」的 16 个画面不另起旁白，换在表里那几个字上。全幕 {mmss(D["total"])}（录音 {sum(D["dur"].values()):.0f} 秒 + 句间停顿 + 三处加的停顿）。有几处比分镜提前换画，见制作准备。</p>'
              '<div class="tw"><table><tr><th>画面</th><th>素材</th><th>录音</th><th>旁白（承接的写换画的字）</th><th>起点</th><th>停留</th><th></th></tr>')
     for f in F:
         if f['own']: txt = html.escape(f['own']); rec = f'n{f["p"]:02d}（{D["dur"]["n%02d" % f["p"]]:.1f} 秒）'

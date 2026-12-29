@@ -1,7 +1,7 @@
 /* 由 build/build.py 生成，别手改 */
 window.EPISODE = {
- "dur": 672.26,
- "audio": "audio/ep02.mp3?v=67226",
+ "dur": 885.16,
+ "audio": "audio/ep02.mp3?v=88516",
  "acts": [
   {
    "dir": "act01",
@@ -47,7 +47,7 @@ window.EPISODE = {
    "no": "第三幕",
    "title": "心灵与身体",
    "dur": 268.08,
-   "len": 268.08,
+   "len": 267.08,
    "off": 404.18,
    "scripts": [
     "js/timeline.js?v=1",
@@ -57,6 +57,25 @@ window.EPISODE = {
    ],
    "match": null,
    "pre": ""
+  },
+  {
+   "dir": "act04",
+   "no": "第四幕",
+   "title": "当心灵与世界分离",
+   "dur": 213.9,
+   "len": 213.9,
+   "off": 671.26,
+   "scripts": [
+    "js/timeline.js?v=1",
+    "js/spots-data.js?v=1",
+    "js/engine.js?v=1",
+    "js/clock-scene.js?v=1",
+    "js/chart.js?v=1",
+    "js/scenes.js?v=1",
+    "js/boot.js?v=1"
+   ],
+   "match": null,
+   "pre": "<canvas id=\"clock\" width=\"1672\" height=\"941\" style=\"position:absolute;inset:0;width:100%;height:100%;display:none\"></canvas>"
   }
  ]
 };

@@ -50,7 +50,7 @@ function render(t,a,b){
  place(c,'follower',1496,570,448,phi+180+9-1.55*t*32/20);
  place(c,'walk',-146,464,1230,0,1,0,0);
  brass(c,1077,678,1077,892,23);for(let yy of [678,744,758,869,884])brass(c,1059,yy,1095,yy,10);for(let [rr,col] of [[25,'#38251f'],[22,'#e0a551'],[17,'#885225'],[13,'#eec577']])circle(c,1077,675,rr,col);
- if(SIDE)place(c,'woman-side',342,614,234,0,1,SIDE_X,SIDE_Y);else place(c,'woman',342,614,234,0,1,509,1497);
+ if(window.SB.clock.noWoman){}else if(SIDE)place(c,'woman-side',342,614,234,0,1,SIDE_X,SIDE_Y);else place(c,'woman',342,614,234,0,1,509,1497);   // noWoman：第四幕用，栈道上不站人
  let g=c.createLinearGradient(0,760,0,H);g.addColorStop(0,'#03172b00');g.addColorStop(1,'#041a30e6');c.fillStyle=g;c.fillRect(0,760,W,181);c.restore()
 }
 window.SB.clock={ready:ready,ok:false,render:render};ready.then(function(){window.SB.clock.ok=true});

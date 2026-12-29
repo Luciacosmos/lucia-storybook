@@ -148,7 +148,7 @@ def conv(md, base):
 CSS = open(os.path.join(T, 'pages.css'), encoding='utf-8').read()
 def page(path, title_, body, nav=True):
     up = os.path.relpath(OUT, os.path.dirname(path))
-    navh = f'<nav><a href="{up}/ep02-yogacara-world/index.html">上下集总览</a> · <a href="{up}/ep02-yogacara-world/act01/index.html">第一幕试片</a> · <a href="{up}/ep02-yogacara-world/storyboard-act01.html">第一幕分镜审阅</a> · <a href="{up}/ep02-yogacara-world/storyboard-act02.html">第二幕分镜审阅</a> · <a href="{up}/ep02-yogacara-world/storyboard-act03.html">第三幕分镜审阅</a> · <a href="{up}/ep02-yogacara-world/act03/index.html">第三幕试片</a> · <a href="{up}/ep02-yogacara-world/storyboard-act04.html">第四幕分镜审阅</a> · <a href="{up}/ep02-yogacara-world/episode/index.html">前三幕连续</a> · <a href="{up}/art-library/gallery.html">原画库</a></nav>' if nav else ''
+    navh = f'<nav><a href="{up}/ep02-yogacara-world/index.html">上下集总览</a> · <a href="{up}/ep02-yogacara-world/act01/index.html">第一幕试片</a> · <a href="{up}/ep02-yogacara-world/storyboard-act01.html">第一幕分镜审阅</a> · <a href="{up}/ep02-yogacara-world/storyboard-act02.html">第二幕分镜审阅</a> · <a href="{up}/ep02-yogacara-world/storyboard-act03.html">第三幕分镜审阅</a> · <a href="{up}/ep02-yogacara-world/act03/index.html">第三幕试片</a> · <a href="{up}/ep02-yogacara-world/storyboard-act04.html">第四幕分镜审阅</a> · <a href="{up}/ep02-yogacara-world/act04/index.html">第四幕试片</a> · <a href="{up}/ep02-yogacara-world/episode/index.html">前四幕连续</a> · <a href="{up}/art-library/gallery.html">原画库</a></nav>' if nav else ''
     open(path, 'w', encoding='utf-8').write(f'<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title_}</title><style>{CSS}</style></head><body>{navh}\n{body}\n</body></html>')
 DOCS = [  # (md 相对仓库根, 输出文件, 网页标题)
  ('episodes/yogacara-part1-overview.md', O2 + '/index.html', '唯识学对占星学的启发（一）上下集 · 制作总览'),
@@ -169,7 +169,7 @@ DOCS = [  # (md 相对仓库根, 输出文件, 网页标题)
 ]
 SITE = 'https://sandbox.luciacosmos.com/static/storybook/'
 for src, dst, _ in DOCS: LINKS[src] = SITE + os.path.relpath(dst, OUT)
-for _a in ('act01', 'act02', 'act03', 'episode'): LINKS[f'episodes/ep02-yogacara-world/preview/{_a}/index.html'] = SITE + f'ep02-yogacara-world/{_a}/index.html'
+for _a in ('act01', 'act02', 'act03', 'act04', 'episode'): LINKS[f'episodes/ep02-yogacara-world/preview/{_a}/index.html'] = SITE + f'ep02-yogacara-world/{_a}/index.html'
 for _n in ('03', '04'): LINKS[f'episodes/ep02-yogacara-world/storyboard-act{_n}-check.md'] = SITE + f'ep02-yogacara-world/storyboard-act{_n}-check.html'
 for _n in ('01', '02', '03', '04'): LINKS[f'episodes/ep02-yogacara-world/storyboard-act{_n}.md'] = SITE + f'ep02-yogacara-world/storyboard-act{_n}.html'
 for k in ('assets/art-library/README.md', 'assets/art-library/index.md', 'assets/art-library/gallery.html'): LINKS[k] = SITE + 'art-library/gallery.html'
