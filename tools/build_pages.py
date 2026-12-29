@@ -154,9 +154,9 @@ def thumb(f, cls='th'):
     if f['kind'] == 'new': return f'<div class="{cls} todo"><b>待绘</b><span>{f["art"]} {html.escape(B.NEW[f["art"]][0])}</span></div>'
     return f'<div class="{cls} svg"><b>书中插画</b><span>程序画 · 待制作</span></div>'
 base = os.path.join(EP2, 'storyboard-act01.md')
-b = [f'<h1>第二集 · 第一幕｜星图究竟在描述什么？</h1><p class="sub">《唯识学对占星学的启发（一）· 上》我们是如何认识这个世界的？　分镜与要图单审阅页 · <b>草稿，待 Lucia 审阅</b></p>',
+b = [f'<h1>第二集 · 第一幕｜星图究竟在描述什么？</h1><p class="sub">《唯识学对占星学的启发（一）· 上》我们是如何认识这个世界的？　分镜与要图单审阅页 · <b>Lucia 2026-12-29 已审定，原画待绘</b></p>',
      '<p class="legend"><span class="k old">已有原画 · 可以复用</span><span class="k new">新增原画 · 待绘</span><span class="k lay">需要分层</span><span class="k svgk">SVG / 书中插画（程序画）</span><span class="k ask">待 Lucia 决定</span></p>',
-     '<p>页内：<a href="#strip">连续画面</a> · <a href="#narr">完整旁白</a> · <a href="#frames">逐个画面</a> · <a href="#old">复用清单</a> · <a href="#new">新增原画</a> · <a href="#join">前后衔接</a> · <a href="#ask">待决定</a> · <a href="#stat">统计</a> · <a href="art-requests-act01.html">要图单全文</a></p>',
+     '<p>页内：<a href="#strip">连续画面</a> · <a href="#narr">完整旁白</a> · <a href="#frames">逐个画面</a> · <a href="#old">复用清单</a> · <a href="#new">新增原画</a> · <a href="#join">前后衔接</a> · <a href="#ask">已定的九件事</a> · <a href="#stat">统计</a> · <a href="art-requests-act01.html">要图单全文</a></p>',
      conv(head.split('\n', 1)[1], base),
      '<h2 id="strip">连续画面（按顺序，左右滑动）</h2><p class="sm">旧画的小图已经按分镜里的取景裁过；虚线框是还没画的。</p><div class="strip">']
 for f in B.F:
@@ -186,7 +186,7 @@ for k, (t, d) in B.NEW.items():
     b.append(f'<tr><td><b>{k}</b></td><td>{html.escape(t)}</td><td>{html.escape(d)}</td><td>{"、".join("%02d" % f["n"] for f in fs)}</td><td>{LATER[k]}</td></tr>')
 b.append('</table></div><p>每一张的完整要求（尺寸、像素、参考图、不能画什么）见 <a href="art-requests-act01.html">要图单</a>。</p>')
 t_html = conv(stats + '\n' + tail, base)
-t_html = t_html.replace('<h2>统计</h2>', '<h2 id="stat">素材与画面预算统计</h2>').replace('<h2>和第一集结尾、第二幕开场的衔接</h2>', '<h2 id="join">和第一集结尾、第二幕开场的衔接</h2>').replace('<h2>待 Lucia 决定</h2>', '<h2 id="ask"><span class="k ask">待 Lucia 决定</span></h2>')
+t_html = t_html.replace('<h2>统计</h2>', '<h2 id="stat">素材与画面预算统计</h2>').replace('<h2>和第一集结尾、第二幕开场的衔接</h2>', '<h2 id="join">和第一集结尾、第二幕开场的衔接</h2>').replace('<h2>Lucia 2026-12-29 定的九件事</h2>', '<h2 id="ask">Lucia 2026-12-29 定的九件事</h2>')
 b.append(t_html)
 page(O2 + '/storyboard-act01.html', '第二集第一幕 · 分镜与要图单审阅', '\n'.join(b))
 print('已发布到', OUT)
