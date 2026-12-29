@@ -166,6 +166,7 @@ DOCS = [  # (md 相对仓库根, 输出文件, 网页标题)
  ('episodes/ep02-yogacara-world/storyboard-act05.md', O2 + '/storyboard-act05.html', '第五幕分镜（ChatGPT 第一版）'),
  ('episodes/ep02-yogacara-world/art-requests/act05.md', O2 + '/art-requests-act05.html', '第五幕初步要图单（ChatGPT 第一版）'),
  ('episodes/ep02-yogacara-world/art-requests/act05-addendum.md', O2 + '/art-requests-act05-addendum.html', '第五幕要图单补充（Lucia 已定）'),
+ ('episodes/ep02-yogacara-world/storyboard-act05-art-check.md', O2 + '/storyboard-act05-art-check.html', '第五幕首批原画验收'),
  ('episodes/ep02-yogacara-world/storyboard-act05-check.md', O2 + '/storyboard-act05-check.html', '第五幕制作检查'),
  ('episodes/ep02-yogacara-world/art-review-act01.md', O2 + '/art-review-act01.html', '第一幕原画验收和镜头调整记录'),
  ('episodes/ep02-yogacara-world/README.md', O2 + '/readme.html', '上集说明'),
