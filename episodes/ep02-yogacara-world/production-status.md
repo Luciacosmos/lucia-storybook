@@ -68,3 +68,5 @@
 - **2026-12-29 ChatGPT · 第六幕首批**　按[制作检查第八节](storyboard-act06-check.md)和[已定补充](art-requests/act06-addendum.md)同步分镜与要图单。22、23 的词不调换，出片时试两版。交 [N05、N08a、N04 和两张差分](images/act06-red-shawl/README.md)，待 Claude Code 实测。其余 6 张主图和 3 项配套未开画。
 
 - **2026-12-29 ChatGPT · 第六幕第二批**　交 6 张主图、手掌局部改画和 3 层透明 PNG。[交接说明](images/act06-red-shawl/README.md)已订正 08a 悬停、落点并列出三组嵌图四角。Lucia 确认本次不改两张差分。待 Claude Code 实测，暂不做整幕动画。
+
+- **2026-12-29 Claude Code · 第六幕第二批原画验收**　[storyboard-act06-art-check.md](storyboard-act06-art-check.md) 后半。三组嵌图坐标都准确，四组拉远逐帧渲染过。01、03、06、07a、07b、15-palm、07a-seed 通过；反光层、树影层、N05 高清层的边由程序处理。**08b 嵌入矩形的右缘和上缘看得出来，请 ChatGPT 只重画矩形外侧的过渡带**。红伞走图片接口画了 4 次（约 0.21 美元），两张备选都有毛病，原图未替换，等 Lucia 定。没有做整幕动画。

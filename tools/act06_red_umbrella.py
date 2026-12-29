@@ -16,18 +16,22 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / 'episodes/ep02-yogacara-world/images/act06-red-shawl'
 WORK = ROOT / 'tools/act06-red-umbrella'; LOG = ROOT / 'tools/act06-red-umbrella-log.jsonl'
-APPROVED_CALLS = 0              # 还没批
+APPROVED_CALLS = 4              # 2026-12-29 批了（LC-0340；Lucia 转达）：最多 4 次
 STOP_IF_ONE_COSTS_OVER = 0.10   # 美元
 X0, SIDE = 40, 941              # 裁块：x 40–981，整幅高
-EDIT = [(150, 50), (640, 50), (640, 330), (345, 330), (345, 420), (150, 420)]   # 原画坐标：母亲上半身、手臂和女孩头顶上方
+EDIT = [(352, 12), (660, 12), (660, 228), (400, 228), (392, 278), (288, 278), (288, 176), (352, 176)]   # 第 4 次：第 3 次的构图对了，但伞顶和伞左缘被蒙版边切平；往上、往右多开一点，并要求伞整个画在里面
 PROMPT = (
-    'Edit only the transparent area of the mask. It has started to rain. The mother in the green dress (standing on the left, '
-    'behind the little girl in the blue coat) now holds an open RED umbrella in her raised hand, sheltering the girl: the red '
-    'canopy is directly above the girl\'s head, the wooden shaft runs down to the mother\'s hand. The umbrella is the same warm '
-    'vermilion red as the umbrella reflected in the puddle at the girl\'s feet. Keep the mother\'s face, hair, dress and the '
-    'girl exactly as they are; keep the flower stall, awning and blossoms behind them. Same illustration style as the rest of '
-    'the picture: detailed hand-drawn picture-book illustration with fine ink hatching and coloured-pencil texture, warm muted '
-    'colours. No text, no extra people, do not draw rain streaks.'
+    'Edit only the transparent area of the mask; everything else must stay exactly as it is. The mother in the green dress now '
+    'holds an open RED umbrella over the little girl in the blue coat. Draw her other hand raised in front of her chest, with a '
+    'green sleeve, gripping the wooden shaft; the shaft rises up and to the right from her hand to a large round vermilion-red '
+    'canopy above the girl\'s head, to the right of the mother\'s face, in front of the flower stall. The WHOLE canopy must '
+    'be drawn inside the edited area with a clear margin: its rounded top and its left rim are complete and must not touch or '
+    'be cut off by the top edge or the left edge of the area (leave a gap of background between the canopy and the mother\'s '
+    'face). The canopy is clearly connected by the shaft to her hand. Keep the yellow cloth awning of the stall visible to the '
+    'right of the umbrella. Do not change the mother\'s face or black hair, the girl, or the hand resting on the girl\'s shoulder. Below the '
+    'canopy keep the stall and its flower pots visible. Same illustration style as the rest of the picture: detailed hand-drawn '
+    'picture-book illustration with fine ink hatching and coloured-pencil texture, warm muted colours; the red matches the '
+    'umbrella reflected in the puddle. No rain streaks, no text, no extra people.'
 )
 
 

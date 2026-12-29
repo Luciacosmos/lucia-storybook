@@ -161,3 +161,142 @@ N08a 把枝梢和两片叶子画在了底图里。落果时枝要回弹、叶子
 - 没有做整幕动画和试片，等其余原画交齐。
 - 合成都是静止图。悬停时的浮动、续落、落地的弹跳、三步换入的节奏要等做片时看。
 - 手机真机没有测。
+
+---
+
+# 第二批原画验收（2026-12-29）
+
+> 对象是 ChatGPT 交的第二批（提交 04cf9aa）：[01.png](images/act06-red-shawl/01.png)、[03.png](images/act06-red-shawl/03.png)、[06.png](images/act06-red-shawl/06.png)、[07a.png](images/act06-red-shawl/07a.png)、[07b.png](images/act06-red-shawl/07b.png)、[08b.png](images/act06-red-shawl/08b.png)、[15-palm.png](images/act06-red-shawl/15-palm.png)，和三层透明图 05-reflection、07a-seed、07a-shadow。每张都打开看过。四组拉远是用程序照镜头公式逐帧渲染的（每组 72–84 帧，高清近图用同一变换叠在嵌入矩形上），截了关键帧，也存了短片。短片是程序渲染的，不是正式播放器，没有旁白、字幕和特效。没有做整幕动画，没有改分镜、旁白、字幕和原画。
+
+## 汇总
+
+**一、已通过，可以直接制作**
+
+- 01.png、03.png、06.png、07a.png、07b.png、15-palm.png、07a-seed.png。
+- 三组嵌图的坐标都准确：N05 ⊂ N06、N07a ⊂ N07b、N08a ⊂ N08b。
+- N08a 用订正后的悬停 (605,471)、落点 (610,850) 复验通过。
+
+**二、可以通过程序、蒙版或镜头调整解决（我来做，不用改图）**
+
+- N05 → N06 拉远途中，高清 N05 的四边在呢子外套上露出一条清晰和模糊的分界。把高清层裁到木框外缘以内就没有了。
+- 05-reflection.png 太淡（最浓处只有 15%），而且上下各超出玻璃一点。程序加到 3 倍浓度，并裁到玻璃内框里。
+- 07a-shadow.png 在右上角被图边切断，拉远到 N07b 时会在桌面右上露出一小段直边。加一段渐隐。
+- 画面 03：A05-15 的白花比 N01 的白花大 2.5–3.8 倍，做不到「钉住花心叠化」。改成蓝蝶飞起时叠化，不钉花心。
+- 画面 03：N01 左下取景时最下面一条鱼在字幕区里，白花、花瓣和另两条鱼看得见。够用。
+- 画面 15 → 16：手掌特写的背景是虚化的草坡，N03 是山谷。两幅之间用切，不叠化。
+- 母图切到 N08a：在枝梢近景里叠化，树、枝和苹果纹丝不动，只有远处的云淡去。
+
+**三、需要 ChatGPT 局部修改**
+
+- **08b.png**：嵌入矩形的右缘和上缘在画面上看得出来。见第二组第 3 项。
+- 分镜画面 28 写的「退至肩背、全身」，N06 实际画到大腿。只是文字要同步，图不用改。
+
+**四、需要 Lucia 决定**
+
+- 红伞：接口画了 4 次，两张备选都有毛病，见最后一节。
+- N06 旅人没有画全身，画到大腿。我看效果是好的（见下），请确认可以。
+
+## 一、构图与取景
+
+| 图 | 画面 | 结果 |
+|---|---|---|
+| 01.png 河岸 | 03–04 | 通过。白花和浅水鱼在左下，船在桥下正中，桥上两人、屋顶白猫和飞鸟都在。1.5 倍近景清楚（[取景](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-n01-views.jpg)，白线以下是字幕区）。从船抬到桥心是一次上移，机位够用 |
+| 03.png 木廊 | 16–17 | 通过。掌心 (870,373) 实测一致。掌心、沿手臂、侧脸三个 1.5 倍近景都清楚，脸和手都在字幕区上面（[取景](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-n03-views.jpg)）。她闭着眼迎风，膝上有书，廊外有梯田、溪流和村庄 |
+| 06.png 旅人 | 28–29 | 通过。见下 |
+| 07a.png 白纸 | 41–42 | 通过。纸在 x 248–1420、y 57–880，中心 (833,468)，放得下直径 560 的圆。右上角有三颗水珠 |
+| 07b.png 树根 | 42 | 通过。桌子、树根、青草、湿土和一洼映着天的积水都在，「光、雨、土」三样读得出来 |
+| 08b.png 天地 | 45 | 构图通过，**嵌图边缘要改** |
+| 15-palm.png | 15 | 通过。见第三节 |
+
+### N06 和翻页设计
+
+把 N06 印到 E01-A01-02 的跨页上（0.674 倍）：[合成图](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-n06-spread.jpg)。书脊落在 N06 的 x 838，旅人的左臂在 x 890 以右，所以书脊从他身体左边的草坡上过，不压人，也不压玻璃箱。左页是樱花、河谷和小路，右页是旅人。翻页设计不受影响，比我用占位图试的时候更好。
+
+他画到大腿，没有全身。印在书上时下缘正好收在书页底边，看着是完整的。
+
+## 二、嵌图对位和连续拉远
+
+### 对位 · 实测，三组都通过
+
+| 组 | README 的位置 | 实测 |
+|---|---|---|
+| N05 ⊂ N06 | (941,240)，672 × 378 | 模板匹配最佳位置 (941,240)；缩图逐像素比，最多差 2/255 |
+| N07a ⊂ N07b | (485,273)，702 × 395 | 最佳位置 (485,273)；最多差 2/255 |
+| N08a ⊂ N08b | (488,407)，669 × 376 | 最佳位置 (488,407)；最多差 2/255 |
+
+### 1. A01-07 → N05 → N06
+
+- [A01-07 → N05 关键帧](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-g1a-a0107-n05.jpg)，[短片](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-g1a.mp4)。和首批结论一致：1.56 倍时四边都不露框，1.39 倍木框进画，1.21 倍见搭扣，1.0 倍见背带和肩背。没有跳动。
+- [N05 → N06 关键帧](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-g1b-n05-n06.jpg)，[短片](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-g1b.mp4)。箱子留在背上，镜头向左下移开，河、桥、灯笼、小路、樱花依次进画，最后是整幅。没有提前露出不该出现的东西。
+- 换底时位移 0.4–0.6 像素，看不出跳。
+- **要处理的一处**：N05 四周画的是外套和背带，N06 里同一位置也是外套，但放大以后是糊的。高清 N05 整块叠上去，矩形边上就有一条「里面清楚、外面模糊」的线（关键帧 2.07 和 1.73 倍那两格，箱子下方）。办法是高清层只保留木框以内（N05 的 x 216–1443、y 94–833），边线藏在木框的外沿上。
+- 2.5 → 1.5 倍这一段，箱子外面的外套是 N06 放大出来的，偏糊。这一段走快一点（约 1.5 秒），停留放在 1.5 倍以下。
+
+### 2. N07a → N07b
+
+- [关键帧](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-g2-n07.jpg)，[短片](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-g2.mp4)。星图是我画的占位（直径 560 的圆和火土连线），种子和树影是交来的两层。
+- 桌框、草、树根、积水依次进画。木板的纹路和接缝在换底前后连得上，没有跳。
+- 星图和种子随桌面一起缩小，到整幅时圆的直径约 235，种子约 31 像素，仍然看得见，符合「星图不扩大」。
+- 测试片里我让纸上各层在 1.3 倍以下淡出了，那是测试写法。正式做时各层一直留着：[不淡出的整幅](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-n07b-layers.jpg)。
+
+### 3. N08a → N08b
+
+- [关键帧](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-g3-n08.jpg)，[短片](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-g3.mp4)。她和手里的苹果随嵌入矩形一起缩小，到整幅时约 120 像素高，站在树的右边。位置对。
+- **要改的一处**：08b.png 里，嵌入矩形的边在画面上看得出来（[放大图](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-n08b-seam.jpg)）。
+  - 右缘 x 1157：远山的轮廓在这条线上断开，有一小团发糊的接头；草地的纹路在这里竖着断了一道。
+  - 上缘 y 407 和右缘的天空：矩形里面比外面亮 2–4 级。夜空是平的，这一点差别看得出一个方框，月牙右边最明显。
+  - 我试了用程序补色差，树叶经过的地方会补坏，没有通过。山脊线和草纹是内容接不上，程序也补不了。
+  - 建议改法：只重画矩形外侧的过渡带（右缘外 x 1157–1260、上缘外 y 340–407 一带），让山脊线和草纹接进去，天空调到和矩形里面一样。**矩形里面 (488,407)–(1157,783) 一个像素都不要动**，否则对位就坏了。左缘和下缘我没看出问题。
+
+### 4. 母图和 N08a 的切换
+
+- [对照图](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-g4-apple-n08a.jpg)：上排是枝梢 1.5 倍近景，左母图、中间叠化一半、右 N08a；下排是整幅。
+- 近景里两幅的树、枝、叶逐点重合，叠化到一半也没有重影，只有母图下方的云淡去、换成余晖。所以切换放在近景里做，然后在 N08a 上退到整幅。
+- 整幅叠化不行：母图是河谷和芦苇，N08a 是草地，中间那一格看得出两片地面叠在一起（下排中间的两个苹果是我测试时放在不同位置造成的，不算）。
+
+## 三、透明层和局部改画
+
+### 15-palm.png · 通过
+
+和 E01-A06-02 做特征点对位：1.0000 倍，偏移 0.03 像素。右掌和袖口没有动。拿苹果的左手和掌心的种子去掉了，补出来的草坡和披肩看不出痕迹（[对照](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-palm.jpg)）。比我之前用程序抹的好得多。手掌在 y 360–800，水滴落点在字幕区上面。
+
+### 05-reflection.png · 能用，程序调
+
+- 两道斜向的光带，范围 x 338–964、y 143–809。玻璃内框是 y 160–788，所以上下各有一小段压在木框上，要裁掉。
+- 最浓处透明度只有 15%，原样叠上去几乎看不见。加到 3 倍后清楚又不抢画面。
+- [六格测试](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-reflection.jpg)：第一格是原样；后面是加浓后从左向右移过箱面，最后淡出。移动和淡出都成立。
+- 裁边要沿玻璃内框做软边，我在测试里用的是直边，左上角看得出一道切口，正式做时改掉。
+
+### 07a-seed.png · 通过
+
+种子实心部分 x 807–876、y 445–495，中心 (838,470)，边缘有半透明过渡，叠在纸上没有白边。它在直径 560 的圆里显得小，但 1.5 倍近景里清楚。是掌心那颗原籽的样子。
+
+### 07a-shadow.png · 能用，程序调
+
+- 一枝带叶的树影从右上角伸进来，盖过圆的上半边，没有盖住种子和火土连线。最浓处 61%，叠在纸上是柔和的灰影。
+- 透明层的右边缘在 y 0–83 这一段是断的（影子本来就从画外进来）。在 N07a 整幅里没问题；拉远到 N07b 时，这一段落在桌面右上角，会露出一小段直边。我在边上加渐隐。
+- 树影只盖在纸和桌面上，N07b 的草地上没有画树影。拉远后影子停在桌上，看着是「桌子上方有一枝树」，可以接受。
+
+### N08a 复验 · 通过
+
+悬停 (605,471)、落点 (610,850)：[悬停](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-n08a-hover.jpg)、[落地](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/b2-n08a-land.jpg)。苹果在枝梢正下方，她朝左上看，视线对得上。落点在最近处的草地上，没有被画框切掉。和首批的结论一样，苹果比她的头大，是「近大远小」的关系。
+
+## 四、红伞（04-rain.png）· 等 Lucia 定
+
+Lucia 确认这次不替换两张差分，原图都没有动。另外她说过这一处走图片接口，批文下来后我画了 4 次（批的就是 4 次，一共约 0.21 美元），都另存成备选：
+
+| 次 | 结果 |
+|---|---|
+| 1 | 蒙版开太大，母亲和女孩的脸、头发被重画成另一个样子。不能用 |
+| 2 | 脸保住了，但伞没人拿，像花摊上插的一把小伞。不能用 |
+| 3 | 构图对了：母亲抬手握着伞柄，红伞罩在女孩头上，两张脸没变。毛病是伞顶和伞的左缘被蒙版边切平了（[整幅](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/n04-rain-try3.jpg)、[近看](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/n04-rain-try3-close.jpg)） |
+| 4 | 伞是完整的，但母亲多了一只手去扶伞沿，一共三只手（[整幅](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/n04-rain-try4.jpg)、[近看](https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/act06-art-check/n04-rain-try4-close.jpg)）。不能用 |
+
+第 3 次最接近。三条路：我用程序把第 3 次的伞顶修圆（不花钱，效果要试了才知道）；再批几次接口；或者这次照原样不改。援手版的红伞我之前用程序改好了一张备选（`04-help-v2.png`），也没有替换。
+
+## 这次没做的
+
+- 没有做整幕动画和试片。
+- 拉远短片是程序渲染的，正式播放器里的缓动、字幕和特效没有测。
+- 手机真机没有测。
+- 火土星图用的是占位图，正式做时接第一幕的星图。
