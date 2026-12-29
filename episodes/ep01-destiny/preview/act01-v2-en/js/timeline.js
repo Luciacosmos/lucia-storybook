@@ -1,6 +1,6 @@
 window.TIMELINE = {
  "dur": 131.85,
- "audio": "audio/act01-en.mp3?v=81694",
+ "audio": "audio/act01-en.mp3?v=81692",
  "provisional": false,
  "lang": "en",
  "shots": [
@@ -59,7 +59,7 @@ window.TIMELINE = {
     {
      "t0": 27.03,
      "t1": 32.05,
-     "text": "the future is yet to come, but we can\nalready calculate where the stars will be."
+     "text": "the future is yet to come, but we can\nalready calculate where the planets will be."
     }
    ]
   },
@@ -106,14 +106,14 @@ window.TIMELINE = {
   },
   {
    "n0": 57.25,
-   "n1": 60.64,
+   "n1": 60.62,
    "c0": 56.42,
    "c1": 61.98,
    "cues": [
     {
      "t0": 57.25,
-     "t1": 61.14,
-     "text": "The stars above seem to follow\na timetable of their own."
+     "t1": 61.12,
+     "text": "The planets above seem to follow\na timetable of their own."
     }
    ]
   },
