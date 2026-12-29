@@ -1,0 +1,12 @@
+body{margin:0 auto;max-width:1200px;padding:14px;font:16px/1.7 "Kaiti SC",STKaiti,KaiTi,"Noto Serif CJK SC",serif;background:#f5ebd4;color:#27304d}
+h1{font-size:22px;margin:.4em 0}.lead{margin:.2em 0 1em;font-size:15px;color:#5b4636}
+#bar div{margin:.35em 0}button{font:inherit;font-size:14px;margin:2px 4px 2px 0;padding:3px 10px;border:1px solid #c9b88e;border-radius:14px;background:#fff8e6;color:#27304d}
+button.on{background:#a8452f;color:#fff;border-color:#a8452f}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.c{background:#fff8e6;border:1px solid #d8c9a0;border-radius:6px;overflow:hidden;cursor:pointer}
+.c img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#1e2a45;display:block}
+.c p{margin:0;padding:4px 8px 6px;font-size:13px;line-height:1.4}.g{float:right;font-weight:bold;color:#a8452f}
+#detail{position:fixed;inset:0;background:rgba(20,26,45,.82);overflow:auto;padding:12px}
+#dbox{max-width:760px;margin:0 auto;background:#f5ebd4;border-radius:8px;padding:12px}#dbox img{width:100%}
+#dbox dl{margin:0}#dbox dt{color:#a8452f;font-size:14px;margin-top:.5em}#dbox dd{margin:0}#dbox code{font-size:12px;word-break:break-all}
+#count{font-size:14px;color:#5b4636}

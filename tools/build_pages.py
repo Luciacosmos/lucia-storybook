@@ -1,0 +1,193 @@
+# -*- coding: utf-8 -*-
+"""第二、三集的审阅页面。
+  python3 tools/build_pages.py            只重出 storyboard-act01.md（旁白从 script.md 逐字填入并核对）
+  python3 tools/build_pages.py --publish  另把审阅页面出到占星沙盒站 static/storybook/ 下（不用重启）
+页面里不写内联脚本（沙盒站不许）；画廊的脚本在 assets/art-library/gallery.js。"""
+import os, re, sys, html, json, shutil
+T = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(T, '..'))
+sys.path.insert(0, T); sys.path.insert(0, os.path.join(ROOT, 'assets/art-library'))
+import script_stats, ep02_act01_board as B, catalog
+EP2 = os.path.join(ROOT, 'episodes/ep02-yogacara-world'); EP3 = os.path.join(ROOT, 'episodes/ep03-yogacara-experience')
+CAT = {i[0]: i for i in catalog.ITEMS}
+SIZE = {r['id']: (r['w'], r['h']) for r in json.load(open(os.path.join(ROOT, 'assets/art-library/index.json'), encoding='utf-8'))['items']}
+KIND = {'old': '已有原画 · 复用', 'new': '新增原画 · 待绘', 'svg': '书中插画 · 程序画'}
+
+# ---------- 第一幕分镜：填旁白并核对 ----------
+title, paras = script_stats.acts('ep02')[0]
+used = []
+for f in B.F:
+    used += f['p']
+    if f.get('cue'):
+        prev = used[-1]
+        assert f['cue'] in paras[prev - 1], (f['n'], f['cue'])
+assert used == list(range(1, len(paras) + 1)), ('旁白段落顺序/遗漏/重复', used)
+raw = open(os.path.join(EP2, 'script.md'), encoding='utf-8').read()
+def srcname(f):
+    if f['kind'] == 'old':
+        c = CAT[f['art']]; return f"{c[2]}（原画库 {c[0]}，`{c[1]}`）"
+    if f['kind'] == 'new': return f"新画 {f['art']}《{B.NEW[f['art']][0]}》（[要图单](art-requests/act01.md)）"
+    return '程序画的书中插画（米色纸、靛蓝墨线、钢笔尖），不用原画'
+def narr(f, last=[0]):
+    if f['p']:
+        last[0] = f['p'][-1]; return '\n\n'.join(paras[i - 1] for i in f['p'])
+    return f"（接上一段，不另起旁白。画面换在「{f['cue']}」这几个字上。）"
+old_ids, new_ids = [], []
+for f in B.F:
+    (old_ids if f['kind'] == 'old' else new_ids if f['kind'] == 'new' else []).append(f['art'])
+tot = sum(f['sec'] for f in B.F); longest = max(B.F, key=lambda f: f['sec'])
+layered = [k for k, v in B.NEW.items() if '两层' in v[0]]
+head = open(os.path.join(T, 'ep02_act01_head.md'), encoding='utf-8').read()
+tail = open(os.path.join(T, 'ep02_act01_tail.md'), encoding='utf-8').read()
+L = [head.rstrip(), '', '## 一览', '', '| 画面 | 内容 | 旁白段 | 暂估（秒） | 素材 |', '|---|---|---|---|---|']
+cur = 0
+for f in B.F:
+    if f['p']: cur = f['p'][-1]
+    L.append(f"| {f['n']:02d} | {f['title']} | {('第 ' + '、'.join(map(str, f['p'])) + ' 段') if f['p'] else f'（第 {cur} 段后半）'} | {f['sec']:g} | {KIND[f['kind']].split(' ')[0]} {f['art'] if f['kind'] != 'svg' else ''} |")
+L += ['', f'合计暂估约 {tot:.0f} 秒（{int(tot // 60)} 分 {int(tot % 60)} 秒）。**都是按字数估的，不是时间表**；真实配音回来以后以录音为准。', '']
+for f in B.F:
+    L += [f"## 【画面 {f['n']:02d}】{f['title']}", '', f"地点｜{f['place']}", '', f"景别｜{f['shot']}", '', f"画面｜{f['pic']}", '', f"镜头｜{f['cam']}", '',
+          f"旁白｜{narr(f)}", '', f"素材来源｜{srcname(f)}", '', f"原画编号｜{f['art'] if f['kind'] != 'svg' else '—（SVG）'}", '',
+          f"是否需要新画｜{'是，' + f['art'] if f['kind'] == 'new' else '否'}", '',
+          f"是否需要分层｜{'是（见要图单 ' + f['art'] + '）' if f['art'] in layered else '否'}", '',
+          f"前后画面衔接｜{f['link'] or '直接切。'}", '', f"制作注意事项｜{f['note'] or '—'}", '']
+stats = f"""## 统计
+
+| 项目 | 数量 |
+|---|---|
+| 实际画面数量 | {len(B.F)} |
+| 独立旧原画数量 | {len(set(old_ids))} 张 |
+| 旧原画使用次数 | {len(old_ids)} 次 |
+| 新增完整原画数量 | {len(set(new_ids))} 张（使用 {len(new_ids)} 次） |
+| 其中需要分层的新原画 | {len(layered)} 张（{'、'.join(layered)}，各多一层） |
+| SVG 与书中插画 | {sum(1 for f in B.F if f['kind'] == 'svg')} 页（另有 2 处程序叠加：N01 书页上的星图、苹果树的风） |
+| 预计连续停留最长的画面 | 画面 {longest['n']:02d}（约 {longest['sec']:g} 秒，{longest['title']}） |
+| 全幕暂估 | 约 {tot:.0f} 秒，平均每个画面 {tot / len(B.F):.1f} 秒 |
+"""
+L += [stats, tail.rstrip(), '']
+md = '\n'.join(L)
+# 核对：分镜里的旁白连起来 = 文稿第一幕（逐字、顺序、标点）
+got = ''.join(narr_ for narr_ in ['\n\n'.join(paras[i - 1] for i in f['p']) for f in B.F if f['p']])
+assert got.replace('\n', '') == ''.join(paras), '旁白和文稿不一致'
+blocks = re.findall(r'^旁白｜(.*?)\n\n素材来源｜', md, re.S | re.M)
+back = [x for b_ in blocks if not b_.startswith('（接上一段') for x in b_.split('\n\n')]
+assert back == paras, '写出的分镜里旁白和文稿不一致（顺序 / 遗漏 / 重复 / 改字）'
+open(os.path.join(EP2, 'storyboard-act01.md'), 'w', encoding='utf-8').write(md)
+print(f'storyboard-act01.md：{len(B.F)} 个画面，旧原画 {len(set(old_ids))} 张用 {len(old_ids)} 次，新原画 {len(set(new_ids))} 张，暂估 {tot:.0f} 秒；旁白 {len(paras)} 段逐字核对通过')
+
+if '--publish' not in sys.argv: sys.exit()
+
+# ---------- 网页 ----------
+OUT = os.path.expanduser('~/luciacosmos/static/storybook'); LIB = os.path.join(OUT, 'art-library')
+O2 = os.path.join(OUT, 'ep02-yogacara-world'); O3 = os.path.join(OUT, 'ep03-yogacara-experience')
+for d in (LIB, O2, O3): os.makedirs(d, exist_ok=True)
+A = os.path.join(ROOT, 'assets/art-library')
+for fn in ('gallery.html', 'gallery.css', 'gallery.js', 'gallery-data.js'): shutil.copy(os.path.join(A, fn), LIB)
+shutil.copytree(os.path.join(A, 'thumbs'), os.path.join(LIB, 'thumbs'), dirs_exist_ok=True)
+GH = 'https://github.com/Luciacosmos/lucia-storybook/blob/main/'
+LINKS = {}   # md 相对链接 → 已出成网页的页面
+def inline(s, base):
+    s = html.escape(s, quote=False)
+    def lk(m):
+        t, u = m.group(1), m.group(2)
+        if u.startswith('http'): return f'<a href="{u}">{t}</a>'
+        p = os.path.normpath(os.path.join(os.path.dirname(base), u.split('#')[0]))
+        rel = os.path.relpath(p, ROOT)
+        return f'<a href="{LINKS.get(rel, GH + rel)}">{t}</a>'
+    s = re.sub(r'\[!\[[^\]]*\]\([^)]*\)\]\(([^)]+)\)', '', s)
+    s = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', lk, s)
+    s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
+    return re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
+def conv(md, base):
+    out, Ls, i = [], md.split('\n'), 0
+    while i < len(Ls):
+        l = Ls[i]
+        if l.startswith('|'):
+            rows = []
+            while i < len(Ls) and Ls[i].startswith('|'): rows.append(Ls[i]); i += 1
+            out.append('<div class="tw"><table>')
+            for k, r in enumerate(rows):
+                if k == 1: continue
+                tag = 'th' if k == 0 else 'td'
+                out.append('<tr>' + ''.join(f'<{tag}>{inline(x.strip(), base)}</{tag}>' for x in r.strip().strip('|').split('|')) + '</tr>')
+            out.append('</table></div>'); continue
+        m = re.match(r'(#+) (.*)', l)
+        if m: n = min(len(m.group(1)), 3); out.append(f'<h{n}>{inline(m.group(2), base)}</h{n}>')
+        elif l.startswith('<!--') or l.strip() == '---': out.append('<hr>' if l.strip() == '---' else '')
+        elif l.startswith('> '): out.append(f'<blockquote>{inline(l[2:], base)}</blockquote>')
+        elif l.strip() == '>': pass
+        elif re.match(r'(- |\d+\. )', l): out.append(f'<li>{inline(re.sub(r"^(- |\d+[.] )", "", l), base)}</li>')
+        elif l.strip(): out.append(f'<p>{inline(l, base)}</p>')
+        i += 1
+    return '\n'.join(out)
+CSS = open(os.path.join(T, 'pages.css'), encoding='utf-8').read()
+def page(path, title_, body, nav=True):
+    up = os.path.relpath(OUT, os.path.dirname(path))
+    navh = f'<nav><a href="{up}/ep02-yogacara-world/index.html">上下集总览</a> · <a href="{up}/ep02-yogacara-world/storyboard-act01.html">第一幕分镜审阅</a> · <a href="{up}/art-library/gallery.html">原画库</a></nav>' if nav else ''
+    open(path, 'w', encoding='utf-8').write(f'<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title_}</title><style>{CSS}</style></head><body>{navh}\n{body}\n</body></html>')
+DOCS = [  # (md 相对仓库根, 输出文件, 网页标题)
+ ('episodes/yogacara-part1-overview.md', O2 + '/index.html', '唯识学对占星学的启发（一）上下集 · 制作总览'),
+ ('episodes/ep02-yogacara-world/script.md', O2 + '/script.html', '上集文稿（第一至六幕）'),
+ ('episodes/ep03-yogacara-experience/script.md', O3 + '/script.html', '下集文稿（第七至十二幕）'),
+ ('episodes/ep02-yogacara-world/production-status.md', O2 + '/production-status.html', '上集制作进度表'),
+ ('episodes/ep03-yogacara-experience/production-status.md', O3 + '/production-status.html', '下集制作进度表'),
+ ('episodes/ep02-yogacara-world/visual-plan.md', O2 + '/visual-plan.html', '上下集整体视觉策划'),
+ ('episodes/ep03-yogacara-experience/visual-plan.md', O3 + '/visual-plan.html', '下集视觉策划'),
+ ('episodes/ep02-yogacara-world/art-requests/act01.md', O2 + '/art-requests-act01.html', '第一幕要图单'),
+ ('episodes/ep02-yogacara-world/README.md', O2 + '/readme.html', '上集说明'),
+ ('episodes/ep03-yogacara-experience/README.md', O3 + '/index.html', '下集入口'),
+]
+SITE = 'https://sandbox.luciacosmos.com/static/storybook/'
+for src, dst, _ in DOCS: LINKS[src] = SITE + os.path.relpath(dst, OUT)
+LINKS['episodes/ep02-yogacara-world/storyboard-act01.md'] = SITE + 'ep02-yogacara-world/storyboard-act01.html'
+for k in ('assets/art-library/README.md', 'assets/art-library/index.md', 'assets/art-library/gallery.html'): LINKS[k] = SITE + 'art-library/gallery.html'
+for src, dst, t in DOCS:
+    page(dst, t, conv(open(os.path.join(ROOT, src), encoding='utf-8').read(), os.path.join(ROOT, src)))
+
+# ---------- 第一幕分镜审阅页 ----------
+def thumb(f, cls='th'):
+    if f['kind'] == 'old':
+        cx, cy, z = f['crop']; c = CAT[f['art']]
+        w, h = SIZE[f['art']]
+        vw, vh = w / z, h / z; x0 = min(max(cx - vw / 2, 0), w - vw); y0 = min(max(cy - vh / 2, 0), h - vh)
+        px = 0 if z == 1 else x0 / (w - vw) * 100; py = 0 if z == 1 else y0 / (h - vh) * 100
+        return f'<div class="{cls}" style="background-image:url(../art-library/thumbs/{f["art"]}.jpg);background-size:{z * 100:.0f}%;background-position:{px:.1f}% {py:.1f}%"></div>'
+    if f['kind'] == 'new': return f'<div class="{cls} todo"><b>待绘</b><span>{f["art"]} {html.escape(B.NEW[f["art"]][0])}</span></div>'
+    return f'<div class="{cls} svg"><b>书中插画</b><span>程序画 · 待制作</span></div>'
+base = os.path.join(EP2, 'storyboard-act01.md')
+b = [f'<h1>第二集 · 第一幕｜星图究竟在描述什么？</h1><p class="sub">《唯识学对占星学的启发（一）· 上》我们是如何认识这个世界的？　分镜与要图单审阅页 · <b>草稿，待 Lucia 审阅</b></p>',
+     '<p class="legend"><span class="k old">已有原画 · 可以复用</span><span class="k new">新增原画 · 待绘</span><span class="k lay">需要分层</span><span class="k svgk">SVG / 书中插画（程序画）</span><span class="k ask">待 Lucia 决定</span></p>',
+     '<p>页内：<a href="#strip">连续画面</a> · <a href="#narr">完整旁白</a> · <a href="#frames">逐个画面</a> · <a href="#old">复用清单</a> · <a href="#new">新增原画</a> · <a href="#join">前后衔接</a> · <a href="#ask">待决定</a> · <a href="#stat">统计</a> · <a href="art-requests-act01.html">要图单全文</a></p>',
+     conv(head.split('\n', 1)[1], base),
+     '<h2 id="strip">连续画面（按顺序，左右滑动）</h2><p class="sm">旧画的小图已经按分镜里的取景裁过；虚线框是还没画的。</p><div class="strip">']
+for f in B.F:
+    b.append(f'<a href="#f{f["n"]}" class="cell">{thumb(f)}<i>{f["n"]:02d} {html.escape(f["title"])}<br>{f["sec"]:g} 秒</i></a>')
+b.append('</div><h2 id="narr">第一幕完整旁白（文稿原文，16 段）</h2>')
+for i, p in enumerate(paras, 1):
+    bold = f'**{p}**' in raw
+    b.append(f'<p class="n">{"<b>" if bold else ""}<small>{i}</small> {html.escape(p)}{"</b>" if bold else ""}</p>')
+b.append('<h2 id="frames">逐个画面</h2>')
+for f in B.F:
+    tags = f'<span class="k {"old" if f["kind"] == "old" else "new" if f["kind"] == "new" else "svgk"}">{KIND[f["kind"]]}</span>' + ('<span class="k lay">需要分层</span>' if f['art'] in layered else '')
+    rows = [('地点', f['place']), ('景别', f['shot']), ('画面', f['pic']), ('镜头', f['cam'])]
+    b.append(f'<section id="f{f["n"]}"><h3>【画面 {f["n"]:02d}】{html.escape(f["title"])}　<small>暂估 {f["sec"]:g} 秒</small></h3>{tags}{thumb(f, "big")}')
+    if f['kind'] == 'new': b.append(f'<p class="q"><b>构图说明｜</b>{html.escape(B.NEW[f["art"]][1])}</p>')
+    b += [f'<p class="q"><b>{k}｜</b>{inline(v, base)}</p>' for k, v in rows]
+    b.append(f'<p class="n"><b>旁白｜</b>{inline(narr(f), base).replace(chr(10) + chr(10), "<br>")}</p>')
+    b += [f'<p class="q"><b>{k}｜</b>{inline(v, base)}</p>' for k, v in [('素材来源', srcname(f)), ('前后画面衔接', f['link'] or '直接切。'), ('制作注意事项', f['note'] or '—')]]
+    b.append('</section>')
+b.append('<h2 id="old">原画复用清单（第一集的旧画）</h2><div class="tw"><table><tr><th>原画</th><th>编号与来源</th><th>用在本幕</th><th>这次的新意思</th></tr>')
+for a in dict.fromkeys(old_ids):
+    fs = [f for f in B.F if f['art'] == a]; c = CAT[a]
+    b.append(f'<tr><td><img class="mini" src="../art-library/thumbs/{a}.jpg" alt=""></td><td><b>{a}</b><br>{c[2]}<br><code>{c[1]}</code></td><td>{"、".join("画面 %02d" % f["n"] for f in fs)}</td><td>{"；".join(html.escape(f["title"]) for f in fs)}</td></tr>')
+b.append('</table></div><h2 id="new">新增原画清单（都还没画）</h2><div class="tw"><table><tr><th>编号</th><th>画名</th><th>构图</th><th>用在</th><th>以后还会用</th></tr>')
+LATER = {'N01': '第六、十二幕', 'N02': '第七、十二幕', 'N03': '第六、八幕；第十二幕画它的另一半（从窗外看）', 'N04': '第七幕', 'N05': '第七幕', 'N06': '第七、八幕', 'N07': '第八幕', 'N08': '第八、十二幕', 'N09': '第九、十、十一幕'}
+for k, (t, d) in B.NEW.items():
+    fs = [f for f in B.F if f['art'] == k]
+    b.append(f'<tr><td><b>{k}</b></td><td>{html.escape(t)}</td><td>{html.escape(d)}</td><td>{"、".join("%02d" % f["n"] for f in fs)}</td><td>{LATER[k]}</td></tr>')
+b.append('</table></div><p>每一张的完整要求（尺寸、像素、参考图、不能画什么）见 <a href="art-requests-act01.html">要图单</a>。</p>')
+t_html = conv(stats + '\n' + tail, base)
+t_html = t_html.replace('<h2>统计</h2>', '<h2 id="stat">素材与画面预算统计</h2>').replace('<h2>和第一集结尾、第二幕开场的衔接</h2>', '<h2 id="join">和第一集结尾、第二幕开场的衔接</h2>').replace('<h2>待 Lucia 决定</h2>', '<h2 id="ask"><span class="k ask">待 Lucia 决定</span></h2>')
+b.append(t_html)
+page(O2 + '/storyboard-act01.html', '第二集第一幕 · 分镜与要图单审阅', '\n'.join(b))
+print('已发布到', OUT)
+print(SITE + 'ep02-yogacara-world/index.html')
