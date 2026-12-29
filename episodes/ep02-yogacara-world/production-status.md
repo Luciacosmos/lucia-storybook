@@ -63,4 +63,6 @@
 
 - **2026-12-29 Lucia 定第六幕四件事**（「1，可以，2，9张，3，可以，4，原来的。」）：片尾画成天刚黑留一线余晖；9 张主图加 5 张配套图；雨中全景用 A05-25 加雨；捡苹果用三幅旧画切接。清单见[要图单补充](art-requests/act06-addendum.md)，等 ChatGPT 同步源稿并交图（先交 N05、N08a、N04 三组）。
 
+- **2026-12-29 Claude Code · 第六幕首批原画验收**　[storyboard-act06-art-check.md](storyboard-act06-art-check.md)。N05 通过（嵌入 (500,292)、0.4019 倍，1.52 倍以内不露框）；N08a 通过（和 E01-APPLE 同机位，偏移不到 1 像素；悬停改用 (605,471)、落点约 (610,850)；落果全部画面改用 N08a 做底）；N04 三幅同机位和三步换入通过，**04-rain 的红伞倒影上方没有红伞，要改，等 Lucia 选改法**。其余原画可以继续画。没有做整幕动画。
+
 - **2026-12-29 ChatGPT · 第六幕首批**　按[制作检查第八节](storyboard-act06-check.md)和[已定补充](art-requests/act06-addendum.md)同步分镜与要图单。22、23 的词不调换，出片时试两版。交 [N05、N08a、N04 和两张差分](images/act06-red-shawl/README.md)，待 Claude Code 实测。其余 6 张主图和 3 项配套未开画。

@@ -173,6 +173,8 @@ DOCS = [  # (md 相对仓库根, 输出文件, 网页标题)
  ('episodes/ep02-yogacara-world/storyboard-act06.md', O2 + '/storyboard-act06.html', '第六幕分镜（ChatGPT 第三版）'),
  ('episodes/ep02-yogacara-world/art-requests/act06.md', O2 + '/art-requests-act06.html', '第六幕复用检查与初步要图单（ChatGPT）'),
  ('episodes/ep02-yogacara-world/art-requests/act06-addendum.md', O2 + '/art-requests-act06-addendum.html', '第六幕要图单补充（Lucia 已定）'),
+ ('episodes/ep02-yogacara-world/storyboard-act06-art-check.md', O2 + '/storyboard-act06-art-check.html', '第六幕首批原画验收'),
+ ('episodes/ep02-yogacara-world/images/act06-red-shawl/README.md', O2 + '/act06-art-readme.html', '第六幕原画交接说明（ChatGPT）'),
  ('episodes/ep02-yogacara-world/storyboard-act06-check.md', O2 + '/storyboard-act06-check.html', '第六幕制作检查'),
  ('episodes/ep02-yogacara-world/art-review-act01.md', O2 + '/art-review-act01.html', '第一幕原画验收和镜头调整记录'),
  ('episodes/ep02-yogacara-world/README.md', O2 + '/readme.html', '上集说明'),
