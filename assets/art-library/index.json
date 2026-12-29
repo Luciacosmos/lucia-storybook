@@ -2461,6 +2461,517 @@
    "used": "第二集第四幕 34",
    "w": 1672,
    "h": 941
+  },
+  {
+   "id": "E02-A05-01",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/01.png",
+   "title": "古印度河岸的陶灯",
+   "cats": [
+    "03",
+    "07"
+   ],
+   "content": "破晓的河岸石阶上放着一盏陶灯；水边有人沐浴、汲水，木船后面是晨雾里的城。",
+   "pose": "远景",
+   "light": "破晓，暖光",
+   "reuse": "古人的世界；一盏灯；河。",
+   "crop": "灯芯尖 (1129,620)，太阳 (300,345)",
+   "grade": "A",
+   "note": "火焰是程序画的。",
+   "used": "第二集第五幕 02",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-02",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/02.png",
+   "title": "大河与平原",
+   "cats": [
+    "03",
+    "08"
+   ],
+   "content": "旭日下大河在金色的平原上蜿蜒，远处雪山，一支小商队沿河走。",
+   "pose": "大远景",
+   "light": "日出",
+   "reuse": "大地；远行；河的上游。",
+   "crop": "太阳 (1050,180)，商队 (500–770,770)",
+   "grade": "A",
+   "note": "",
+   "used": "第二集第五幕 03",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-03",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/03.png",
+   "title": "菩提树下的修行者",
+   "cats": [
+    "03",
+    "12"
+   ],
+   "content": "巨大的菩提树根盘入岩石，树下一位修行者静坐；林间有鹿，远处仍见那条河。",
+   "pose": "全景",
+   "light": "白天，树影",
+   "reuse": "静坐；人、树与天地。",
+   "crop": "修行者 (300,790)，鹿 (1500,830)",
+   "grade": "A",
+   "note": "",
+   "used": "第二集第五幕 04",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-04",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/04.png",
+   "title": "林间的寺院",
+   "cats": [
+    "10",
+    "09"
+   ],
+   "content": "树荫下老僧对一圈弟子讲学，后面是红砖佛塔和长廊。",
+   "pose": "全景",
+   "light": "白天，树影",
+   "reuse": "古印度僧院；讲学。",
+   "crop": "讲学者 (336,492)，佛塔 (996,332)",
+   "grade": "A",
+   "note": "另取佛塔还用了一次（07 前半）。",
+   "used": "第二集第五幕 05 07",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-05",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/05.png",
+   "title": "树荫下的讲学",
+   "cats": [
+    "10",
+    "09"
+   ],
+   "content": "老僧坐在石台上，一位年轻僧人探身发问。",
+   "pose": "中景",
+   "light": "白天，树影",
+   "reuse": "师生问答；相遇的目光。",
+   "crop": "老僧的脸 (480,200)，发问者 (1180,330)",
+   "grade": "A",
+   "note": "",
+   "used": "第二集第五幕 06",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-06",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/06.png",
+   "title": "无著与世亲",
+   "cats": [
+    "10",
+    "06"
+   ],
+   "content": "石柱拱廊外青山层层；年长的无著抬手说话，世亲俯身看两人之间的贝叶经。",
+   "pose": "中景",
+   "light": "白天",
+   "reuse": "两位论师；经书。",
+   "crop": "无著 (516,300)，世亲 (1106,330)，贝叶经 (800,690)",
+   "grade": "A",
+   "note": "名字是程序加的。",
+   "used": "第二集第五幕 07",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-07",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/07.png",
+   "title": "贝叶经",
+   "cats": [
+    "06"
+   ],
+   "content": "细绳穿过贝叶上的圆孔，字行斜向右上约 18°。",
+   "pose": "特写",
+   "light": "斜射的日光",
+   "reuse": "经书；文字；和大漠沙纹同向。",
+   "crop": "字行方向约 18°",
+   "grade": "A",
+   "note": "",
+   "used": "第二集第五幕 08",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-08",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/08.png",
+   "title": "玄奘西行",
+   "cats": [
+    "10",
+    "08",
+    "03"
+   ],
+   "content": "沙脊上玄奘负行囊牵马西行，远处雪山，身后一串脚印。",
+   "pose": "大远景",
+   "light": "白天",
+   "reuse": "远行；求法；被风沙盖住的来路。",
+   "crop": "玄奘 (1320,400)，雪山主峰 (685,345)",
+   "grade": "D",
+   "note": "试片用 08-clean.png 垫底、08-footprints.png 另一层（19 枚脚印）。",
+   "used": "第二集第五幕 09",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-09",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/09.png",
+   "title": "大唐长安",
+   "cats": [
+    "03",
+    "10"
+   ],
+   "content": "晨光里的长安城：坊墙、屋瓦、街道一直铺到城门，寺塔升出屋顶，城外青山。",
+   "pose": "大远景",
+   "light": "晨",
+   "reuse": "都城；文明的另一端。",
+   "crop": "山脊主峰 (694,338)，塔 (1396,432)",
+   "grade": "A",
+   "note": "",
+   "used": "第二集第五幕 10",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-10",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/10.png",
+   "title": "长安译经院",
+   "cats": [
+    "10",
+    "06"
+   ],
+   "content": "木柱窗格之间玄奘居中，两侧僧人执笔核对；前案上贝叶经和汉文卷轴并排。",
+   "pose": "全景",
+   "light": "白天，窗光",
+   "reuse": "翻译；两种经书并排。",
+   "crop": "玄奘 (836,300)，贝叶经 (300,620)，卷轴 (1150,620)",
+   "grade": "A",
+   "note": "也作 24 的书中插图（高清贴图，连续退镜）。",
+   "used": "第二集第五幕 11 25",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-11",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/11.png",
+   "title": "山中禅房",
+   "cats": [
+    "03",
+    "07"
+   ],
+   "content": "雨后青山，云雾穿过竹林；禅房门窗敞开，屋里有人静坐，檐下雨水落入石缸。",
+   "pose": "全景",
+   "light": "雨后",
+   "reuse": "空山；静。",
+   "crop": "石缸 (760,590)，檐角 (757,352)，僧人 (1400,540)",
+   "grade": "A",
+   "note": "",
+   "used": "第二集第五幕 12",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-12",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/12.png",
+   "title": "檐下的水缸",
+   "cats": [
+    "13",
+    "03"
+   ],
+   "content": "俯看石缸，清水映着屋檐、竹叶和云。",
+   "pose": "俯视特写",
+   "light": "雨后",
+   "reuse": "水面；倒影；一滴水。",
+   "crop": "水面椭圆圆心 (828,472)，半径 706×350；落点 (674,404)",
+   "grade": "A",
+   "note": "水滴、涟漪、倒影的晃动是程序加的。",
+   "used": "第二集第五幕 13",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-13",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/13.png",
+   "title": "禅房内的僧人",
+   "cats": [
+    "10",
+    "07"
+   ],
+   "content": "僧人侧脸，双眼微垂，窗外是竹和远山。",
+   "pose": "近景",
+   "light": "窗光",
+   "reuse": "观察内心；静。",
+   "crop": "眼睛 (753,223)",
+   "grade": "A",
+   "note": "脸上的竹影是程序加的。",
+   "used": "第二集第五幕 14",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-14",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/14.png",
+   "title": "春天花园里的幼童",
+   "cats": [
+    "12",
+    "05"
+   ],
+   "content": "别着蓝蝶发夹的小女孩蹲在白花前，伸手去够花上的蓝蝶。",
+   "pose": "中景",
+   "light": "春日",
+   "reuse": "第一次认识世界；好奇。",
+   "crop": "眼睛 (686,325)，蓝蝶 (1216,459)",
+   "grade": "D",
+   "note": "试片用 14-clean.png 垫底，蓝蝶另一层。",
+   "used": "第二集第五幕 15",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-15",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/15.png",
+   "title": "孩子眼中的蓝蝶",
+   "cats": [
+    "13",
+    "12"
+   ],
+   "content": "从孩子的高度看：白花大得像伞，蓝蝶占满画面。",
+   "pose": "特写",
+   "light": "春日",
+   "reuse": "孩子的视角；蓝蝶母题。",
+   "crop": "蝶胸 (835,431)，翅根 (815,430)、(855,430)",
+   "grade": "D",
+   "note": "15-clean + 左翅 + 右翅 + 蝶身，可开合；缩小后在 24、26 里当飞着的蓝蝶。",
+   "used": "第二集第五幕 16 24 26",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-16",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/16.png",
+   "title": "小学教室",
+   "cats": [
+    "12",
+    "09"
+   ],
+   "content": "女孩站在座位旁看书，脸红了；两个孩子凑在一起笑。",
+   "pose": "全景",
+   "light": "白天，窗光",
+   "reuse": "被笑；感受的生起。",
+   "crop": "女孩的脸 (1400,300)，笑的两人 (450,390)、(580,370)",
+   "grade": "A",
+   "note": "孩子不系红领巾（Lucia 定）。",
+   "used": "第二集第五幕 17",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-17",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/17.png",
+   "title": "书本后面",
+   "cats": [
+    "12"
+   ],
+   "content": "女孩坐着，双手托书竖在面前，只露出眼睛；同学在举手。",
+   "pose": "近景",
+   "light": "白天，窗光",
+   "reuse": "躲；退缩的习性。",
+   "crop": "右手 (1042,650)",
+   "grade": "A",
+   "note": "2026-12-29 改成双手托书。",
+   "used": "第二集第五幕 18",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-18",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/18.png",
+   "title": "中学教室",
+   "cats": [
+    "12"
+   ],
+   "content": "少女握着蓝色笔帽的笔低头写字，旁人纷纷举手。",
+   "pose": "近景",
+   "light": "白天，窗光",
+   "reuse": "同一个习性，长大了一些。",
+   "crop": "捏合点 (878,670)",
+   "grade": "A",
+   "note": "",
+   "used": "第二集第五幕 19",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-19",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/19.png",
+   "title": "会议桌旁",
+   "cats": [
+    "12",
+    "09"
+   ],
+   "content": "成年的她捏着报告纸角，同事起身发言；笔记本上有一枚蓝蝶。",
+   "pose": "近景",
+   "light": "白天",
+   "reuse": "同一个习性，成年。",
+   "crop": "捏合点 (870,649)",
+   "grade": "A",
+   "note": "",
+   "used": "第二集第五幕 19",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-20",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/20.png",
+   "title": "会议桌的另一端",
+   "cats": [
+    "12",
+    "09"
+   ],
+   "content": "她的主观视角：两位同事靠向彼此，其中一位微笑；前景是她的手、纸和蓝蝶笔记本。",
+   "pose": "中景",
+   "light": "白天",
+   "reuse": "「我」与「外在世界」。",
+   "crop": "右手 (1138,646)，两位同事 (706,252)、(936,212)",
+   "grade": "D",
+   "note": "和 26.png 对位（y ≥ 492 完全相同）。",
+   "used": "第二集第五幕 20 21",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-21",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/21.png",
+   "title": "玻璃墙外的走廊",
+   "cats": [
+    "07",
+    "09"
+   ],
+   "content": "从走廊隔着玻璃看会议室：几个人都在一张桌边，她也坐在其中。",
+   "pose": "全景",
+   "light": "白天",
+   "reuse": "退一步看；同一个场面的另一面。",
+   "crop": "她 (1150,470)",
+   "grade": "A",
+   "note": "",
+   "used": "第二集第五幕 22",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-22",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/22.png",
+   "title": "傍晚的街道",
+   "cats": [
+    "12",
+    "07"
+   ],
+   "content": "她抱着文件走在亮灯的商店街上，右边是大橱窗。",
+   "pose": "中景",
+   "light": "傍晚",
+   "reuse": "疲惫；独自。",
+   "crop": "她的脸 (560,250)，橱窗 (806–1554, 26–832)",
+   "grade": "D",
+   "note": "22-reflection.png 是橱窗里她的倒影（另一层）。",
+   "used": "第二集第五幕 23",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-23",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/23.png",
+   "title": "河边的长椅",
+   "cats": [
+    "12",
+    "03"
+   ],
+   "content": "她坐在长椅一端望着晚霞，手摊在椅面上；河、石桥、灯火。",
+   "pose": "全景",
+   "light": "晚霞",
+   "reuse": "放下；解脱的一点松动。",
+   "crop": "掌心 (345,719)，蓝蝶落点 (1256,700)",
+   "grade": "D",
+   "note": "试片用 23-clean.png（无蝶），蓝蝶飞来落下是程序做的。",
+   "used": "第二集第五幕 24",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-24",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/24.png",
+   "title": "工作室的书桌",
+   "cats": [
+    "06",
+    "01"
+   ],
+   "content": "正俯视：摊开的书右页是整幅译经院插图，旁边一张空白纸；一手按页，一手握笔，窗格光落在纸上。",
+   "pose": "俯视",
+   "light": "午后窗光",
+   "reuse": "回到今天；古代的书在自己桌上。",
+   "crop": "插图 (300,176,752,423)，星图圆心 (1406,470) 半径 200",
+   "grade": "A",
+   "note": "纸上的星图是程序画的。",
+   "used": "第二集第五幕 25",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-25",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/25.png",
+   "title": "窗外的人间",
+   "cats": [
+    "01",
+    "07",
+    "03"
+   ],
+   "content": "河流穿过小城：桥上有人相遇，岸边有人独坐，花园里有孩子奔跑；第一颗星已经升起。",
+   "pose": "大全景",
+   "light": "入夜",
+   "reuse": "经验世界；人间。",
+   "crop": "窗洞 (274,143,1122,636)，桥上两人 (850,440)，孩子 (1560,560)",
+   "grade": "D",
+   "note": "五层：河景整幅 + 左窗扇 + 右窗扇 + 窗框和她的背影 + 窗帘。第五幕末帧，第六幕从河景整幅接。",
+   "used": "第二集第五幕 26",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-26",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/26.png",
+   "title": "童年的教室（与会议室对位）",
+   "cats": [
+    "12",
+    "13"
+   ],
+   "content": "和 20.png 同一个机位：两位同事的位置上是两个凑在一起笑的孩子，墙上是黑板。",
+   "pose": "中景",
+   "light": "白天",
+   "reuse": "童年叠在眼前。",
+   "crop": "两个孩子的头 (680,230)、(900,210)",
+   "grade": "D",
+   "note": "只和 20.png 配合用；孩子不系红领巾。",
+   "used": "第二集第五幕 21",
+   "w": 1672,
+   "h": 941
+  },
+  {
+   "id": "E02-A05-27",
+   "path": "episodes/ep02-yogacara-world/images/act05-red-shawl/27.png",
+   "title": "长椅上摊开的手",
+   "cats": [
+    "12"
+   ],
+   "content": "近景：手心向上摊在椅面上，旁边是放下的文件和笔记本，上方是晚霞里的河面。",
+   "pose": "特写",
+   "light": "晚霞",
+   "reuse": "松开；放下。",
+   "crop": "手心约 (900,560)",
+   "grade": "A",
+   "note": "",
+   "used": "第二集第五幕 24",
+   "w": 1672,
+   "h": 941
   }
  ],
  "aliases": {
