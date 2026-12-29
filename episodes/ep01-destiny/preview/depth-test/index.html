@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>立体镜头样片｜桥上相遇</title>
+<link rel="stylesheet" href="css/depth.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="stagebox"><canvas id="cv" width="1672" height="941"></canvas><div id="tag"></div></div>
+  <div id="bar">
+    <button id="pp">暂停</button>
+    <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="进度">
+    <span id="tm">0:00</span>
+  </div>
+  <div id="modes">
+    <button data-m="2" class="on">立体镜头 + 局部动效</button>
+    <button data-m="1">只有立体镜头</button>
+    <button data-m="0">原来的做法（整张推近）</button>
+  </div>
+  <p id="note">样片：同一张不分层的原画，用程序估出远近，镜头横移时近处走得快、远处走得慢。三个按钮可以随时切换对比。无声，14 秒，循环播放。手机请横过来看。</p>
+</div>
+<script src="js/depth.js?v=2"></script>
+</body>
+</html>
