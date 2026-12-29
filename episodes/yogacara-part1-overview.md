@@ -20,7 +20,7 @@ Lucia 占星哲学绘本动画系列的第二、三集，共十二幕，是同�
 | 完整文稿 | [上集文稿](ep02-yogacara-world/script.md) | [下集文稿](ep03-yogacara-experience/script.md) |
 | 制作进度表 | [上集进度表](ep02-yogacara-world/production-status.md) | [下集进度表](ep03-yogacara-experience/production-status.md) |
 | 整体视觉策划（十二幕总表、跨集视觉呼应表、人物与场景） | [上下集总策划](ep02-yogacara-world/visual-plan.md) | [下集补充](ep03-yogacara-experience/visual-plan.md) |
-| 分镜及要图单 | [第一幕分镜](ep02-yogacara-world/storyboard-act01.md) · [第一幕要图单](ep02-yogacara-world/art-requests/act01.md) | 还没开始 |
+| 分镜及要图单 | [第一幕分镜](ep02-yogacara-world/storyboard-act01.md) · [第一幕要图单](ep02-yogacara-world/art-requests/act01.md) · [第二幕分镜（草稿）](ep02-yogacara-world/storyboard-act02.md) · [第二幕要图单（草稿）](ep02-yogacara-world/art-requests/act02.md) | 还没开始 |
 | 试片及审阅 | [第一幕试片](ep02-yogacara-world/preview/act01/index.html) · [原画验收和镜头调整记录](ep02-yogacara-world/art-review-act01.md) | 还没有试片 |
 
 原画素材库（各集共用）：[说明](../assets/art-library/README.md) · [缩略图画廊](../assets/art-library/gallery.html) · [全表](../assets/art-library/index.md)

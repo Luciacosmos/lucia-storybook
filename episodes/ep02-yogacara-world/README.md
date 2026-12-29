@@ -11,6 +11,8 @@
 | 上下集整体视觉策划、跨集视觉呼应表、人物与场景规划 | [visual-plan.md](visual-plan.md) |
 | 第一幕分镜（画面方案草稿） | [storyboard-act01.md](storyboard-act01.md) |
 | 第一幕要图单（草稿） | [art-requests/act01.md](art-requests/act01.md) |
+| 第二幕分镜（草稿，待 Lucia 审阅） | [storyboard-act02.md](storyboard-act02.md) |
+| 第二幕要图单（草稿） | [art-requests/act02.md](art-requests/act02.md) |
 | 原画（ChatGPT 交图后放这里） | `images/actNN-red-shawl/` |
 | 单镜说明、分句表、试片 | `animation/`、`narration/`、`preview/` |
 
