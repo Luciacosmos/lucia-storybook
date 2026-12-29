@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第二集 · 第一幕｜星图究竟在描述什么？</title>
+<link rel="stylesheet" href="css/player.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="stagebox">
+    <canvas id="clock" width="1672" height="941" style="position:absolute;inset:0;width:100%;height:100%;display:none"></canvas>
+    <svg id="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="sub"></div>
+    <button id="big" aria-label="播放">▶</button>
+  </div>
+  <div id="bar">
+    <button id="pp">播放</button>
+    <button id="re">重播</button>
+    <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="进度">
+    <span id="tm">0:00</span>
+    <button id="fs">横屏</button>
+  </div>
+  <p id="note">占星世界观 · 第二集「唯识学对占星学的启发（一）· 上」· <b>第一幕「星图究竟在描述什么？」（整幕试片，有旁白）</b>　｜　九张新原画和十六张第一集的原画整张原样使用；书页上的星图、火星与土星四分相的那一页是程序照网站星图的样式画的；玻璃上的倒影、按住手腕的手是单独的图层　｜　空格键播放 / 暂停，进度条可以拖动　｜　手机上点「横屏」</p>
+</div>
+<audio id="au" preload="auto"></audio>
+<script src="js/timeline.js"></script>
+<script src="js/apple-data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/clock-scene.js"></script>
+<script src="js/apple-scene.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>

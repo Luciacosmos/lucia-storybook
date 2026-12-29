@@ -1,6 +1,6 @@
 # 第二集 · 第一幕｜星图究竟在描述什么？
 
-> 分镜，Claude Code 2026-12-28 起草；**Lucia 2026-12-29 审定**（九件事都答了，见文末），要图单可以交给 ChatGPT 开画。旁白是 [script.md](script.md) 第一幕原文，由程序逐字填入并核对过：16 段按原文顺序各出现一次，没有漏句、重复、改写，标点一致。标题、编号、制作说明不朗读。要图单见 [art-requests/act01.md](art-requests/act01.md)。这一页由 `tools/ep02_act01_board.py` 生成，要改请改那个文件再跑 `tools/build_pages.py`。
+> 分镜，Claude Code 2026-12-28 起草；**Lucia 2026-12-29 审定**（九件事都答了，见文末），原画已交付并验收，**整幕试片已做出**（2026-12-29，3 分 05 秒）：[试片](preview/act01/index.html) · [原画验收和镜头调整记录](art-review-act01.md)。下面各画面的秒数是做分镜时按字数估的，实际时间以试片为准。旁白是 [script.md](script.md) 第一幕原文，由程序逐字填入并核对过：16 段按原文顺序各出现一次，没有漏句、重复、改写，标点一致。标题、编号、制作说明不朗读。要图单见 [art-requests/act01.md](art-requests/act01.md)。这一页由 `tools/ep02_act01_board.py` 生成，要改请改那个文件再跑 `tools/build_pages.py`。
 
 ## 这一幕要做的三件事
 

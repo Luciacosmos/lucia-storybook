@@ -122,7 +122,7 @@ def conv(md, base):
 CSS = open(os.path.join(T, 'pages.css'), encoding='utf-8').read()
 def page(path, title_, body, nav=True):
     up = os.path.relpath(OUT, os.path.dirname(path))
-    navh = f'<nav><a href="{up}/ep02-yogacara-world/index.html">上下集总览</a> · <a href="{up}/ep02-yogacara-world/storyboard-act01.html">第一幕分镜审阅</a> · <a href="{up}/art-library/gallery.html">原画库</a></nav>' if nav else ''
+    navh = f'<nav><a href="{up}/ep02-yogacara-world/index.html">上下集总览</a> · <a href="{up}/ep02-yogacara-world/act01/index.html">第一幕试片</a> · <a href="{up}/ep02-yogacara-world/storyboard-act01.html">第一幕分镜审阅</a> · <a href="{up}/art-library/gallery.html">原画库</a></nav>' if nav else ''
     open(path, 'w', encoding='utf-8').write(f'<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title_}</title><style>{CSS}</style></head><body>{navh}\n{body}\n</body></html>')
 DOCS = [  # (md 相对仓库根, 输出文件, 网页标题)
  ('episodes/yogacara-part1-overview.md', O2 + '/index.html', '唯识学对占星学的启发（一）上下集 · 制作总览'),
@@ -133,11 +133,13 @@ DOCS = [  # (md 相对仓库根, 输出文件, 网页标题)
  ('episodes/ep02-yogacara-world/visual-plan.md', O2 + '/visual-plan.html', '上下集整体视觉策划'),
  ('episodes/ep03-yogacara-experience/visual-plan.md', O3 + '/visual-plan.html', '下集视觉策划'),
  ('episodes/ep02-yogacara-world/art-requests/act01.md', O2 + '/art-requests-act01.html', '第一幕要图单'),
+ ('episodes/ep02-yogacara-world/art-review-act01.md', O2 + '/art-review-act01.html', '第一幕原画验收和镜头调整记录'),
  ('episodes/ep02-yogacara-world/README.md', O2 + '/readme.html', '上集说明'),
  ('episodes/ep03-yogacara-experience/README.md', O3 + '/index.html', '下集入口'),
 ]
 SITE = 'https://sandbox.luciacosmos.com/static/storybook/'
 for src, dst, _ in DOCS: LINKS[src] = SITE + os.path.relpath(dst, OUT)
+LINKS['episodes/ep02-yogacara-world/preview/act01/index.html'] = SITE + 'ep02-yogacara-world/act01/index.html'
 LINKS['episodes/ep02-yogacara-world/storyboard-act01.md'] = SITE + 'ep02-yogacara-world/storyboard-act01.html'
 for k in ('assets/art-library/README.md', 'assets/art-library/index.md', 'assets/art-library/gallery.html'): LINKS[k] = SITE + 'art-library/gallery.html'
 for src, dst, t in DOCS:

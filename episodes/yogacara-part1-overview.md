@@ -11,7 +11,7 @@ Lucia 占星哲学绘本动画系列的第二、三集，共十二幕，是同�
 
 ## 现在到哪一步
 
-**文稿已核对；第一幕分镜和要图单 Lucia 已审定（2026-12-29），等 ChatGPT 画九张原画。** 视觉策划仍是草稿。还没有画任何原画，没有做动画、配音、字幕。
+**第一幕已有整幕试片（2026-12-29）：三十个画面，真实配音和字幕，3 分 05 秒，等 Lucia 看。** 九张新原画已由 ChatGPT 交付并验收，没有要重画的。其余十一幕还没开始。视觉策划仍是草稿。
 
 ## 入口
 
@@ -21,7 +21,7 @@ Lucia 占星哲学绘本动画系列的第二、三集，共十二幕，是同�
 | 制作进度表 | [上集进度表](ep02-yogacara-world/production-status.md) | [下集进度表](ep03-yogacara-experience/production-status.md) |
 | 整体视觉策划（十二幕总表、跨集视觉呼应表、人物与场景） | [上下集总策划](ep02-yogacara-world/visual-plan.md) | [下集补充](ep03-yogacara-experience/visual-plan.md) |
 | 分镜及要图单 | [第一幕分镜](ep02-yogacara-world/storyboard-act01.md) · [第一幕要图单](ep02-yogacara-world/art-requests/act01.md) | 还没开始 |
-| 试片及审阅 | 还没有试片 | 还没有试片 |
+| 试片及审阅 | [第一幕试片](ep02-yogacara-world/preview/act01/index.html) · [原画验收和镜头调整记录](ep02-yogacara-world/art-review-act01.md) | 还没有试片 |
 
 原画素材库（各集共用）：[说明](../assets/art-library/README.md) · [缩略图画廊](../assets/art-library/gallery.html) · [全表](../assets/art-library/index.md)
 
@@ -29,7 +29,7 @@ Lucia 占星哲学绘本动画系列的第二、三集，共十二幕，是同�
 
 | 幕 | 标题 | 汉字数 | 文稿 | 分镜 | 要图单 | 原画 | 动画 |
 |---|---|---|---|---|---|---|---|
-| 01 | 星图究竟在描述什么？ | 551 | 已核对 | **已审定**（30 个画面） | **已审定，可以开画**（新画 9 张） | 待制作（等 ChatGPT） | 待制作 |
+| 01 | 星图究竟在描述什么？ | 551 | 已核对 | **已审定**（30 个画面） | **已审定**（新画 9 张） | **已交付，已验收** | **有预览**（3 分 05 秒，待 Lucia 看） |
 | 02 | 我思，故我在 | 621 | 已核对 | 待制作 | 待制作 | 待制作 | 待制作 |
 | 03 | 心灵与身体 | 773 | 已核对 | 待制作 | 待制作 | 待制作 | 待制作 |
 | 04 | 当心灵与世界分离 | 628 | 已核对 | 待制作 | 待制作 | 待制作 | 待制作 |
@@ -46,7 +46,8 @@ Lucia 占星哲学绘本动画系列的第二、三集，共十二幕，是同�
 
 ## 当前交接事项
 
-- **等 Lucia → ChatGPT**：Lucia 把交接指令发给 ChatGPT，照[第一幕要图单](ep02-yogacara-world/art-requests/act01.md)画九张原画（其中两张各多一个图层）。
+- **等 Lucia**：看[第一幕试片](ep02-yogacara-world/preview/act01/index.html)，说哪里要改；听一下「星体」「星图」两个词念得清不清楚。
+- **Claude Code 接着做**：另出有环境声和合成音的对照版。
 - **Claude Code**：原画到了以后检查原画，做第一幕动画、配音、字幕；之后按 Lucia 指定的顺序写后面各幕的分镜。
 
 ## 已确定的设计
