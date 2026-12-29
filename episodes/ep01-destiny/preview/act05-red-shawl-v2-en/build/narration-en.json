@@ -1,0 +1,357 @@
+{
+ "model": "gpt-6.1-terra 初译 + gpt-6.1-sol 润色",
+ "zh": [
+  "混沌理论的先驱之一，|美国物理学家约瑟夫·福特，|曾经用一句非常有意思的话回应爱因斯坦。",
+  "他说：|“上帝与宇宙掷骰子，|但他掷的是灌了铅的骰子。”",
+  "God plays dice with the universe,but they're loaded dice.",
+  "什么是灌了铅的骰子呢？",
+  "我们来看一个普通的骰子。",
+  "如果它的重量分布是均匀的，|那么在理想的投掷条件下，|六个点数出现的机会是相等的。",
+  "可是，如果我们悄悄在骰子的某个部位灌入了铅，|它内部的重量分布就会发生变化。",
+  "我们仍然无法简单地断定，|下一次一定会掷出几点。",
+  "但是，某些点数出现的机会|可能变得比其他点数更大。",
+  "骰子仍然在翻滚，|结果仍然具有不确定性，|但在这种不确定性之中，|却存在着某种结构与倾向。",
+  "福特接着谈到，物理学的重要任务，|是去认识这些骰子是按照怎样的规律被加重的，|以及我们如何利用这些规律。",
+  "灌铅的骰子当然只是一个比喻，|并不是混沌理论本身的数学模型。",
+  "但我非常喜欢这个比喻。",
+  "因为它让我们看到，|在完全确定与毫无规律之间，|还存在着更加丰富的可能性。",
+  "回顾过去几百年科学的发展，|我们会发现，人类认识宇宙的思维方式，|正在经历一种非常深刻的变化。",
+  "我们曾经习惯于将世界拆解成一个个精密的零件，|希望通过认识每一个零件，|最终掌握整个世界的运行。",
+  "后来，我们逐渐发现，|认识事物本身还不够，|我们还需要认识事物之间的关系，|认识它们如何彼此影响，|如何在互动中产生新的变化。",
+  "我们不仅研究确定性的规律，|也研究概率、|混沌、|复杂性与动态演化。",
+  "曾经，我们相信，|只要知识足够丰富，|未知便会越来越少，|世界也会越来越容易被预测。",
+  "然而，科学的发展，|一方面扩展着人类认识世界的能力，|另一方面，也让我们越来越清楚地看见|预测本身的条件与边界。",
+  "科学的进步，|不仅在于我们知道了更多，|也在于我们更加深刻地认识到，|有些事情为什么难以知道。"
+ ],
+ "draft": [
+  {
+   "n": 1,
+   "segments": [
+    "One of the pioneers of chaos theory,",
+    "the American physicist Joseph Ford,",
+    "once responded to Einstein with a very interesting remark."
+   ]
+  },
+  {
+   "n": 2,
+   "segments": [
+    "He said:",
+    "\"God plays dice with the universe,",
+    "but they are loaded dice.\""
+   ]
+  },
+  {
+   "n": 3,
+   "segments": [
+    "God plays dice with the universe,but they're loaded dice."
+   ]
+  },
+  {
+   "n": 4,
+   "segments": [
+    "What are loaded dice?"
+   ]
+  },
+  {
+   "n": 5,
+   "segments": [
+    "Let us look at an ordinary die."
+   ]
+  },
+  {
+   "n": 6,
+   "segments": [
+    "If its weight is evenly distributed,",
+    "then, under ideal throwing conditions,",
+    "all six numbers have an equal chance of coming up."
+   ]
+  },
+  {
+   "n": 7,
+   "segments": [
+    "But if we secretly put lead into one part of the die,",
+    "the distribution of weight inside it changes."
+   ]
+  },
+  {
+   "n": 8,
+   "segments": [
+    "We still cannot simply say",
+    "which number will come up on the next throw."
+   ]
+  },
+  {
+   "n": 9,
+   "segments": [
+    "But some numbers may now be",
+    "more likely to come up than others."
+   ]
+  },
+  {
+   "n": 10,
+   "segments": [
+    "The die still rolls,",
+    "and the outcome is still uncertain,",
+    "but within that uncertainty,",
+    "there is a certain structure and tendency."
+   ]
+  },
+  {
+   "n": 11,
+   "segments": [
+    "Ford went on to say that an important task of physics",
+    "is to understand the laws by which these dice are weighted,",
+    "and how we can make use of those laws."
+   ]
+  },
+  {
+   "n": 12,
+   "segments": [
+    "Loaded dice are, of course, only a metaphor,",
+    "not a mathematical model of chaos theory itself."
+   ]
+  },
+  {
+   "n": 13,
+   "segments": [
+    "But I like this metaphor very much."
+   ]
+  },
+  {
+   "n": 14,
+   "segments": [
+    "Because it shows us that",
+    "between complete certainty and a total absence of laws,",
+    "there are richer possibilities."
+   ]
+  },
+  {
+   "n": 15,
+   "segments": [
+    "Looking back at the development of science over the past few centuries,",
+    "we find that the way we understand the universe",
+    "has been undergoing a profound change."
+   ]
+  },
+  {
+   "n": 16,
+   "segments": [
+    "We used to take the world apart into precise individual pieces,",
+    "hoping that by understanding each piece,",
+    "we could eventually understand how the whole world works."
+   ]
+  },
+  {
+   "n": 17,
+   "segments": [
+    "Later, we gradually discovered",
+    "that understanding things themselves was not enough.",
+    "We also needed to understand the relationships between them,",
+    "how they affect one another,",
+    "and how their interactions bring about new changes."
+   ]
+  },
+  {
+   "n": 18,
+   "segments": [
+    "We study not only deterministic laws,",
+    "but also probability,",
+    "chaos,",
+    "complexity and dynamic evolution."
+   ]
+  },
+  {
+   "n": 19,
+   "segments": [
+    "Once, we believed",
+    "that if we knew enough,",
+    "there would be less and less that remained unknown,",
+    "and the world would become easier and easier to predict."
+   ]
+  },
+  {
+   "n": 20,
+   "segments": [
+    "Yet the development of science,",
+    "while expanding our ability to understand the world,",
+    "has also helped us see more and more clearly",
+    "the conditions and limits of prediction itself."
+   ]
+  },
+  {
+   "n": 21,
+   "segments": [
+    "The progress of science",
+    "lies not only in knowing more,",
+    "but also in understanding more deeply",
+    "why some things are difficult to know."
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "segments": [
+    "One of the pioneers of chaos theory,",
+    "the American physicist Joseph Ford,",
+    "once responded to Einstein with an intriguing remark."
+   ]
+  },
+  {
+   "n": 2,
+   "segments": [
+    "He said:",
+    "\"God plays dice with the universe,",
+    "but they are loaded dice.\""
+   ]
+  },
+  {
+   "n": 3,
+   "segments": [
+    ""
+   ]
+  },
+  {
+   "n": 4,
+   "segments": [
+    "What are loaded dice?"
+   ]
+  },
+  {
+   "n": 5,
+   "segments": [
+    "Let us look at an ordinary die."
+   ]
+  },
+  {
+   "n": 6,
+   "segments": [
+    "If its weight is evenly distributed,",
+    "then, under ideal conditions,",
+    "each of the six numbers has an equal chance of coming up."
+   ]
+  },
+  {
+   "n": 7,
+   "segments": [
+    "But if we quietly add lead to one part of the die,",
+    "we change the way its weight is distributed."
+   ]
+  },
+  {
+   "n": 8,
+   "segments": [
+    "We still cannot say for certain",
+    "which number will come up on the next throw."
+   ]
+  },
+  {
+   "n": 9,
+   "segments": [
+    "But the chances of rolling certain numbers",
+    "may now be higher than those of rolling others."
+   ]
+  },
+  {
+   "n": 10,
+   "segments": [
+    "The die still tumbles,",
+    "and the outcome is still uncertain,",
+    "but within that uncertainty,",
+    "there is structure, and a bias toward certain outcomes."
+   ]
+  },
+  {
+   "n": 11,
+   "segments": [
+    "Ford went on to say that an important task of physics",
+    "is to understand the laws that govern how these dice are loaded,",
+    "and how we can make use of those laws."
+   ]
+  },
+  {
+   "n": 12,
+   "segments": [
+    "Loaded dice are, of course, only a metaphor,",
+    "not a mathematical model of chaos theory itself."
+   ]
+  },
+  {
+   "n": 13,
+   "segments": [
+    "But I am very fond of this metaphor."
+   ]
+  },
+  {
+   "n": 14,
+   "segments": [
+    "Because it shows us that",
+    "between complete certainty and a total absence of laws,",
+    "there is a richer range of possibilities."
+   ]
+  },
+  {
+   "n": 15,
+   "segments": [
+    "Looking back over the past few centuries of science,",
+    "we can see that the way we think about the universe",
+    "is undergoing a profound change."
+   ]
+  },
+  {
+   "n": 16,
+   "segments": [
+    "We once tended to break the world down into intricate components,",
+    "hoping that by understanding each one,",
+    "we could eventually grasp how the whole world works."
+   ]
+  },
+  {
+   "n": 17,
+   "segments": [
+    "Over time, we came to realize",
+    "that understanding things in isolation was not enough:",
+    "we also needed to understand the relationships between them,",
+    "how they influence one another,",
+    "and how new developments emerge from their interactions."
+   ]
+  },
+  {
+   "n": 18,
+   "segments": [
+    "We study not only deterministic laws,",
+    "but also probability,",
+    "chaos,",
+    "complexity and dynamic evolution."
+   ]
+  },
+  {
+   "n": 19,
+   "segments": [
+    "We once believed",
+    "that with enough knowledge,",
+    "less and less would remain unknown,",
+    "and the world would become ever easier to predict."
+   ]
+  },
+  {
+   "n": 20,
+   "segments": [
+    "Yet as science advances,",
+    "it expands our ability to understand the world,",
+    "while also showing us ever more clearly",
+    "what prediction depends on, and where its limits lie."
+   ]
+  },
+  {
+   "n": 21,
+   "segments": [
+    "Progress in science",
+    "is not just a matter of knowing more,",
+    "but of understanding more deeply",
+    "why some things are difficult to know."
+   ]
+  }
+ ],
+ "note": "第 3 句在中文版里是把英文原句再念一遍；英文版第 2 句已经是这句话，所以第 3 句不出声、不出字幕，画面照旧。"
+}

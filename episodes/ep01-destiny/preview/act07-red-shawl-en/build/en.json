@@ -1,0 +1,52 @@
+{
+ "src": "../act07-red-shawl",
+ "audio": "act07-en.mp3",
+ "title": "Episode 1 · Act 7 · How Should We Understand Destiny? (English)",
+ "note": "The Astrological Worldview · Episode 1 · <b>Act 7 · How Should We Understand Destiny?</b> | English version: English narration and subtitles, same pictures and timing as the Chinese version | Space bar: play / pause; drag the bar to seek | On a phone, tap \"Landscape\"",
+ "swaps": {
+  "scenes.js": [
+   [
+    "'letter-spacing': 18, text: '下一集'",
+    "'letter-spacing': 8, text: 'NEXT EPISODE'"
+   ],
+   [
+    "'font-size': 84, 'text-anchor': 'middle', fill: '#f3e7c8', 'letter-spacing': 6, text: '星图究竟在描述什么？'",
+    "'font-size': 68, 'text-anchor': 'middle', fill: '#f3e7c8', 'letter-spacing': 2, text: 'What Exactly Does a Chart Describe?'"
+   ]
+  ],
+  "paper-data.js": [
+   [
+    "\"t\":\"不确定性\"",
+    "\"t\":\"Uncertainty\""
+   ],
+   [
+    "\"t\":\"难以预测\"",
+    "\"t\":\"Hard to predict\""
+   ],
+   [
+    "\"t\":\"生命的发展\"",
+    "\"t\":\"Life's course\""
+   ],
+   [
+    "\"t\":\"过去\"",
+    "\"t\":\"Past\""
+   ],
+   [
+    "\"t\":\"未来\"",
+    "\"t\":\"Future\""
+   ],
+   [
+    "\"t\":\"计算\",\"x\":500,\"y\":738,\"z\":54",
+    "\"t\":\"Compute\",\"x\":500,\"y\":734,\"z\":40"
+   ],
+   [
+    "\"t\":\"自己的\"",
+    "\"t\":\"Its own\""
+   ],
+   [
+    "\"t\":\"模样\"",
+    "\"t\":\"shape\""
+   ]
+  ]
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "model": "gpt-6.1-terra 初译 + gpt-6.1-sol 润色",
+ "zh": [
+  "很多人最初走近占星学，/或许都是出于对命运的好奇。",
+  "我将来会遇到怎样的人？|我的事业会走向何方？|什么时候会遇到爱情？|未来的人生中，/又会有哪些意想不到的转折？",
+  "占星学有一个非常奇妙的地方，|那就是，虽然未来尚未到来，/未来的星空却已经可以被计算。",
+  "只要知道一个人的出生时间和地点，|我们就可以描绘出/他来到这个世界那一刻的星图。",
+  "我们甚至可以知道，/十年、二十年之后，|木星将运行到哪里，|土星又将与他的本命星图/形成怎样的相位。",
+  "天上的星辰，/似乎有着自己的时间表。",
+  "那么，如果天体的运行|与我们的生命经验之间/存在某种对应关系，|是不是意味着，我们的人生/也有一张可以被计算出来的时间表？",
+  "是不是在我们出生的那一刻，/命运的故事就已经写好了，|只是我们还没有读到后面的章节？",
+  "这种对于命运的想象，|其实包含着一个/我们很少认真思考的前提：|如果一个事物的发展具有规律，|那么，只要我们掌握了这个规律，|就应该能够预测它的未来。",
+  "但是，事情真的如此吗？",
+  "要探讨这个问题，/我们不妨先暂时离开占星学，|回到过去几百年间，/人类探索宇宙的历程之中。",
+  "去看一看，随着科学的发展，|人类对于规律、确定性/与未来的认识，|究竟发生了怎样的变化。"
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "segments": [
+    "Perhaps what first draws many people to astrology is curiosity about destiny."
+   ]
+  },
+  {
+   "n": 2,
+   "segments": [
+    "What kind of person will I meet in the future?",
+    "Where will my career take me?",
+    "When will I find love?",
+    "What unexpected turns might my life take in the years ahead?"
+   ]
+  },
+  {
+   "n": 3,
+   "segments": [
+    "There is something remarkable about astrology:",
+    "the future is yet to come, but we can already calculate where the planets will be."
+   ]
+  },
+  {
+   "n": 4,
+   "segments": [
+    "If we know when and where someone was born,",
+    "we can draw a birth chart for the moment they came into the world."
+   ]
+  },
+  {
+   "n": 5,
+   "segments": [
+    "Looking ten or twenty years ahead, we can even say",
+    "where Jupiter will be",
+    "and what aspects Saturn will form with their natal chart."
+   ]
+  },
+  {
+   "n": 6,
+   "segments": [
+    "The planets above seem to follow a timetable of their own."
+   ]
+  },
+  {
+   "n": 7,
+   "segments": [
+    "So, if the movements of celestial bodies",
+    "correspond in some way to what we experience in life,",
+    "does that mean our lives, too, have a timetable we can calculate?"
+   ]
+  },
+  {
+   "n": 8,
+   "segments": [
+    "Was the story of our destiny already written when we were born,",
+    "with the later chapters simply waiting for us to read them?"
+   ]
+  },
+  {
+   "n": 9,
+   "segments": [
+    "This way of thinking about destiny",
+    "rests on an assumption we rarely stop to examine:",
+    "if something unfolds according to laws,",
+    "then, once we understand those laws,",
+    "we should be able to predict its future."
+   ]
+  },
+  {
+   "n": 10,
+   "segments": [
+    "But is that really true?"
+   ]
+  },
+  {
+   "n": 11,
+   "segments": [
+    "To explore that question, let us set astrology aside for a moment",
+    "and look back on the past few centuries of human exploration of the universe."
+   ]
+  },
+  {
+   "n": 12,
+   "segments": [
+    "Let us see how, as science has advanced,",
+    "our understanding of laws, certainty and the future",
+    "has changed."
+   ]
+  }
+ ],
+ "labels": [
+  {
+   "zh": "占星世界观 · 第一集",
+   "en": "The Astrological Worldview: Episode 1"
+  },
+  {
+   "zh": "命运真的可以被计算和预测吗？",
+   "en": "Can Destiny Really Be Calculated and Predicted?"
+  },
+  {
+   "zh": "十年后",
+   "en": "In 10 years"
+  },
+  {
+   "zh": "二十年后",
+   "en": "In 20 years"
+  },
+  {
+   "zh": "示意（星图旁的小字：这只是示意图）",
+   "en": "For illustration only"
+  },
+  {
+   "zh": "规律",
+   "en": "Laws"
+  },
+  {
+   "zh": "未来",
+   "en": "The future"
+  }
+ ]
+}

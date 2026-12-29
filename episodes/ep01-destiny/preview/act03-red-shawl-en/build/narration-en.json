@@ -1,0 +1,277 @@
+{
+ "model": "gpt-6.1-terra 初译 + gpt-6.1-sol 润色",
+ "zh": [
+  "到了二十世纪初，人类探索的目光|开始深入到肉眼无法看见的微观世界。",
+  "在那里，科学家发现，|自然界似乎并不总是按照人们所熟悉的方式，|向我们交代它的未来。",
+  "在量子力学中，有些规律所描述的，|是各种可能结果出现的概率，|而不是某一次具体测量必然会得到什么结果。",
+  "我们来看一个例子。",
+  "假设我们面前有一块放射性物质，|其中包含着大量的原子。",
+  "科学家可以根据它的半衰期，|相当准确地预测经过一段时间之后，|大约有多少原子会发生衰变。",
+  "但是，如果我们将目光集中在其中一个原子上，|问题就变得不一样了。",
+  "它究竟会在什么时候发生衰变呢？",
+  "是在下一秒，还是在明天？",
+  "对于这一个原子，|标准的量子力学并不会给我们一个确切的时刻。",
+  "大自然似乎向我们展示了整体的规律，|却没有提前交代每一个个别的结果。",
+  "对此，爱因斯坦|曾经表达过自己的不满。",
+  "他说：“上帝不掷骰子。”",
+  "他不满意以概率作为对自然界最根本的解释。|他相信，在这些看似不确定的现象背后，|应该还有更加深层的规律等待人类发现。",
+  "关于量子世界的不确定性究竟意味着什么，|直到今天，物理学家和哲学家仍然存在不同的理解。",
+  "但是，量子力学至少拓宽了我们对于自然规律的认识。",
+  "原来，规律也可以通过概率来表达。",
+  "原来，我们可以对某种现象的整体规律|有着非常精确的认识，|却并不因此知道每一次具体发生的事情。"
+ ],
+ "draft": [
+  {
+   "n": 1,
+   "segments": [
+    "By the early twentieth century, our exploration",
+    "had begun to reach into a microscopic world invisible to the naked eye."
+   ]
+  },
+  {
+   "n": 2,
+   "segments": [
+    "There, scientists discovered that",
+    "nature did not always seem to tell us about its future",
+    "in the ways we were accustomed to."
+   ]
+  },
+  {
+   "n": 3,
+   "segments": [
+    "In quantum mechanics, some laws describe",
+    "the probabilities of different possible outcomes,",
+    "rather than the certain result of a particular measurement."
+   ]
+  },
+  {
+   "n": 4,
+   "segments": [
+    "Let us look at an example."
+   ]
+  },
+  {
+   "n": 5,
+   "segments": [
+    "Suppose we have a piece of radioactive material in front of us,",
+    "containing a great many atoms."
+   ]
+  },
+  {
+   "n": 6,
+   "segments": [
+    "Using its half life, scientists can predict",
+    "with considerable accuracy, after a given period of time,",
+    "roughly how many atoms will have decayed."
+   ]
+  },
+  {
+   "n": 7,
+   "segments": [
+    "But if we focus on just one of those atoms,",
+    "the question becomes quite different."
+   ]
+  },
+  {
+   "n": 8,
+   "segments": [
+    "When exactly will it decay?"
+   ]
+  },
+  {
+   "n": 9,
+   "segments": [
+    "In the next second, or tomorrow?"
+   ]
+  },
+  {
+   "n": 10,
+   "segments": [
+    "For this single atom,",
+    "standard quantum mechanics will not give us an exact time."
+   ]
+  },
+  {
+   "n": 11,
+   "segments": [
+    "Nature seems to show us the laws governing the whole,",
+    "without telling us in advance what each individual outcome will be."
+   ]
+  },
+  {
+   "n": 12,
+   "segments": [
+    "Einstein, for his part,",
+    "once expressed his dissatisfaction with this."
+   ]
+  },
+  {
+   "n": 13,
+   "segments": [
+    "He said, \"God does not play dice.\""
+   ]
+  },
+  {
+   "n": 14,
+   "segments": [
+    "He was dissatisfied with probability as the deepest explanation of nature.",
+    "He believed that behind these seemingly uncertain phenomena,",
+    "deeper laws remained to be discovered."
+   ]
+  },
+  {
+   "n": 15,
+   "segments": [
+    "As for what uncertainty in the quantum world really means,",
+    "physicists and philosophers still understand it in different ways today."
+   ]
+  },
+  {
+   "n": 16,
+   "segments": [
+    "But quantum mechanics has at least broadened our understanding of natural laws."
+   ]
+  },
+  {
+   "n": 17,
+   "segments": [
+    "As it turns out, laws can also be expressed through probability."
+   ]
+  },
+  {
+   "n": 18,
+   "segments": [
+    "It turns out that we can understand the overall laws governing a phenomenon",
+    "with great precision,",
+    "without knowing what happens in each individual instance."
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "segments": [
+    "By the early twentieth century, our explorations",
+    "had begun to take us into a microscopic world invisible to the naked eye."
+   ]
+  },
+  {
+   "n": 2,
+   "segments": [
+    "There, scientists discovered that",
+    "nature did not always seem to behave as we had come to expect",
+    "when it came to revealing its future."
+   ]
+  },
+  {
+   "n": 3,
+   "segments": [
+    "In quantum mechanics, some laws describe",
+    "the probabilities of different possible outcomes,",
+    "rather than what a particular measurement is certain to show."
+   ]
+  },
+  {
+   "n": 4,
+   "segments": [
+    "Let us look at an example."
+   ]
+  },
+  {
+   "n": 5,
+   "segments": [
+    "Suppose we have a sample of radioactive material in front of us,",
+    "containing a great many atoms."
+   ]
+  },
+  {
+   "n": 6,
+   "segments": [
+    "Knowing its half life, scientists",
+    "can make a very accurate prediction for a given point in the future:",
+    "roughly how many atoms will have decayed."
+   ]
+  },
+  {
+   "n": 7,
+   "segments": [
+    "But if we focus on just one of those atoms,",
+    "the question changes."
+   ]
+  },
+  {
+   "n": 8,
+   "segments": [
+    "When exactly will it decay?"
+   ]
+  },
+  {
+   "n": 9,
+   "segments": [
+    "In the next second, or tomorrow?"
+   ]
+  },
+  {
+   "n": 10,
+   "segments": [
+    "For that one atom,",
+    "standard quantum mechanics does not give us an exact time."
+   ]
+  },
+  {
+   "n": 11,
+   "segments": [
+    "Nature seems to show us the laws governing the whole,",
+    "without telling us in advance how each individual event will turn out."
+   ]
+  },
+  {
+   "n": 12,
+   "segments": [
+    "On this point, Einstein",
+    "once voiced his dissatisfaction."
+   ]
+  },
+  {
+   "n": 13,
+   "segments": [
+    "He said, \"God does not play dice.\""
+   ]
+  },
+  {
+   "n": 14,
+   "segments": [
+    "He was not satisfied with probability as the ultimate explanation of nature.",
+    "He believed that behind these seemingly uncertain phenomena,",
+    "there must be deeper laws still waiting to be discovered."
+   ]
+  },
+  {
+   "n": 15,
+   "segments": [
+    "As for what uncertainty in the quantum world really means,",
+    "physicists and philosophers still have different views today."
+   ]
+  },
+  {
+   "n": 16,
+   "segments": [
+    "But quantum mechanics has at least broadened our understanding of natural laws."
+   ]
+  },
+  {
+   "n": 17,
+   "segments": [
+    "Laws, it turns out, can also be expressed in terms of probability."
+   ]
+  },
+  {
+   "n": 18,
+   "segments": [
+    "We can, it turns out, understand the laws governing a phenomenon as a whole",
+    "with great precision,",
+    "without that telling us what will happen in each individual case."
+   ]
+  }
+ ]
+}

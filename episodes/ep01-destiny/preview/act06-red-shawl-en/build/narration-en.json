@@ -1,0 +1,316 @@
+{
+ "model": "gpt-6.1-terra 初译 + gpt-6.1-sol 润色",
+ "zh": [
+  "现在，让我们从浩瀚的宇宙与微观的世界中收回目光，|看看大自然中一个非常普通的生命现象。",
+  "想象一下，|我们手中有一颗小小的苹果种子。",
+  "虽然它还没有发芽，|但成为一棵苹果树的潜能，|已经蕴藏在这颗种子之中。",
+  "在适宜的条件下，|它会长出苹果树的枝叶，|开出苹果花，|并有可能结出苹果。",
+  "我们不会期待它长成一棵松树，|或者开出一朵玫瑰花。",
+  "从这个意义上来说，|生命的发展具有某种内在的规律与倾向。",
+  "但是，我们能否仅凭这颗种子，|就准确地知道它未来会成为一棵怎样的苹果树呢？",
+  "它会长得多高？|枝干会伸向哪个方向？|什么时候开花？|一生会结出多少果实？",
+  "甚至，它能否顺利地成长为一棵成熟的苹果树？",
+  "这些问题，|并不能仅仅通过认识种子来回答。",
+  "一颗种子可能落在肥沃的土地上，|也可能落在贫瘠的山坡上。",
+  "它可能拥有充足的阳光与雨水，|也可能经历漫长的干旱与严寒。",
+  "一阵风暴可能折断它的枝干，|而一位悉心照料它的园丁，|也可能帮助它度过生命中艰难的时期。",
+  "为了寻找阳光，|它可能向着某个方向伸展枝叶；|为了获得水分，|它的根系可能深入土地的某个角落。",
+  "所以，即使两颗种子的内在条件极为相似，|经过几十年的生长，|它们也可能成为两棵姿态截然不同的树。",
+  "一棵苹果树最终的模样，|既与种子所携带的内在潜能有关，|也与它在漫长的生长过程中所经历的一切有关。",
+  "种子蕴藏着生命发展的可能性，|却并没有预先描绘出未来每一片叶子的形状。",
+  "也许，我们过去对于命运的某些想象，|忽略了一个非常重要的事实。",
+  "我们所面对的，|并不是一件已经制作完成、|只是等待我们揭开面纱的物品，|而是一个正在时间中展开的生命过程。"
+ ],
+ "draft": [
+  {
+   "n": 1,
+   "segments": [
+    "Now, let us turn our gaze from the vast universe and the microscopic world,",
+    "and look at a very ordinary example of life in nature."
+   ]
+  },
+  {
+   "n": 2,
+   "segments": [
+    "Imagine",
+    "that we are holding a tiny apple seed."
+   ]
+  },
+  {
+   "n": 3,
+   "segments": [
+    "Although it has not yet sprouted,",
+    "the potential to become an apple tree",
+    "already lies within the seed."
+   ]
+  },
+  {
+   "n": 4,
+   "segments": [
+    "Under the right conditions,",
+    "it will grow the branches and leaves of an apple tree,",
+    "bear apple blossoms,",
+    "and perhaps even produce apples."
+   ]
+  },
+  {
+   "n": 5,
+   "segments": [
+    "We would not expect it to grow into a pine tree,",
+    "or to produce a rose."
+   ]
+  },
+  {
+   "n": 6,
+   "segments": [
+    "In this sense,",
+    "the development of life has certain inner laws and tendencies."
+   ]
+  },
+  {
+   "n": 7,
+   "segments": [
+    "But can we tell from the seed alone",
+    "exactly what kind of apple tree it will become?"
+   ]
+  },
+  {
+   "n": 8,
+   "segments": [
+    "How tall will it grow?",
+    "Which way will its branches reach?",
+    "When will it blossom?",
+    "How much fruit will it bear in its lifetime?"
+   ]
+  },
+  {
+   "n": 9,
+   "segments": [
+    "Will it even manage to grow into a mature apple tree?"
+   ]
+  },
+  {
+   "n": 10,
+   "segments": [
+    "These questions",
+    "cannot be answered simply by understanding the seed."
+   ]
+  },
+  {
+   "n": 11,
+   "segments": [
+    "A seed may fall on fertile ground,",
+    "or it may fall on a barren hillside."
+   ]
+  },
+  {
+   "n": 12,
+   "segments": [
+    "It may have plenty of sunlight and rain,",
+    "or it may endure long periods of drought and bitter cold."
+   ]
+  },
+  {
+   "n": 13,
+   "segments": [
+    "A storm may break its branches,",
+    "while a gardener who cares for it",
+    "may help it through difficult times in its life."
+   ]
+  },
+  {
+   "n": 14,
+   "segments": [
+    "In search of sunlight,",
+    "it may stretch its branches and leaves in one direction.",
+    "To find water,",
+    "its roots may reach deep into a particular part of the soil."
+   ]
+  },
+  {
+   "n": 15,
+   "segments": [
+    "So even if two seeds are very similar in their inner conditions,",
+    "after decades of growth,",
+    "they may become two trees with entirely different forms."
+   ]
+  },
+  {
+   "n": 16,
+   "segments": [
+    "The final form of an apple tree",
+    "has to do both with the inner potential carried by the seed",
+    "and with everything it experiences over its long growth."
+   ]
+  },
+  {
+   "n": 17,
+   "segments": [
+    "A seed holds possibilities for the development of life,",
+    "but it does not map out the shape of every future leaf in advance."
+   ]
+  },
+  {
+   "n": 18,
+   "segments": [
+    "Perhaps some of the ways we have imagined destiny in the past",
+    "have overlooked a very important fact."
+   ]
+  },
+  {
+   "n": 19,
+   "segments": [
+    "What we are facing",
+    "is not something that has already been made,",
+    "waiting only for us to lift the veil,",
+    "but a living process unfolding in time."
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "segments": [
+    "Now let us turn from the vast universe and the microscopic world",
+    "to a very ordinary example of life in nature."
+   ]
+  },
+  {
+   "n": 2,
+   "segments": [
+    "Imagine",
+    "we are holding a tiny apple seed."
+   ]
+  },
+  {
+   "n": 3,
+   "segments": [
+    "It has not sprouted yet,",
+    "but the potential to become an apple tree",
+    "already lies within the seed."
+   ]
+  },
+  {
+   "n": 4,
+   "segments": [
+    "In the right conditions,",
+    "it will grow the branches and leaves of an apple tree,",
+    "produce apple blossoms,",
+    "and perhaps bear apples."
+   ]
+  },
+  {
+   "n": 5,
+   "segments": [
+    "We would not expect it to grow into a pine tree",
+    "or produce a rose."
+   ]
+  },
+  {
+   "n": 6,
+   "segments": [
+    "In this sense,",
+    "life develops according to certain inherent laws and tendencies."
+   ]
+  },
+  {
+   "n": 7,
+   "segments": [
+    "But can we tell from the seed alone",
+    "exactly what kind of apple tree it will become?"
+   ]
+  },
+  {
+   "n": 8,
+   "segments": [
+    "How tall will it grow?",
+    "Which way will its branches grow?",
+    "When will it blossom?",
+    "How much fruit will it bear in its lifetime?"
+   ]
+  },
+  {
+   "n": 9,
+   "segments": [
+    "Will it even grow into a mature apple tree?"
+   ]
+  },
+  {
+   "n": 10,
+   "segments": [
+    "These questions",
+    "cannot be answered simply by understanding the seed."
+   ]
+  },
+  {
+   "n": 11,
+   "segments": [
+    "A seed may fall on fertile ground,",
+    "or on a barren hillside."
+   ]
+  },
+  {
+   "n": 12,
+   "segments": [
+    "It may have plenty of sunlight and rain,",
+    "or face long stretches of drought and bitter cold."
+   ]
+  },
+  {
+   "n": 13,
+   "segments": [
+    "A storm may snap its branches,",
+    "while a gardener who tends it with care",
+    "may help it through difficult times in its life."
+   ]
+  },
+  {
+   "n": 14,
+   "segments": [
+    "In search of sunlight,",
+    "it may spread its branches and leaves in a particular direction,",
+    "and to find water,",
+    "its roots may reach deep into a particular part of the soil."
+   ]
+  },
+  {
+   "n": 15,
+   "segments": [
+    "So even if two seeds are very similar in their makeup,",
+    "after decades of growth,",
+    "they may become two trees with entirely different shapes."
+   ]
+  },
+  {
+   "n": 16,
+   "segments": [
+    "The shape an apple tree eventually takes",
+    "depends both on the potential within the seed",
+    "and on everything it experiences over its many years of growth."
+   ]
+  },
+  {
+   "n": 17,
+   "segments": [
+    "A seed holds the potential for life to unfold,",
+    "but it does not map out in advance the shape of every leaf to come."
+   ]
+  },
+  {
+   "n": 18,
+   "segments": [
+    "Perhaps, in some of our past thinking about destiny,",
+    "we have overlooked a very important fact."
+   ]
+  },
+  {
+   "n": 19,
+   "segments": [
+    "What we have before us",
+    "is not a finished object,",
+    "simply waiting for us to unveil it,",
+    "but a living process unfolding in time."
+   ]
+  }
+ ]
+}

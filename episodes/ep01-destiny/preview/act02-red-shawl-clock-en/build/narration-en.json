@@ -1,0 +1,382 @@
+{
+ "model": "gpt-6.1-terra 初译 + gpt-6.1-sol 润色",
+ "zh": [
+  "十七世纪，牛顿力学的建立，|为人类打开了一扇认识宇宙的大门。",
+  "一颗从树上落下的苹果，|一轮悬挂在夜空中的明月，|看起来是两种毫不相干的自然现象。",
+  "然而，牛顿发现，|地上物体的运动|与天上星辰的运行，|竟然可以用同样的物理规律来解释。",
+  "人类第一次能够如此系统地用数学语言，|描绘一个从大地延伸到星空的世界。",
+  "这是一件多么令人振奋的事情。",
+  "我们可以计算抛出去的球将沿着怎样的轨迹运动，|可以计算行星的运行周期，|甚至可以在一次日食还没有发生之前，|就知道月亮的阴影将在何时掠过地球上的某个地方。",
+  "那些曾经显得神秘莫测的自然现象，|开始在人类面前展现出清晰的数学秩序。",
+  "科学的成功，也催生了一种宏大的想象。",
+  "既然自然界的运动遵循规律，|那么，只要我们掌握了足够多的信息，|拥有足够强大的计算能力，|是不是最终就能够预测宇宙中发生的一切？",
+  "法国数学家拉普拉斯|曾经提出过一个著名的思想实验。",
+  "假设宇宙中存在一个拥有无限计算能力的智慧体，|它知道每一个粒子的位置和运动状态，|也知道支配它们运动的全部规律。",
+  "那么，对它而言，|过去与未来都将清晰地呈现在眼前。",
+  "这个设想后来被称为“拉普拉斯妖”。",
+  "在这样的宇宙观中，|宇宙就像一座无比精密的钟表。|无数齿轮彼此咬合，|一个齿轮的转动，带动着另一个齿轮的转动。",
+  "现在由过去决定，未来又蕴藏在现在之中。",
+  "未来之所以对我们而言还是未知的，|仅仅是因为我们还不具备足够的知识和计算能力。",
+  "这种机械决定论的思想，|不仅影响了人类对于自然界的认识，|也深刻地影响了我们思考各种事物的方式。",
+  "我们习惯于寻找事物背后的原因，|试图通过掌握规律来预测结果，|并进一步控制事物的发展。",
+  "如果将这种思维方式延伸到人的生命，|就很容易产生一种想法：|人生或许也像行星的运行轨迹一样，|是一条早已确定的道路。",
+  "何时相遇，何时离别；|何时获得，何时失去。|所有尚未发生的事情，|似乎都已经静静地等待在时间的某个地方。",
+  "我们所缺少的，|不过是一种能够读懂命运的计算方法。",
+  "然而，有意思的是，|随着科学的进一步发展，|人类并没有因此走向一个越来越确定的宇宙观。",
+  "相反，科学逐渐帮助我们认识到，|规律性、确定性与可预测性，|可能并不是同一回事。"
+ ],
+ "draft": [
+  {
+   "n": 1,
+   "segments": [
+    "In the seventeenth century, the development of Newtonian mechanics",
+    "opened a door to a new understanding of the universe."
+   ]
+  },
+  {
+   "n": 2,
+   "segments": [
+    "An apple falling from a tree,",
+    "the bright moon hanging in the night sky,",
+    "seem to be two entirely unrelated natural phenomena."
+   ]
+  },
+  {
+   "n": 3,
+   "segments": [
+    "Yet Newton discovered that",
+    "the motion of objects on Earth",
+    "and the movement of the planets in the sky",
+    "could be explained by the same laws of physics."
+   ]
+  },
+  {
+   "n": 4,
+   "segments": [
+    "For the first time, we could use the language of mathematics so systematically",
+    "to describe a world stretching from the Earth to the heavens."
+   ]
+  },
+  {
+   "n": 5,
+   "segments": [
+    "What an exhilarating discovery that was."
+   ]
+  },
+  {
+   "n": 6,
+   "segments": [
+    "We can calculate the path a thrown ball will follow,",
+    "calculate how long a planet takes to complete its orbit,",
+    "and even before a solar eclipse occurs,",
+    "know when the shadow of the moon will sweep across a place on Earth."
+   ]
+  },
+  {
+   "n": 7,
+   "segments": [
+    "Natural phenomena that once seemed mysterious and unfathomable",
+    "began to reveal a clear mathematical order."
+   ]
+  },
+  {
+   "n": 8,
+   "segments": [
+    "The success of science also gave rise to a grand vision."
+   ]
+  },
+  {
+   "n": 9,
+   "segments": [
+    "Since motion in nature follows laws,",
+    "if we had enough information",
+    "and powerful enough computing ability,",
+    "could we eventually predict everything that happens in the universe?"
+   ]
+  },
+  {
+   "n": 10,
+   "segments": [
+    "The French mathematician Laplace",
+    "once proposed a famous thought experiment."
+   ]
+  },
+  {
+   "n": 11,
+   "segments": [
+    "Suppose there were an intelligence with unlimited computing power,",
+    "one that knew the position and state of motion of every particle,",
+    "as well as all the laws governing their motion."
+   ]
+  },
+  {
+   "n": 12,
+   "segments": [
+    "For such a being,",
+    "past and future would be laid out clearly before it."
+   ]
+  },
+  {
+   "n": 13,
+   "segments": [
+    "This idea later became known as the Laplace demon."
+   ]
+  },
+  {
+   "n": 14,
+   "segments": [
+    "In this view,",
+    "the universe is like an incredibly precise clock.",
+    "Countless gears mesh with one another,",
+    "the turning of one gear setting another in motion."
+   ]
+  },
+  {
+   "n": 15,
+   "segments": [
+    "The present is determined by the past, and the future is contained in the present."
+   ]
+  },
+  {
+   "n": 16,
+   "segments": [
+    "The future remains unknown to us",
+    "only because we lack sufficient knowledge and computing power."
+   ]
+  },
+  {
+   "n": 17,
+   "segments": [
+    "This idea of mechanical determinism",
+    "shaped not only our understanding of the natural world,",
+    "but also the way we think about all kinds of things."
+   ]
+  },
+  {
+   "n": 18,
+   "segments": [
+    "We are accustomed to looking for the causes behind things,",
+    "trying to predict outcomes by understanding the laws,",
+    "and, in turn, to control how things unfold."
+   ]
+  },
+  {
+   "n": 19,
+   "segments": [
+    "If we extend this way of thinking to human life,",
+    "it is easy to imagine that",
+    "a life, like the path of a planet,",
+    "might follow a course already determined."
+   ]
+  },
+  {
+   "n": 20,
+   "segments": [
+    "When we meet, when we part.",
+    "When we gain, when we lose.",
+    "Everything that has yet to happen",
+    "seems to be waiting quietly somewhere in time."
+   ]
+  },
+  {
+   "n": 21,
+   "segments": [
+    "All we lack",
+    "is a way to calculate and decipher destiny."
+   ]
+  },
+  {
+   "n": 22,
+   "segments": [
+    "Yet, interestingly,",
+    "as science continued to advance,",
+    "it did not lead us toward an increasingly certain view of the universe."
+   ]
+  },
+  {
+   "n": 23,
+   "segments": [
+    "On the contrary, science gradually helped us see that",
+    "the existence of laws, determinism and predictability",
+    "may not be the same thing."
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "segments": [
+    "In the seventeenth century, the development of Newtonian mechanics",
+    "opened a door to a new understanding of the universe."
+   ]
+  },
+  {
+   "n": 2,
+   "segments": [
+    "An apple falling from a tree",
+    "and the bright moon hanging in the night sky",
+    "seem to be entirely unrelated natural phenomena."
+   ]
+  },
+  {
+   "n": 3,
+   "segments": [
+    "Yet Newton discovered that",
+    "the motion of objects on Earth",
+    "and the movement of the planets in the sky",
+    "could be explained by the same laws of physics."
+   ]
+  },
+  {
+   "n": 4,
+   "segments": [
+    "For the first time, we could use mathematics in such a systematic way",
+    "to describe a world stretching from the Earth to the heavens."
+   ]
+  },
+  {
+   "n": 5,
+   "segments": [
+    "It was an exhilarating breakthrough."
+   ]
+  },
+  {
+   "n": 6,
+   "segments": [
+    "We can calculate the path of a thrown ball,",
+    "work out how long a planet takes to complete an orbit,",
+    "and, even before a solar eclipse begins,",
+    "tell when the shadow of the moon will pass over a given place on Earth."
+   ]
+  },
+  {
+   "n": 7,
+   "segments": [
+    "Natural phenomena that once seemed mysterious and unfathomable",
+    "began to reveal a clear mathematical order."
+   ]
+  },
+  {
+   "n": 8,
+   "segments": [
+    "The success of science also inspired a grand vision."
+   ]
+  },
+  {
+   "n": 9,
+   "segments": [
+    "Since motion in nature follows laws,",
+    "then, given enough information",
+    "and enough computing power,",
+    "could we one day predict everything that happens in the universe?"
+   ]
+  },
+  {
+   "n": 10,
+   "segments": [
+    "The French mathematician Laplace",
+    "once proposed a famous thought experiment."
+   ]
+  },
+  {
+   "n": 11,
+   "segments": [
+    "Imagine an intelligence in the universe with unlimited computing power,",
+    "one that knew the position and state of motion of every particle,",
+    "as well as all the laws governing their motion."
+   ]
+  },
+  {
+   "n": 12,
+   "segments": [
+    "For such a being,",
+    "the past and the future would lie clearly before it."
+   ]
+  },
+  {
+   "n": 13,
+   "segments": [
+    "This idea later became known as Laplace's demon."
+   ]
+  },
+  {
+   "n": 14,
+   "segments": [
+    "In this view,",
+    "the universe is like an extraordinarily precise clock.",
+    "Countless gears mesh together,",
+    "each one setting another in motion."
+   ]
+  },
+  {
+   "n": 15,
+   "segments": [
+    "The past determines the present, and the future lies within it."
+   ]
+  },
+  {
+   "n": 16,
+   "segments": [
+    "The future remains unknown to us",
+    "only because we do not yet have the knowledge and computing power we need."
+   ]
+  },
+  {
+   "n": 17,
+   "segments": [
+    "This idea of mechanical determinism",
+    "not only shaped our understanding of the natural world,",
+    "but also deeply influenced how we think about things in general."
+   ]
+  },
+  {
+   "n": 18,
+   "segments": [
+    "We tend to look for the causes behind things,",
+    "trying to predict outcomes by understanding the laws at work,",
+    "and, in turn, to control how things unfold."
+   ]
+  },
+  {
+   "n": 19,
+   "segments": [
+    "If we apply this way of thinking to human life,",
+    "it is easy to imagine that",
+    "our lives, like the orbits of planets,",
+    "might follow paths that were set long ago."
+   ]
+  },
+  {
+   "n": 20,
+   "segments": [
+    "When we meet and when we part.",
+    "When we gain and when we lose.",
+    "Everything that has yet to happen",
+    "seems to be waiting quietly somewhere in time."
+   ]
+  },
+  {
+   "n": 21,
+   "segments": [
+    "All we lack",
+    "is a way to read destiny through calculation."
+   ]
+  },
+  {
+   "n": 22,
+   "segments": [
+    "Yet, curiously,",
+    "as science continued to advance,",
+    "our view of the universe did not grow ever more certain."
+   ]
+  },
+  {
+   "n": 23,
+   "segments": [
+    "Instead, science gradually helped us see that",
+    "the existence of laws, determinism and predictability",
+    "may not be the same thing."
+   ]
+  }
+ ]
+}

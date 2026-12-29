@@ -1,0 +1,134 @@
+[
+ [
+  "n01",
+  "In the 1960s, a scientist studying the weather opened another window onto the universe."
+ ],
+ [
+  "n02",
+  "He was the American meteorologist Edward Lorenz."
+ ],
+ [
+  "n03",
+  "At the time, Lorenz was using a computer to simulate changes in the weather."
+ ],
+ [
+  "n04",
+  "Once, he wanted to resume a calculation from an earlier point. So he rounded off a few numbers from his previous results and entered them into the computer."
+ ],
+ [
+  "n05",
+  "These numbers differed only very slightly from the original data."
+ ],
+ [
+  "n06",
+  "Common sense would suggest that such a tiny difference could hardly change the course of an entire weather system."
+ ],
+ [
+  "n07",
+  "Yet as the computer continued its calculations, Lorenz was astonished to find that the weather in the two simulations gradually developed in completely different ways."
+ ],
+ [
+  "n08",
+  "This discovery later became a key starting point for chaos theory."
+ ],
+ [
+  "n09",
+  "A simple experiment with a double pendulum can help us understand this phenomenon."
+ ],
+ [
+  "n10",
+  "Imagine two identical double pendulums in front of you."
+ ],
+ [
+  "n11",
+  "We set them in motion from almost exactly the same position."
+ ],
+ [
+  "n12",
+  "At first, they seem to mirror each other, swinging together, changing direction together."
+ ],
+ [
+  "n13",
+  "Gradually, differences begin to emerge. Their paths, so similar at first, grow further and further apart, until they move in completely different ways."
+ ],
+ [
+  "n14",
+  "Yet throughout this process, neither double pendulum breaks any laws of physics."
+ ],
+ [
+  "n15",
+  "They follow the same equations of motion throughout."
+ ],
+ [
+  "n16",
+  "This is what makes chaos so fascinating."
+ ],
+ [
+  "n17",
+  "The laws still hold, yet the outcome may be hard to predict."
+ ],
+ [
+  "n18",
+  "A tiny difference builds and grows over time, and may eventually lead to an entirely different picture."
+ ],
+ [
+  "n19",
+  "This is also the idea behind the familiar butterfly effect."
+ ],
+ [
+  "n20",
+  "We can calculate when a solar eclipse will occur many years in advance, yet find it hard to predict accurately, a few months ahead, whether it will rain in a particular place."
+ ],
+ [
+  "n21",
+  "This is not because eclipses follow laws while the weather does not."
+ ],
+ [
+  "n22",
+  "It is because different natural systems have different degrees of predictability."
+ ],
+ [
+  "n23",
+  "The discovery of chaos did not overturn Newtonian mechanics. On the contrary, some forms of chaos occur in systems that fully obey the laws of classical mechanics."
+ ],
+ [
+  "n24",
+  "What it did challenge was a belief people once held: that if we knew the laws governing how things move, we could accurately predict how they would unfold in the future."
+ ],
+ [
+  "n25",
+  "Now, let us turn back to our own lives."
+ ],
+ [
+  "n26",
+  "Perhaps one day, because you leave home a few minutes later than usual, you meet someone on the street you would not otherwise have met."
+ ],
+ [
+  "n27",
+  "You chat for a few moments, and he recommends a book."
+ ],
+ [
+  "n28",
+  "Little do you know that, a few years later, this book will change the way you understand the world, and even lead you down a career path you never imagined."
+ ],
+ [
+  "n29",
+  "Looking back, we often find that some of the turning points that shaped our lives began with small, seemingly insignificant things."
+ ],
+ [
+  "n30",
+  "A chance encounter, a casual conversation, a change of plan at the last moment."
+ ],
+ [
+  "n31",
+  "When these things happen, we have no idea what ripples they will send through the course of our lives."
+ ],
+ [
+  "n32",
+  "A human life is, of course, far more complex than a double pendulum. We cannot simply conclude from this that life is a chaotic system."
+ ],
+ [
+  "n33",
+  "But chaos theory does at least remind us: knowing the laws that govern how things unfold and knowing exactly what their future will look like are two different things."
+ ]
+]

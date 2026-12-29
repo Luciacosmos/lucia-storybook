@@ -1,0 +1,26 @@
+{
+ "src": "../act03-red-shawl",
+ "audio": "act03-en.mp3",
+ "title": "Episode 1 · Act 3 · Quantum Mechanics: Does God Play Dice? (English)",
+ "note": "The Astrological Worldview · Episode 1 · <b>Act 3 · Quantum Mechanics: Does God Play Dice?</b> | English version: English narration and subtitles, same pictures and timing as the Chinese version | Space bar: play / pause; drag the bar to seek | On a phone, tap \"Landscape\"",
+ "swaps": {
+  "scenes.js": [
+   [
+    "['开始', '1个半衰期', '2个半衰期']",
+    "['Start', '1 half-life', '2 half-lives']"
+   ],
+   [
+    "text: '未衰变'",
+    "text: 'Intact'"
+   ],
+   [
+    "text: '已衰变'",
+    "text: 'Decayed'"
+   ],
+   [
+    "var a = '约' + Math.round(left / 10) * 10, b = '约' + (",
+    "var a = 'about ' + Math.round(left / 10) * 10, b = 'about ' + ("
+   ]
+  ]
+ }
+}

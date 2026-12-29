@@ -1,0 +1,38 @@
+{
+ "src": "../act04-red-shawl-voiced",
+ "audio": "act04-en.mp3",
+ "title": "Episode 1 · Act 4 · Chaos Theory: Why Is a Lawful World Still Hard to Predict? (English)",
+ "note": "The Astrological Worldview · Episode 1 · <b>Act 4 · Chaos Theory: Why Is a Lawful World Still Hard to Predict?</b> | English version: English narration and subtitles, same pictures and timing as the Chinese version | Space bar: play / pause; drag the bar to seek | On a phone, tap \"Landscape\"",
+ "swaps": {
+  "scenes.js": [
+   [
+    "text: '原来的数'",
+    "text: 'Original'"
+   ],
+   [
+    "text: '四舍五入'",
+    "text: 'Rounded'"
+   ],
+   [
+    "text: '只相差 0.000127'",
+    "text: 'Only 0.000127 apart'"
+   ],
+   [
+    "text: '时间'",
+    "text: 'Time'"
+   ],
+   [
+    "text: '0.506（四舍五入后）'",
+    "text: '0.506 (rounded)'"
+   ],
+   [
+    "'font-size': 54, fill: '#fff6e0'",
+    "'font-size': 42, fill: '#fff6e0'"
+   ],
+   [
+    "text: '假如她早几分钟出门……'",
+    "text: 'What if she had left a little earlier?'"
+   ]
+  ]
+ }
+}

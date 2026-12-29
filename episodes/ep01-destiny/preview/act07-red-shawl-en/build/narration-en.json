@@ -1,0 +1,235 @@
+{
+ "model": "gpt-6.1-terra 初译 + gpt-6.1-sol 润色",
+ "zh": [
+  "几百年前，|牛顿让我们看见了一个可以用数学语言来描述的宇宙。",
+  "几百年后的今天，|科学又让我们看见了这个宇宙更加丰富和复杂的一面。",
+  "我们发现，|规律之中可以包含不确定性，|确定性的系统也可以产生难以预测的结果。|而一个生命的发展，|更不是仅仅通过认识它的初始状态，|就能够被我们完整地推演出来的。",
+  "这让我们不得不重新审视一个问题。",
+  "当我们尝试理解自己的命运时，|究竟是把生命看作一颗按照既定轨道运行的行星，|还是一颗正在大地上生根、发芽的种子？",
+  "这其实是两种非常不同的认识生命的方式。",
+  "前一种方式，|使我们倾向于相信，|未来已经包含在过去之中，|只要找到正确的计算方法，|我们就能够提前知道人生中将要发生的一切。",
+  "后一种方式，|则让我们看到，|生命虽然具有自身的规律与倾向，|却也在与周围世界的不断互动中，|逐渐形成自己的模样。",
+  "当然，现代物理学并没有告诉我们人的命运究竟是什么，|也没有证明占星学所研究的天体与生命之间的对应关系。",
+  "但是，它至少使我们有理由重新审视|那种将整个生命视为可以被精确计算的思维方式。",
+  "如果我们不再执着于|从星图中寻找一份预先写好的人生剧本，|我们是否反而能够发现，|星图中还有一些过去未曾注意到的东西？",
+  "那么，星图究竟在描述什么？",
+  "我们又能够通过星图认识生命的哪些规律？",
+  "这是我们将在下一集继续探讨的问题。"
+ ],
+ "draft": [
+  {
+   "n": 1,
+   "segments": [
+    "A few hundred years ago,",
+    "Newton showed us a universe that could be described in mathematical language."
+   ]
+  },
+  {
+   "n": 2,
+   "segments": [
+    "A few hundred years later, today,",
+    "science has shown us a richer and more complex side of that universe."
+   ]
+  },
+  {
+   "n": 3,
+   "segments": [
+    "We have discovered that",
+    "laws can encompass uncertainty,",
+    "and deterministic systems can produce results that are hard to predict.",
+    "And the course of a life",
+    "cannot be worked out in its entirety simply by knowing",
+    "its initial state."
+   ]
+  },
+  {
+   "n": 4,
+   "segments": [
+    "This compels us to reexamine a question."
+   ]
+  },
+  {
+   "n": 5,
+   "segments": [
+    "When we try to understand our own destiny,",
+    "should we think of a life as a planet moving along a fixed orbit,",
+    "or as a seed taking root and sprouting in the earth?"
+   ]
+  },
+  {
+   "n": 6,
+   "segments": [
+    "These are two very different ways of understanding life."
+   ]
+  },
+  {
+   "n": 7,
+   "segments": [
+    "The first",
+    "tends to make us believe that",
+    "the future is already contained in the past,",
+    "and that if we can find the right way to calculate it,",
+    "we can know in advance everything that will happen in a life."
+   ]
+  },
+  {
+   "n": 8,
+   "segments": [
+    "The second",
+    "allows us to see that",
+    "although life has laws and tendencies of its own,",
+    "it also takes shape gradually",
+    "through constant interaction with the world around it."
+   ]
+  },
+  {
+   "n": 9,
+   "segments": [
+    "Of course, modern physics has not told us what human destiny really is,",
+    "nor proved the correspondence astrology studies between celestial bodies and life."
+   ]
+  },
+  {
+   "n": 10,
+   "segments": [
+    "But it does at least give us reason to reconsider",
+    "the idea that an entire life can be precisely calculated."
+   ]
+  },
+  {
+   "n": 11,
+   "segments": [
+    "If we no longer insist on",
+    "looking for a prewritten life story in a chart,",
+    "might we instead discover",
+    "things in the chart that we had not noticed before?"
+   ]
+  },
+  {
+   "n": 12,
+   "segments": [
+    "So, what exactly does a chart describe?"
+   ]
+  },
+  {
+   "n": 13,
+   "segments": [
+    "And what laws of life can we come to understand through a chart?"
+   ]
+  },
+  {
+   "n": 14,
+   "segments": [
+    "These are the questions we will continue to explore in the next episode."
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "segments": [
+    "A few centuries ago,",
+    "Newton showed us a universe we could describe in the language of mathematics."
+   ]
+  },
+  {
+   "n": 2,
+   "segments": [
+    "Now, centuries later,",
+    "science has revealed a richer, more complex side of that same universe."
+   ]
+  },
+  {
+   "n": 3,
+   "segments": [
+    "We have discovered that",
+    "laws can leave room for uncertainty,",
+    "and even deterministic systems can produce outcomes that are hard to predict.",
+    "And as for how a life unfolds,",
+    "knowing its initial state alone",
+    "is not enough to work out its entire course."
+   ]
+  },
+  {
+   "n": 4,
+   "segments": [
+    "This means we must take a fresh look at a question."
+   ]
+  },
+  {
+   "n": 5,
+   "segments": [
+    "When we try to understand our own destiny,",
+    "do we see life as a planet following a fixed orbit,",
+    "or as a seed taking root and sprouting in the earth?"
+   ]
+  },
+  {
+   "n": 6,
+   "segments": [
+    "These are two very different ways of understanding life."
+   ]
+  },
+  {
+   "n": 7,
+   "segments": [
+    "The first way",
+    "encourages us to believe that",
+    "the future is already contained in the past,",
+    "and that with the right method of calculation,",
+    "we can know in advance everything that will happen in our lives."
+   ]
+  },
+  {
+   "n": 8,
+   "segments": [
+    "The second way",
+    "helps us see that",
+    "although life has laws and tendencies of its own,",
+    "it is also through constant interaction with the world around it",
+    "that it gradually takes shape."
+   ]
+  },
+  {
+   "n": 9,
+   "segments": [
+    "Of course, modern physics has not told us what human destiny really is,",
+    "nor proved the links between celestial bodies and life that astrology studies."
+   ]
+  },
+  {
+   "n": 10,
+   "segments": [
+    "But it does at least give us reason to reconsider",
+    "the idea that an entire life can be precisely calculated."
+   ]
+  },
+  {
+   "n": 11,
+   "segments": [
+    "If we stop insisting on",
+    "finding a script for our lives already written in a chart,",
+    "might we instead discover",
+    "things in the chart that we had never noticed before?"
+   ]
+  },
+  {
+   "n": 12,
+   "segments": [
+    "So, what exactly does a chart describe?"
+   ]
+  },
+  {
+   "n": 13,
+   "segments": [
+    "And what laws of life can a chart help us understand?"
+   ]
+  },
+  {
+   "n": 14,
+   "segments": [
+    "These are the questions we will explore further in the next episode."
+   ]
+  }
+ ]
+}
