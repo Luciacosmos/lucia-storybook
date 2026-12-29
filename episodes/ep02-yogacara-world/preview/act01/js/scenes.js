@@ -12,7 +12,7 @@
 (function () {
   'use strict';
   var SB = window.SB, el = SB.el, ss = SB.ss, clamp = SB.clamp, tf = SB.tf, f1 = SB.f1, PI = Math.PI, key = SB.key;
-  var TL = window.TIMELINE, W = 1672, H = 941, K = 1920 / W, G = {}, V = '?v=4';   // 换了原画就把 V 加一，免得浏览器还用旧图
+  var TL = window.TIMELINE, W = 1672, H = 941, K = 1920 / W, G = {}, V = '?v=5';   // 换了原画就把 V 加一，免得浏览器还用旧图
   function L(k) { return TL.shots[k - 1]; }                       // 第 k 句旁白：n0 n1 录音起止，s0 s1 人声起止
   function C(k, j) { return L(k).cues[j].t0; }                    // 第 k 句的第 j 条字幕什么时候出（j 从 0 数）
   function X(k) { return (L(k - 1).s1 + L(k).s0) / 2; }           // 第 k 句之前的换画时刻（前后两句人声的正中）
@@ -186,7 +186,7 @@
 
 
   /* ---------- 24–26：同一个星体配置 → 三种描述（纸上：上面是火星、土星和四分相，下面三栏，每栏一幅小画加一行字） ---------- */
-  var TRI = [['n04', '640 175 720 450', '我的心理活动'], ['n05', '640 80 800 500', '他人的行为'], ['n06', '640 130 800 500', '我与他人之间发生的事情']];   // 三幅小画都是火星土星例子里的那个人（Lucia 2026-12-29：上面写的是火土四分相）
+  var TRI = [['n04', '640 175 720 450', '我的心理活动'], ['n07', '905 225 520 325', '他人的行为'], ['n06', '640 130 800 500', '我与他人之间发生的事情']];   // 三幅小画都是火星土星例子里的那个人（Lucia 2026-12-29：上面写的是火土四分相）
   function buildTri(g, df) {
     var q = { col: [], br: [] }, rg = el('radialGradient', { id: 'pvig2', cx: 0.5, cy: 0.46, r: 0.78 }, df), PC2 = SB.chartCol;
     el('stop', { offset: 0.55, 'stop-color': '#7a5a28', 'stop-opacity': 0 }, rg); el('stop', { offset: 1, 'stop-color': '#7a5a28', 'stop-opacity': 0.3 }, rg);
