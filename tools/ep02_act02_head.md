@@ -1,6 +1,6 @@
 # 第二集 · 第二幕｜我思，故我在
 
-> 分镜草稿，Claude Code 2026-12-29 起草，**待 Lucia 审阅**（文末有七件事等她定）。旁白是 [script.md](script.md) 第二幕原文，由程序逐字填入并核对过：24 段按原文顺序各出现一次，没有漏句、重复、改写，标点一致。标题、编号、制作说明不朗读。各画面的秒数是按字数估的，不是时间表。要图单见 [art-requests/act02.md](art-requests/act02.md)（草稿，分镜审定后才交给 ChatGPT）。这一页由 `tools/ep02_act02_board.py` 生成，要改请改那个文件再跑 `tools/build_pages.py`。
+> 分镜，Claude Code 2026-12-29 起草。**Lucia 2026-12-29：先照这份做出片子，文末第 1–5 件事等出片以后再定**（第 6、7 件已定）。旁白是 [script.md](script.md) 第二幕原文，由程序逐字填入并核对过：24 段按原文顺序各出现一次，没有漏句、重复、改写，标点一致。标题、编号、制作说明不朗读。各画面的秒数是按字数估的，不是时间表。要图单见 [art-requests/act02.md](art-requests/act02.md)（已经可以开画）。这一页由 `tools/ep02_act02_board.py` 生成，要改请改那个文件再跑 `tools/build_pages.py`。
 
 ## 这一幕要做的三件事
 
