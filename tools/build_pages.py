@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """第二、三集的审阅页面。
-  python3 tools/build_pages.py            只重出 storyboard-act01.md、storyboard-act02.md（旁白从 script.md 逐字填入并核对）
+  python3 tools/build_pages.py            只重出 storyboard-act01.md、storyboard-act02.md（旁白从 script.md 逐字填入并核对）；第三幕的分镜是手写源稿，只核对、不重写（见 ep02_act03_page.py）
   python3 tools/build_pages.py --publish  另把审阅页面出到占星沙盒站 static/storybook/ 下（不用重启）
 页面里不写内联脚本（沙盒站不许）；画廊的脚本在 assets/art-library/gallery.js。"""
 import os, re, sys, html, json, shutil
 T = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(T, '..'))
 sys.path.insert(0, T); sys.path.insert(0, os.path.join(ROOT, 'assets/art-library'))
-import script_stats, ep02_act01_board, ep02_act02_board, catalog
+import script_stats, ep02_act01_board, ep02_act02_board, ep02_act03_page, catalog
 EP2 = os.path.join(ROOT, 'episodes/ep02-yogacara-world'); EP3 = os.path.join(ROOT, 'episodes/ep03-yogacara-experience')
 CAT = {i[0]: i for i in catalog.ITEMS}
 SIZE = {r['id']: (r['w'], r['h']) for r in json.load(open(os.path.join(ROOT, 'assets/art-library/index.json'), encoding='utf-8'))['items']}
@@ -97,6 +97,7 @@ def storyboard(A):
     A.update(title=title.split('\u3000', 1)[-1], paras=paras, KIND=KIND, srcname=srcname, narr=narr, old_ids=old_ids, new_ids=new_ids, layered=layered, head=head, tail=tail, stats=stats)
 
 for A in ACTS: storyboard(A)
+ACT03 = ep02_act03_page.check(ALLACTS[2][1])   # 第三幕是手写源稿：只核对，不重写
 
 if '--publish' not in sys.argv: sys.exit()
 
@@ -146,7 +147,7 @@ def conv(md, base):
 CSS = open(os.path.join(T, 'pages.css'), encoding='utf-8').read()
 def page(path, title_, body, nav=True):
     up = os.path.relpath(OUT, os.path.dirname(path))
-    navh = f'<nav><a href="{up}/ep02-yogacara-world/index.html">上下集总览</a> · <a href="{up}/ep02-yogacara-world/act01/index.html">第一幕试片</a> · <a href="{up}/ep02-yogacara-world/storyboard-act01.html">第一幕分镜审阅</a> · <a href="{up}/ep02-yogacara-world/storyboard-act02.html">第二幕分镜审阅</a> · <a href="{up}/art-library/gallery.html">原画库</a></nav>' if nav else ''
+    navh = f'<nav><a href="{up}/ep02-yogacara-world/index.html">上下集总览</a> · <a href="{up}/ep02-yogacara-world/act01/index.html">第一幕试片</a> · <a href="{up}/ep02-yogacara-world/storyboard-act01.html">第一幕分镜审阅</a> · <a href="{up}/ep02-yogacara-world/storyboard-act02.html">第二幕分镜审阅</a> · <a href="{up}/ep02-yogacara-world/storyboard-act03.html">第三幕分镜审阅</a> · <a href="{up}/art-library/gallery.html">原画库</a></nav>' if nav else ''
     open(path, 'w', encoding='utf-8').write(f'<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title_}</title><style>{CSS}</style></head><body>{navh}\n{body}\n</body></html>')
 DOCS = [  # (md 相对仓库根, 输出文件, 网页标题)
  ('episodes/yogacara-part1-overview.md', O2 + '/index.html', '唯识学对占星学的启发（一）上下集 · 制作总览'),
@@ -158,6 +159,7 @@ DOCS = [  # (md 相对仓库根, 输出文件, 网页标题)
  ('episodes/ep03-yogacara-experience/visual-plan.md', O3 + '/visual-plan.html', '下集视觉策划'),
  ('episodes/ep02-yogacara-world/art-requests/act01.md', O2 + '/art-requests-act01.html', '第一幕要图单'),
  ('episodes/ep02-yogacara-world/art-requests/act02.md', O2 + '/art-requests-act02.html', '第二幕要图单'),
+ ('episodes/ep02-yogacara-world/art-requests/act03.md', O2 + '/art-requests-act03.html', '第三幕要图单'),
  ('episodes/ep02-yogacara-world/art-review-act01.md', O2 + '/art-review-act01.html', '第一幕原画验收和镜头调整记录'),
  ('episodes/ep02-yogacara-world/README.md', O2 + '/readme.html', '上集说明'),
  ('episodes/ep03-yogacara-experience/README.md', O3 + '/index.html', '下集入口'),
@@ -165,7 +167,7 @@ DOCS = [  # (md 相对仓库根, 输出文件, 网页标题)
 SITE = 'https://sandbox.luciacosmos.com/static/storybook/'
 for src, dst, _ in DOCS: LINKS[src] = SITE + os.path.relpath(dst, OUT)
 LINKS['episodes/ep02-yogacara-world/preview/act01/index.html'] = SITE + 'ep02-yogacara-world/act01/index.html'
-for _n in ('01', '02'): LINKS[f'episodes/ep02-yogacara-world/storyboard-act{_n}.md'] = SITE + f'ep02-yogacara-world/storyboard-act{_n}.html'
+for _n in ('01', '02', '03'): LINKS[f'episodes/ep02-yogacara-world/storyboard-act{_n}.md'] = SITE + f'ep02-yogacara-world/storyboard-act{_n}.html'
 for k in ('assets/art-library/README.md', 'assets/art-library/index.md', 'assets/art-library/gallery.html'): LINKS[k] = SITE + 'art-library/gallery.html'
 for src, dst, t in DOCS:
     page(dst, t, conv(open(os.path.join(ROOT, src), encoding='utf-8').read(), os.path.join(ROOT, src)))
@@ -224,5 +226,6 @@ def review(A):
     b.append(t_html)
     page(O2 + f'/storyboard-act{nn}.html', f'第二集第{CN[no]}幕 · 分镜与要图单审阅', '\n'.join(b))
 for A in ACTS: review(A)
+ep02_act03_page.publish(ACT03, page, conv, inline, O2, raw)
 print('已发布到', OUT)
 print(SITE + 'ep02-yogacara-world/index.html')
