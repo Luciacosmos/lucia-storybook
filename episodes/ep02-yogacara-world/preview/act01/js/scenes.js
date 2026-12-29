@@ -5,7 +5,6 @@
    ③ 16、28–29 玻璃上的倒影（原画另交的图层 03-reflection.png，由淡到显 / 由显到淡）；
    ④ 17 纸上的星图和火星、土星的四分相（照网站星图的样式，一步步画出来）；
    ⑦ 24–26「同一个星体配置」那一句：纸上三栏，每栏一幅小画（取自原画）加一行字；
-   ⑤ 20 另一只手按住他的手腕（图层 05-hand.png，从右上方滑进来）；
    ⑥ 30 苹果树分层原画和风（js/apple-scene.js，第一集做好的），苹果不落。
    星图只是书上、纸上的一张图：不发光，不向人连线。
    每一帧只由时间 t 算出来：暂停、拖动、重播、跳到任意一秒，都和从头播到那里一样。
@@ -13,7 +12,7 @@
 (function () {
   'use strict';
   var SB = window.SB, el = SB.el, ss = SB.ss, clamp = SB.clamp, tf = SB.tf, f1 = SB.f1, PI = Math.PI, key = SB.key;
-  var TL = window.TIMELINE, W = 1672, H = 941, K = 1920 / W, G = {};
+  var TL = window.TIMELINE, W = 1672, H = 941, K = 1920 / W, G = {}, V = '?v=2';   // 换了原画就把 V 加一，免得浏览器还用旧图
   function L(k) { return TL.shots[k - 1]; }                       // 第 k 句旁白：n0 n1 录音起止，s0 s1 人声起止
   function C(k, j) { return L(k).cues[j].t0; }                    // 第 k 句的第 j 条字幕什么时候出（j 从 0 数）
   function X(k) { return (L(k - 1).s1 + L(k).s0) / 2; }           // 第 k 句之前的换画时刻（前后两句人声的正中）
@@ -23,6 +22,7 @@
 
   /* ---------- 镜头表（分镜 30 个画面；同一张原画连着用的写成一条） ---------- */
   var M13 = C(8, 1) - 0.3, M14 = C(8, 2) + 0.35, M15 = C(8, 3) + 1.25;   // 第 8 句的三幅蒙太奇：这一句念得快，三幅画各留一秒半以上，所以后两幅比字幕晚一点换
+  var DOOR = [1085, 420], PAIR = [965, 440, 1.16];               // 门的三幅（04、05、06）门框、窗户位置一样：用同一个取景接起来
   var TA = L(16).s1 + 1.7;                                        // 窗外的苹果 → 苹果树
   var SHOTS = [
     { n: '01', img: 'a703', t0: 0, fade: 0, kind: 'stars', cam: [                                          // 01 星空下，同一座山坡（第一集最后一幅，整幅接住）
@@ -43,8 +43,8 @@
       [X(5) - 0.7, 730, 410, 1.1], [C(5, 2) + 0.6, 680, 350, 1.3]] },
     { n: '09', img: 'a702', t0: C(5, 2), fade: 1.3, kind: 'lamp', lamp: [1496, 172, 560], cam: [           // 09 重新展开一张星图（灯下，叶影）
       [C(5, 2) - 0.65, 1000, 500, 1.25], [C(5, 3) - 0.4, 985, 500, 1.28], [L(5).s1 - 0.4, 640, 330, 1.5], [X(6) + 0.9, 640, 330, 1.5]] },
-    { n: '10', img: 'n01', t0: X(6), fade: 1.8, kind: 'book', cam: [                                       // 10 星图究竟在描述什么？（回到山坡，目光落在书上）
-      full(X(6) - 0.9), full(L(6).s0 + 0.2), [L(6).s1 + 1.8, 640, 455, 1.45], [X(7) + 0.8, 640, 455, 1.47]] },
+    { n: '10', img: 'n01', t0: X(6), fade: 1.8, kind: 'book', cam: [                                       // 10 星图究竟在描述什么？（新版 01：从她右肩上方俯看；先看清她、披肩、书和树苗，再顺着她的目光落到书页上）
+      full(X(6) - 0.9), full(L(6).s0 - 0.1), [L(6).s1 + 1.9, 985, 318, 1.5], [X(7) + 0.8, 988, 316, 1.5]] },
     { n: '11–12', img: 'n02', t0: X(7), fade: 1.6, kind: 'lamp', lamp: [1374, 516, 380], cam: [            // 11 镜前 → 12 镜中的脸（同一张，推到镜面，留着木框）
       full(X(7) - 0.8), [L(7).s1, 860, 452, 1.08], [X(8) - 0.2, 862, 450, 1.09], [X(8) + 1.5, 985, 404, 1.38], [M13 + 0.4, 987, 402, 1.4]] },
     { n: '13', img: 'd14', t0: M13, fade: 0.8, kind: 'rip', cam: [                                     // 13 情感需求（河面涟漪）
@@ -57,14 +57,14 @@
       [X(9) - 0.9, 1053, 400, 1.35], [L(9).s0 + 0.5, 1053, 400, 1.35], [C(9, 2) + 0.3, 960, 400, 1.28], [C(9, 4), 830, 410, 1.2], [X(10) + 0.7, 826, 410, 1.21]],
       ro: [[C(9, 2) - 0.6, 0], [C(9, 4) - 0.1, 0.58]] },
     { n: '17', kind: 'paper', t0: X(10), fade: 1.3 },                                                      // 17 火星与土星的四分相（纸上，一步步画）
-    { n: '18', img: 'n04', t0: X(11), fade: 1.4, cam: [                                                    // 18 想推开那扇门
-      full(X(11) - 0.7), full(L(11).s0 + 0.4), [C(11, 2) + 0.5, 965, 400, 1.25]] },
-    { n: '19–20', img: 'n05', t0: C(11, 2), fade: 1.0, kind: 'hand', cam: [full(0)],                       // 19 手停住了 → 20 另一只手按住了他（镜头不动，看清关系的变化）
-      hin: [C(11, 3) + 0.25, C(11, 3) + 2.1] },
-    { n: '21', img: 'n06', t0: C(11, 4), fade: 1.2, cam: [                                                 // 21 他成了挡住别人的人
-      full(C(11, 4) - 0.6), full(C(11, 5) - 0.2), [L(11).s1 + 0.3, 985, 372, 1.3], [X(12) + 0.8, 987, 370, 1.31]] },
-    { n: '22', img: 'n07', t0: X(12), fade: 1.6, cam: [                                                    // 22 在他长大的地方（从孩子的背影到屋里的两个人）
-      [X(12) - 0.8, 640, 470, 1.3], [L(12).s0 + 0.7, 640, 470, 1.3], [C(12, 2) - 0.3, 1030, 428, 1.32], [C(12, 2) + 0.7, 1036, 427, 1.33]] },
+    { n: '18–19', img: 'n04', t0: X(11), fade: 1.4, cam: [                                                 // 18 门前的犹豫（门关着，他握住门把）→ 19 握住门把的手（同一张，推到上半身、手臂和门把的中近景）
+      full(X(11) - 0.7), full(L(11).s0 + 0.3), [C(11, 2) - 0.2, 1010, 440, 1.2], [C(11, 2) + 1.5, DOOR[0], DOOR[1], 1.5], [C(11, 3) + 0.6, DOOR[0], DOOR[1], 1.5]] },
+    { n: '20', img: 'n05', t0: C(11, 3), fade: 1.2, cam: [                                                 // 20 门外的长者（同一扇门、同一个取景叠化过来：门开了，有人站在门口）
+      [C(11, 3) - 0.6, DOOR[0], DOOR[1], 1.5], [C(11, 3) + 0.7, DOOR[0], DOOR[1], 1.5], [C(11, 3) + 3.2, PAIR[0], PAIR[1], PAIR[2]], [C(11, 4) + 0.5, PAIR[0], PAIR[1], PAIR[2]]] },
+    { n: '21', img: 'n06', t0: C(11, 4), fade: 1.0, cam: [                                                 // 21 角色的转换（和 20 同一个取景直接叠化：同一扇门，同一个人，这回是他挡住别人）
+      [C(11, 4) - 0.5, PAIR[0], PAIR[1], PAIR[2]], [C(11, 5) + 0.6, PAIR[0], PAIR[1], PAIR[2]], [X(12) + 0.8, 1030, 420, 1.3]] },
+    { n: '22', img: 'n07', t0: X(12), fade: 1.8, cam: [                                                    // 22 童年的记忆（先看门槛上的孩子，再顺着他的视线到里屋的两个大人）
+      [X(12) - 0.9, 660, 480, 1.28], [L(12).s0 + 0.9, 660, 480, 1.28], [C(12, 2) - 0.4, 1060, 420, 1.36], [C(12, 2) + 0.7, 1064, 419, 1.37]] },
     { n: '23', img: 'bridge', t0: C(12, 2), fade: 1.3, cam: [                                              // 23 在与他有着重要关系的人身上（桥上相遇）
       [C(12, 2) - 0.65, 836, 430, 1.1], [L(12).s1, 812, 345, 1.42], [X(13) + 0.7, 812, 343, 1.44]] },
     { n: '24–26', kind: 'tri', t0: X(13), fade: 1.3 },                                                    // 24–26 同一个星体配置：纸上三栏，文字配小画（Lucia 2026-12-29：这句抽象，用文字表达）
@@ -112,14 +112,14 @@
   }
 
   /* ---------- 10：她膝上那一页的星图 ----------
-     书页是画好的空白页；星图照网站的样式画，按右页的透视贴上去（右页四角约 (426,385) (687,350) (754,568) (483,591)，下沿有手指，所以图靠上放）。
+     书页是画好的空白页；星图照网站的样式画，按右页的透视贴上去（新版 01：右页四角 左上 (956,148) 右上 (1139,199) 右下 (1043,440) 左下 (861,389)，实测对得上；右手在页外，不挡）。
      这张图和第一集第一幕书上的是同一张（她自己的星图）。 */
   var HER = { natal: [['sun', 24], ['moon', 172], ['mercury', 52], ['venus', 338], ['mars', 250], ['jupiter', 118], ['saturn', 292]],
     aspects: [[1, 2, 'tri'], [2, 6, 'tri'], [6, 1, 'tri'], [0, 5, 'sq'], [0, 6, 'sq'], [3, 4, 'sq'], [2, 5, 'sx']] };
-  var PAGE = { c: [583, 458], u: [133, -14.5], v: [31, 106], ku: 0.95, kv: 0.78 };
+  var PAGE = { c: [1008, 282], u: [91.25, 25.5], v: [-47.75, 120.5], ku: 0.86, kv: 0.63 };
   function buildBook(g) {
     var m = PAGE, a = m.u[0] * m.ku / 400, b = m.u[1] * m.ku / 400, c = m.v[0] * m.kv / 400, d = m.v[1] * m.kv / 400;
-    var pg = el('g', { transform: 'matrix(' + [a, b, c, d, m.c[0], m.c[1]].map(function (x) { return Math.round(x * 100000) / 100000; }).join(',') + ')', opacity: 0.86 }, g);
+    var pg = el('g', { transform: 'matrix(' + [a, b, c, d, m.c[0], m.c[1]].map(function (x) { return Math.round(x * 100000) / 100000; }).join(',') + ')', opacity: 0.8 }, g);
     pg.style.mixBlendMode = 'multiply';
     SB.chartWheel(pg, HER);
     return pg;
@@ -127,14 +127,6 @@
 
   /* ---------- 16、28–29：玻璃上的倒影（图层和底图同画布、同原点） ---------- */
   function buildRefl(g) { return el('image', { href: 'img/03-reflection.png', width: W, height: H, preserveAspectRatio: 'none' }, g); }
-
-  /* ---------- 20：另一只手从右上方滑进来，轻轻按住他的手腕（底图不动） ---------- */
-  function buildHand(g) { return el('image', { href: 'img/05-hand.png', width: W, height: H, preserveAspectRatio: 'none' }, g); }
-  function drawHand(e, t, s) {
-    var u = ss(s.hin[0], s.hin[1], t), k = 1 - u;
-    SB.show(e, ss(s.hin[0], s.hin[0] + 0.9, t));
-    tf(e, 'translate(' + f1(250 * k) + ',' + f1(-300 * k) + ')');
-  }
 
   /* ---------- 17：纸上的星图，火星与土星的四分相 ----------
      「一个人的本命星图」：画面角度 = 90 + 黄经。火星 126°（狮子 6°）、土星 216°（天蝎 6°），正好 90°。 */
@@ -212,7 +204,7 @@
       var cp = el('clipPath', { id: 'tric' + i }, df); el('rect', { x: x, y: y, width: w, height: h, rx: 14 }, cp);
       el('rect', { x: x + 7, y: y + 9, width: w, height: h, rx: 14, fill: '#1a2030', opacity: 0.22 }, cg);
       var sv = el('svg', { x: x, y: y, width: w, height: h, viewBox: c[1], preserveAspectRatio: 'xMidYMid slice' }, el('g', { 'clip-path': 'url(#tric' + i + ')' }, cg));
-      el('image', { href: 'img/' + c[0] + '.jpg', width: W, height: H }, sv);
+      el('image', { href: 'img/' + c[0] + '.jpg' + V, width: W, height: H }, sv);
       el('rect', { x: x, y: y, width: w, height: h, rx: 14, fill: 'none', stroke: '#8a744a', 'stroke-width': 3 }, cg);
       el('text', { x: cx, y: y + h + 82, 'font-size': 50, 'text-anchor': 'middle', fill: INK, stroke: INK, 'stroke-width': 0.8, 'letter-spacing': 3, text: c[2] }, cg);
       q.col.push(cg);
@@ -247,15 +239,14 @@
       if (s.kind === 'tri') { s.q = buildTri(s.g, df); return; }
       s.cg = el('g', {}, s.g);
       if (s.kind === 'apple') { s.q = SB.appleScene(s.cg, df); return; }
-      el('image', { href: 'img/' + s.img + '.jpg', width: W, height: H, preserveAspectRatio: 'none' }, s.cg);
+      el('image', { href: 'img/' + s.img + '.jpg' + V, width: W, height: H, preserveAspectRatio: 'none' }, s.cg);
       var og = el('g', {}, s.cg);
       if (s.kind === 'stars') s.q = buildStars(og, df);
       if (s.kind === 'lamp') s.q = buildLamp(og, df, s);
       if (s.kind === 'rip') s.q = buildRip(og);
       if (s.kind === 'book') s.q = buildBook(og);
       if (s.kind === 'refl') s.q = buildRefl(og);
-      if (s.kind === 'hand') s.q = buildHand(og);
-      if (!seen[s.img]) { seen[s.img] = 1; (new Image()).src = 'img/' + s.img + '.jpg'; }
+      if (!seen[s.img]) { seen[s.img] = 1; (new Image()).src = 'img/' + s.img + '.jpg' + V; }
     });
     G.veil = el('rect', { width: 1920, height: 1080, fill: '#0a1020' }, svg);
     SB.clock.ready.then(function () { G._cv = undefined; if (G.t !== undefined) SB.render(G.t); });     // 钟表图层到齐后补画一次
@@ -282,7 +273,6 @@
       if (s.kind === 'lamp') drawLamp(s.q, t);
       if (s.kind === 'rip') drawRip(s.q, t - s.t0);
       if (s.kind === 'refl') SB.show(s.q, key(s.ro, t));
-      if (s.kind === 'hand') drawHand(s.q, t, s);
       if (s.kind === 'apple') s.q.draw(t - (s.t0 + 0.4), 0);
     }
     for (i = 0; i < SHOTS.length; i++) if (SHOTS[i].out !== undefined && SHOTS[i].g) { SB.show(SHOTS[i].g, SHOTS[i].out); }   // 钟表前一镜：在画布上淡出

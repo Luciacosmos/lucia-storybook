@@ -10,7 +10,7 @@ import script_stats, ep02_act01_board as B, catalog
 EP2 = os.path.join(ROOT, 'episodes/ep02-yogacara-world'); EP3 = os.path.join(ROOT, 'episodes/ep03-yogacara-experience')
 CAT = {i[0]: i for i in catalog.ITEMS}
 SIZE = {r['id']: (r['w'], r['h']) for r in json.load(open(os.path.join(ROOT, 'assets/art-library/index.json'), encoding='utf-8'))['items']}
-KIND = {'old': '已有原画 · 复用', 'new': '新增原画 · 待绘', 'svg': '书中插画 · 程序画'}
+KIND = {'old': '已有原画 · 复用', 'new': '新增原画 · 已交付', 'svg': '书中插画 · 程序画'}
 
 # ---------- 第一幕分镜：填旁白并核对 ----------
 title, paras = script_stats.acts('ep02')[0]
@@ -147,17 +147,17 @@ for src, dst, t in DOCS:
 
 # ---------- 第一幕分镜审阅页 ----------
 def thumb(f, cls='th'):
-    if f['kind'] == 'old':
-        cx, cy, z = f['crop']; c = CAT[f['art']]
-        w, h = SIZE[f['art']]
+    if f['kind'] in ('old', 'new'):
+        art = f['art'] if f['kind'] == 'old' else 'E02-A01-0' + f['art'][-1]
+        cx, cy, z = f.get('crop') or (836, 470, 1)
+        w, h = SIZE[art]
         vw, vh = w / z, h / z; x0 = min(max(cx - vw / 2, 0), w - vw); y0 = min(max(cy - vh / 2, 0), h - vh)
         px = 0 if z == 1 else x0 / (w - vw) * 100; py = 0 if z == 1 else y0 / (h - vh) * 100
-        return f'<div class="{cls}" style="background-image:url(../art-library/thumbs/{f["art"]}.jpg);background-size:{z * 100:.0f}%;background-position:{px:.1f}% {py:.1f}%"></div>'
-    if f['kind'] == 'new': return f'<div class="{cls} todo"><b>待绘</b><span>{f["art"]} {html.escape(B.NEW[f["art"]][0])}</span></div>'
-    return f'<div class="{cls} svg"><b>书中插画</b><span>程序画 · 待制作</span></div>'
+        return f'<div class="{cls}" style="background-image:url(../art-library/thumbs/{art}.jpg);background-size:{z * 100:.0f}%;background-position:{px:.1f}% {py:.1f}%"></div>'
+    return f'<div class="{cls} svg"><b>书中插画</b><span>程序画</span></div>'
 base = os.path.join(EP2, 'storyboard-act01.md')
-b = [f'<h1>第二集 · 第一幕｜星图究竟在描述什么？</h1><p class="sub">《唯识学对占星学的启发（一）· 上》我们是如何认识这个世界的？　分镜与要图单审阅页 · <b>Lucia 2026-12-29 已审定，原画待绘</b></p>',
-     '<p class="legend"><span class="k old">已有原画 · 可以复用</span><span class="k new">新增原画 · 待绘</span><span class="k lay">需要分层</span><span class="k svgk">SVG / 书中插画（程序画）</span><span class="k ask">待 Lucia 决定</span></p>',
+b = [f'<h1>第二集 · 第一幕｜星图究竟在描述什么？</h1><p class="sub">《唯识学对占星学的启发（一）· 上》我们是如何认识这个世界的？　分镜与要图单审阅页 · <b>分镜 2026-12-29 审定；看片后改过画面 10、18–22、24–26；<a href="act01/index.html">看试片</a></b></p>',
+     '<p class="legend"><span class="k old">已有原画 · 可以复用</span><span class="k new">新增原画 · 已交付</span><span class="k lay">需要分层</span><span class="k svgk">SVG / 书中插画（程序画）</span><span class="k ask">待 Lucia 决定</span></p>',
      '<p>页内：<a href="#strip">连续画面</a> · <a href="#narr">完整旁白</a> · <a href="#frames">逐个画面</a> · <a href="#old">复用清单</a> · <a href="#new">新增原画</a> · <a href="#join">前后衔接</a> · <a href="#ask">已定的九件事</a> · <a href="#stat">统计</a> · <a href="art-requests-act01.html">要图单全文</a></p>',
      conv(head.split('\n', 1)[1], base),
      '<h2 id="strip">连续画面（按顺序，左右滑动）</h2><p class="sm">旧画的小图已经按分镜里的取景裁过；虚线框是还没画的。</p><div class="strip">']

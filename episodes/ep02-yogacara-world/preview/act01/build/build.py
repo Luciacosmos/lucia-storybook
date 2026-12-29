@@ -146,7 +146,7 @@ def main():
         pic = Image.open(p).convert('RGB')
         assert pic.size == (1672, 941), (nm, pic.size)
         pic.save(dst, quality=90, optimize=True, progressive=True, subsampling=0)
-    for nm in ('03-reflection', '05-hand'):                     # 两个透明图层：原样用（同画布、同原点）
+    for nm in ('03-reflection',):                     # 透明图层：原样用（05-hand 已停用）（同画布、同原点）
         dst = OUT / f'img/{nm}.png'
         if not dst.exists():
             pic = Image.open(e2 / f'{nm}.png'); assert pic.size == (1672, 941) and pic.mode == 'RGBA', (nm, pic.size, pic.mode)
