@@ -12,7 +12,7 @@
 (function () {
   'use strict';
   var SB = window.SB, el = SB.el, ss = SB.ss, clamp = SB.clamp, tf = SB.tf, f1 = SB.f1, PI = Math.PI, key = SB.key;
-  var TL = window.TIMELINE, W = 1672, H = 941, K = 1920 / W, G = {}, V = '?v=5';   // 换了原画就把 V 加一，免得浏览器还用旧图
+  var TL = window.TIMELINE, W = 1672, H = 941, K = 1920 / W, G = {}, V = '?v=6';   // 换了原画就把 V 加一，免得浏览器还用旧图
   function L(k) { return TL.shots[k - 1]; }                       // 第 k 句旁白：n0 n1 录音起止，s0 s1 人声起止
   function C(k, j) { return L(k).cues[j].t0; }                    // 第 k 句的第 j 条字幕什么时候出（j 从 0 数）
   function X(k) { return (L(k - 1).s1 + L(k).s0) / 2; }           // 第 k 句之前的换画时刻（前后两句人声的正中）
