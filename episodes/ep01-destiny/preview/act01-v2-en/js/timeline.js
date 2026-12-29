@@ -1,25 +1,25 @@
 window.TIMELINE = {
  "dur": 131.85,
- "audio": "audio/act01-en.mp3?v=81766",
+ "audio": "audio/act01-en.mp3?v=81694",
  "provisional": false,
  "lang": "en",
  "shots": [
   {
    "n0": 2.24,
-   "n1": 6.77,
+   "n1": 7.44,
    "c0": 0,
    "c1": 8.45,
    "cues": [
     {
      "t0": 2.24,
-     "t1": 7.27,
-     "text": "Many people first come to astrology\nout of curiosity about destiny."
+     "t1": 7.94,
+     "text": "Perhaps what first draws many people to\nastrology is curiosity about destiny."
     }
    ]
   },
   {
    "n0": 9.6,
-   "n1": 20.32,
+   "n1": 21.28,
    "c0": 8.45,
    "c1": 22.8,
    "cues": [
@@ -30,90 +30,90 @@ window.TIMELINE = {
     },
     {
      "t0": 12.27,
-     "t1": 14.31,
-     "text": "Where will my career lead?"
+     "t1": 14.45,
+     "text": "Where will my career take me?"
     },
     {
      "t0": 15.22,
-     "t1": 17.09,
+     "t1": 17.13,
      "text": "When will I find love?"
     },
     {
      "t0": 17.82,
-     "t1": 20.82,
-     "text": "What unexpected turns might my life take?"
+     "t1": 21.78,
+     "text": "What unexpected turns might my\nlife take in the years ahead?"
     }
    ]
   },
   {
    "n0": 23.85,
-   "n1": 31.39,
+   "n1": 31.55,
    "c0": 22.8,
    "c1": 34.92,
    "cues": [
     {
      "t0": 23.85,
      "t1": 27.03,
-     "text": "There is something quite\nremarkable about astrology:"
+     "text": "There is something\nremarkable about astrology:"
     },
     {
      "t0": 27.03,
-     "t1": 31.89,
-     "text": "though the future has yet to arrive,\nits skies can already be calculated."
+     "t1": 32.05,
+     "text": "the future is yet to come, but we can\nalready calculate where the stars will be."
     }
    ]
   },
   {
    "n0": 35.97,
-   "n1": 42.34,
+   "n1": 42.37,
    "c0": 34.92,
    "c1": 43.98,
    "cues": [
     {
      "t0": 35.97,
-     "t1": 39.02,
-     "text": "If we know when and where a person was born,"
+     "t1": 38.97,
+     "text": "If we know when and where someone was born,"
     },
     {
      "t0": 39.02,
-     "t1": 42.84,
+     "t1": 42.87,
      "text": "we can draw a birth chart for the\nmoment they came into the world."
     }
    ]
   },
   {
    "n0": 44.99,
-   "n1": 54.72,
+   "n1": 53.07,
    "c0": 43.98,
    "c1": 56.42,
    "cues": [
     {
      "t0": 44.99,
-     "t1": 48.46,
-     "text": "We can even know, ten or\ntwenty years from now,"
+     "t1": 48.15,
+     "text": "Looking ten or twenty years\nahead, we can even say"
     },
     {
-     "t0": 49.17,
-     "t1": 50.94,
-     "text": "where Jupiter will be,"
+     "t0": 48.15,
+     "t1": 49.47,
+     "text": "where Jupiter will be"
     },
     {
-     "t0": 51.44,
-     "t1": 55.22,
+     "t0": 49.47,
+     "t1": 53.57,
      "text": "and what aspects Saturn will\nform with their natal chart."
     }
    ]
   },
   {
    "n0": 57.25,
-   "n1": 60.75,
+   "n1": 60.64,
    "c0": 56.42,
    "c1": 61.98,
    "cues": [
     {
      "t0": 57.25,
-     "t1": 61.25,
-     "text": "The stars in the sky seem to\nhave a timetable of their own."
+     "t1": 61.14,
+     "text": "The stars above seem to follow\na timetable of their own."
     }
    ]
   },
@@ -125,13 +125,13 @@ window.TIMELINE = {
    "cues": [
     {
      "t0": 62.76,
-     "t1": 65.32,
-     "text": "So, if the movements of the heavenly bodies"
+     "t1": 65.19,
+     "text": "So, if the movements of celestial bodies"
     },
     {
-     "t0": 65.32,
-     "t1": 68.89,
-     "text": "correspond in some way to\nour experiences of life,"
+     "t0": 65.19,
+     "t1": 69.01,
+     "text": "correspond in some way to\nwhat we experience in life,"
     },
     {
      "t0": 69.02,
@@ -142,19 +142,19 @@ window.TIMELINE = {
   },
   {
    "n0": 75.79,
-   "n1": 83.23,
+   "n1": 83.96,
    "c0": 74.82,
    "c1": 84.68,
    "cues": [
     {
      "t0": 75.79,
-     "t1": 79.73,
-     "text": "Was the story of our destiny\nwritten at the moment we were born,"
+     "t1": 79.78,
+     "text": "Was the story of our destiny\nalready written when we were born,"
     },
     {
      "t0": 80.86,
-     "t1": 83.73,
-     "text": "with only the later chapters still unread?"
+     "t1": 84.46,
+     "text": "with the later chapters simply\nwaiting for us to read them?"
     }
    ]
   },
@@ -166,23 +166,23 @@ window.TIMELINE = {
    "cues": [
     {
      "t0": 85.86,
-     "t1": 87.8,
-     "text": "This way of imagining destiny"
+     "t1": 88.01,
+     "text": "This way of thinking about destiny"
     },
     {
-     "t0": 87.8,
-     "t1": 91.8,
-     "text": "rests on a premise we rarely\nthink about seriously:"
+     "t0": 88.01,
+     "t1": 91.72,
+     "text": "rests on an assumption we\nrarely stop to examine:"
     },
     {
      "t0": 92.0,
-     "t1": 94.88,
-     "text": "if something develops according to laws,"
+     "t1": 94.9,
+     "text": "if something unfolds according to laws,"
     },
     {
      "t0": 94.9,
      "t1": 97.71,
-     "text": "then, if we understand those laws,"
+     "text": "then, once we understand those laws,"
     },
     {
      "t0": 97.71,
@@ -193,54 +193,54 @@ window.TIMELINE = {
   },
   {
    "n0": 101.66,
-   "n1": 102.94,
+   "n1": 102.99,
    "c0": 100.86,
    "c1": 105.44,
    "cues": [
     {
      "t0": 101.66,
-     "t1": 103.44,
-     "text": "But is that really so?"
+     "t1": 103.49,
+     "text": "But is that really true?"
     }
    ]
   },
   {
    "n0": 106.81,
-   "n1": 116.78,
+   "n1": 115.62,
    "c0": 105.44,
    "c1": 117.43,
    "cues": [
     {
      "t0": 106.81,
-     "t1": 111.43,
-     "text": "To explore this question, let us step\naway from astrology for a moment"
+     "t1": 110.84,
+     "text": "To explore that question, let us\nset astrology aside for a moment"
     },
     {
-     "t0": 111.43,
-     "t1": 117.28,
-     "text": "and return to humanity's exploration of\nthe universe over the past few centuries."
+     "t0": 110.84,
+     "t1": 116.12,
+     "text": "and look back on the past few centuries\nof human exploration of the universe."
     }
    ]
   },
   {
    "n0": 118.43,
-   "n1": 125.65,
+   "n1": 125.25,
    "c0": 117.43,
    "c1": 131.85,
    "cues": [
     {
      "t0": 118.43,
-     "t1": 121.45,
-     "text": "Let us look at how, as\nscience has developed,"
+     "t1": 121.43,
+     "text": "Let us see how, as science has advanced,"
     },
     {
      "t0": 121.45,
-     "t1": 124.89,
-     "text": "human understanding of laws,\ncertainty, and the future"
+     "t1": 124.53,
+     "text": "our understanding of laws,\ncertainty and the future"
     },
     {
-     "t0": 124.89,
-     "t1": 126.15,
+     "t0": 124.53,
+     "t1": 125.75,
      "text": "has changed."
     }
    ]

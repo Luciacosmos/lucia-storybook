@@ -1,5 +1,5 @@
 {
- "model": "gpt-6.1-terra",
+ "model": "gpt-6.1-terra 初译 + gpt-6.1-sol 润色",
  "zh": [
   "很多人最初走近占星学，/或许都是出于对命运的好奇。",
   "我将来会遇到怎样的人？|我的事业会走向何方？|什么时候会遇到爱情？|未来的人生中，/又会有哪些意想不到的转折？",
@@ -18,89 +18,89 @@
   {
    "n": 1,
    "segments": [
-    "Many people first come to astrology out of curiosity about destiny."
+    "Perhaps what first draws many people to astrology is curiosity about destiny."
    ]
   },
   {
    "n": 2,
    "segments": [
     "What kind of person will I meet in the future?",
-    "Where will my career lead?",
+    "Where will my career take me?",
     "When will I find love?",
-    "What unexpected turns might my life take?"
+    "What unexpected turns might my life take in the years ahead?"
    ]
   },
   {
    "n": 3,
    "segments": [
-    "There is something quite remarkable about astrology:",
-    "though the future has yet to arrive, its skies can already be calculated."
+    "There is something remarkable about astrology:",
+    "the future is yet to come, but we can already calculate where the stars will be."
    ]
   },
   {
    "n": 4,
    "segments": [
-    "If we know when and where a person was born,",
+    "If we know when and where someone was born,",
     "we can draw a birth chart for the moment they came into the world."
    ]
   },
   {
    "n": 5,
    "segments": [
-    "We can even know, ten or twenty years from now,",
-    "where Jupiter will be,",
+    "Looking ten or twenty years ahead, we can even say",
+    "where Jupiter will be",
     "and what aspects Saturn will form with their natal chart."
    ]
   },
   {
    "n": 6,
    "segments": [
-    "The stars in the sky seem to have a timetable of their own."
+    "The stars above seem to follow a timetable of their own."
    ]
   },
   {
    "n": 7,
    "segments": [
-    "So, if the movements of the heavenly bodies",
-    "correspond in some way to our experiences of life,",
+    "So, if the movements of celestial bodies",
+    "correspond in some way to what we experience in life,",
     "does that mean our lives, too, have a timetable we can calculate?"
    ]
   },
   {
    "n": 8,
    "segments": [
-    "Was the story of our destiny written at the moment we were born,",
-    "with only the later chapters still unread?"
+    "Was the story of our destiny already written when we were born,",
+    "with the later chapters simply waiting for us to read them?"
    ]
   },
   {
    "n": 9,
    "segments": [
-    "This way of imagining destiny",
-    "rests on a premise we rarely think about seriously:",
-    "if something develops according to laws,",
-    "then, if we understand those laws,",
+    "This way of thinking about destiny",
+    "rests on an assumption we rarely stop to examine:",
+    "if something unfolds according to laws,",
+    "then, once we understand those laws,",
     "we should be able to predict its future."
    ]
   },
   {
    "n": 10,
    "segments": [
-    "But is that really so?"
+    "But is that really true?"
    ]
   },
   {
    "n": 11,
    "segments": [
-    "To explore this question, let us step away from astrology for a moment",
-    "and return to humanity's exploration of the universe over the past few centuries."
+    "To explore that question, let us set astrology aside for a moment",
+    "and look back on the past few centuries of human exploration of the universe."
    ]
   },
   {
    "n": 12,
    "segments": [
-    "Let us look at how, as science has developed,",
-    "human understanding of laws, certainty, and the future",
+    "Let us see how, as science has advanced,",
+    "our understanding of laws, certainty and the future",
     "has changed."
    ]
   }
@@ -108,7 +108,7 @@
  "labels": [
   {
    "zh": "占星世界观 · 第一集",
-   "en": "The Astrological Worldview - Episode 1"
+   "en": "The Astrological Worldview: Episode 1"
   },
   {
    "zh": "命运真的可以被计算和预测吗？",
@@ -116,15 +116,15 @@
   },
   {
    "zh": "十年后",
-   "en": "Ten years later"
+   "en": "In 10 years"
   },
   {
    "zh": "二十年后",
-   "en": "Twenty years later"
+   "en": "In 20 years"
   },
   {
    "zh": "示意（星图旁的小字：这只是示意图）",
-   "en": "Illustration (small text beside the chart: This is only an illustration)"
+   "en": "For illustration only"
   },
   {
    "zh": "规律",

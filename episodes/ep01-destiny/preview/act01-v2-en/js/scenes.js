@@ -274,8 +274,8 @@
       el('rect', { x: -w / 2, y: -37, width: w, height: 66, rx: 4, fill: '#f7ecd0', stroke: '#b9a57a', 'stroke-width': 1.2 }, gg);
       el('text', { x: 0, y: 10, 'text-anchor': 'middle', 'font-size': 38, fill: INK, 'letter-spacing': 1, text: txt }, gg); return gg;
     }
-    q.t10 = tag('Ten years later', 300); q.t20 = tag('Twenty years later', 350);
-    q.note = el('text', { x: 1030, y: 252, 'text-anchor': 'middle', 'font-size': 30, fill: SEPIA, 'fill-opacity': 0.85, 'letter-spacing': 2, text: 'illustrative' }, q.lab);
+    q.t10 = tag('In 10 years', 236); q.t20 = tag('In 20 years', 236);
+    q.note = el('text', { x: 1030, y: 252, 'text-anchor': 'middle', 'font-size': 30, fill: SEPIA, 'fill-opacity': 0.85, 'letter-spacing': 2, text: 'For illustration only' }, q.lab);
 
     // 画面 08：圆周最上面一段刻度松开、铺平，成了表的第一行；一行行排下去
     var st = q.st = { g: el('g', {}, q.ink), div: [], mn: [], hz: [], vt: [], gl: [] };

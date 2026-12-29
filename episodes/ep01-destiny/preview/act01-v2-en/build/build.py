@@ -35,9 +35,9 @@ SCENES = [
     ("'font-size': 76, fill: '#f6e6b8', 'letter-spacing': 4, text: '被计算和预测吗？'",
      "'font-size': 66, fill: '#f6e6b8', 'letter-spacing': 1, text: 'Calculated and Predicted?'"),
     ("'font-size': 40, fill: INK, 'letter-spacing': 4, text: txt", "'font-size': 38, fill: INK, 'letter-spacing': 1, text: txt"),
-    ("tag('十年后', 164)", "tag('Ten years later', 300)"),
-    ("tag('二十年后', 206)", "tag('Twenty years later', 350)"),
-    ("'letter-spacing': 6, text: '示意'", "'letter-spacing': 2, text: 'illustrative'"),
+    ("tag('十年后', 164)", "tag('In 10 years', 236)"),
+    ("tag('二十年后', 206)", "tag('In 20 years', 236)"),
+    ("'letter-spacing': 6, text: '示意'", "'letter-spacing': 2, text: 'For illustration only'"),
 ]
 ENGINE = [("'暂停' : '播放'", "'Pause' : 'Play'"), ("on ? '退出' : '横屏'", "on ? 'Exit' : 'Landscape'"), ("fsb.textContent = '退出'", "fsb.textContent = 'Exit'")]
 PAPER = [('"t":"规律"', '"t":"Laws"'), ('"t":"未来"', '"t":"The future"')]
