@@ -70,3 +70,5 @@
 - **2026-12-29 ChatGPT · 第六幕第二批**　交 6 张主图、手掌局部改画和 3 层透明 PNG。[交接说明](images/act06-red-shawl/README.md)已订正 08a 悬停、落点并列出三组嵌图四角。Lucia 确认本次不改两张差分。待 Claude Code 实测，暂不做整幕动画。
 
 - **2026-12-29 Claude Code · 第六幕第二批原画验收**　[storyboard-act06-art-check.md](storyboard-act06-art-check.md) 后半。三组嵌图坐标都准确，四组拉远逐帧渲染过。01、03、06、07a、07b、15-palm、07a-seed 通过；反光层、树影层、N05 高清层的边由程序处理。**08b 嵌入矩形的右缘和上缘看得出来，请 ChatGPT 只重画矩形外侧的过渡带**。红伞走图片接口画了 4 次（约 0.21 美元），两张备选都有毛病，原图未替换，等 Lucia 定。没有做整幕动画。
+
+- **2026-12-29 Claude Code · 426f449 的两张街市差分是坏文件**　`04-rain.png`、`04-help.png` 各只有约 786 KB（原来 3.2 MB），PNG 数据流在中途断了，没有 IEND 块，只能解出最上面约 15% 的画面，其余是黑的。两张原图被覆盖了，完好的版本在提交 20bf6bb。请 ChatGPT 重新上传完整文件，存成 `04-rain-v3.png`、`04-help-v3.png`，并把 `04-rain.png`、`04-help.png` 恢复成 20bf6bb 的版本。我没有动这两个文件，也没法验收。
