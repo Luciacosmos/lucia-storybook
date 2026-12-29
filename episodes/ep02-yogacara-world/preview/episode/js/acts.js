@@ -1,7 +1,7 @@
 /* 由 build/build.py 生成，别手改 */
 window.EPISODE = {
- "dur": 403.58,
- "audio": "audio/ep02.mp3?v=40358",
+ "dur": 405.18,
+ "audio": "audio/ep02.mp3?v=40518",
  "acts": [
   {
    "dir": "act01",
@@ -27,17 +27,17 @@ window.EPISODE = {
    "dir": "act02",
    "no": "第二幕",
    "title": "我思，故我在",
-   "dur": 220.38,
-   "len": 220.38,
+   "dur": 221.98,
+   "len": 221.98,
    "off": 183.2,
    "scripts": [
-    "js/timeline.js?v=1",
-    "js/layers-data.js?v=1",
-    "js/write-data.js?v=1",
-    "js/engine.js?v=1",
-    "js/apple-fall.js?v=1",
-    "js/scenes.js?v=1",
-    "js/boot.js?v=1"
+    "js/timeline.js?v=2",
+    "js/layers-data.js?v=2",
+    "js/write-data.js?v=2",
+    "js/engine.js?v=2",
+    "js/apple-fall.js?v=2",
+    "js/scenes.js?v=2",
+    "js/boot.js?v=2"
    ],
    "match": null,
    "pre": ""

@@ -2,12 +2,12 @@
 
 线上：https://sandbox.luciacosmos.com/static/storybook/ep02-yogacara-world/episode/index.html
 
-目前接到第二幕，全长 6 分 43 秒。播放器是第一集 `ep01-destiny/preview/episode/` 的副本，做法见那边的 README；这里只改了 `build/build.py` 的 ACTS 和发布目录。
+目前接到第二幕，全长 6 分 45 秒。播放器是第一集 `ep01-destiny/preview/episode/` 的副本，做法见那边的 README；这里只改了 `build/build.py` 的 ACTS 和发布目录。
 
 | 幕 | 目录 | 起点 | 时长 |
 |---|---|---|---|
 | 第一幕 星图究竟在描述什么？ | act01 | 0:00 | 3:03（整集里结尾少停 2 秒） |
-| 第二幕 我思，故我在 | act02 | 3:03 | 3:40 |
+| 第二幕 我思，故我在 | act02 | 3:03 | 3:42 |
 
 加一幕：在 `build/build.py` 的 ACTS 里加一行 → `python3 build/build.py` → `build/publish.sh`（那一幕自己要先发布）。
 

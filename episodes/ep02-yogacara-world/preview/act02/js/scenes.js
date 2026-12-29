@@ -5,6 +5,7 @@
    ③ 09 纸上的四样测量（时间、重量、大小、位置）；
    ④ 12 童年的果园：四边收成虚边，几片落叶；
    ⑤ 炉火、烛火、余烬很轻的明暗（只是光自己在动，原画像素不改）；
+   ⑥′ 梦：20→21 梦从睡着的人身旁的暗处浮出来（一团虚边的光，先停一下再铺满）；21–25 五幅梦四周一圈慢慢游动的雾边（屏幕坐标，不跟镜头），醒来时雾合拢散掉；
    ⑥ 梦的灰紫色调：21、22 两幅旧画整幅罩上；28–31 四样东西一幅比一幅褪得深；
    ⑦ 32、34、37 房间沉进暗里，只剩他身上一圈光；35 那圈光稳住、略略变大；
    ⑧ 36 纸上的那一行字，一个字母一个字母写出来；
@@ -15,7 +16,7 @@
 (function () {
   'use strict';
   var SB = window.SB, el = SB.el, ss = SB.ss, clamp = SB.clamp, tf = SB.tf, f1 = SB.f1, PI = Math.PI, key = SB.key, lerp = SB.lerp;
-  var TL = window.TIMELINE, W = 1672, H = 941, K = 1920 / W, G = {}, V = '?v=1';   // 换了原画就把 V 加一，免得浏览器还用旧图
+  var TL = window.TIMELINE, W = 1672, H = 941, K = 1920 / W, G = {}, V = '?v=2';   // 换了原画就把 V 加一，免得浏览器还用旧图
   function L(k) { return TL.shots[k - 1]; }                       // 第 k 句旁白：n0 n1 录音起止，s0 s1 人声起止
   function C(k, j) { return L(k).cues[j].t0; }                    // 第 k 句的第 j 条字幕什么时候出（j 从 0 数）
   function X(k) { return (L(k - 1).s1 + L(k).s0) / 2; }           // 第 k 句之前的换画时刻（前后两句人声的正中）
@@ -25,11 +26,12 @@
   /* ---------- 几个要对在旁白上的时刻 ---------- */
   var TD = L(1).n0 + 4.75;                                        // 苹果脱枝：「从树上落下」的「落」
   var MEM = C(8, 3) + 0.2;                                        // 果园
-  var D1 = X(13) - 0.5, D2 = C(13, 1) - 0.35, D3 = C(13, 2) + 0.1, D4 = C(13, 3) + 0.1;   // 梦的四幅
+  var D1 = X(13) - 0.2, D2 = C(13, 1) - 0.35, D3 = C(13, 2) + 0.1, D4 = C(13, 3) + 0.1;   // 梦的四幅
   var WR0 = L(21).s0 + 1.2, WR1 = L(22).s0 + 1.3;                 // 纸上的字：起笔、写完
   var TM = L(24).s1 - 0.3, TE = L(24).s1 + 2.7;                   // 他的脸 → 她的脸；→ 她手里的苹果
   function doubt(t) { return key([[X(16) + 0.3, 0], [C(16, 1), 0.42], [C(16, 2), 0.62], [C(16, 3), 0.8], [C(16, 4) + 1.2, 1]], t); }   // 28–31：一幅比一幅褪得深
   var one = function () { return 1; };
+  var BL = 3.4, BC = [590, 450];                                  // 梦浮出来用多久；那团光在屏幕上的中心
   var HIM4 = [705, 435], MOONG = [1475, 192, 150, 0.2, 0.13, 4.6, 0];
   var CANDLE = [[254, 318, 110, 0.20, 0.10, 2.3, 0, '#ffd98a', 0.06], [330, 470, 360, 0.07, 0.035, 2.3, 0.4, '#ffcf80', 0.02]];
   var FIRE4 = [[312, 500, 230, 0.22, 0.06, 1.7, 0, '#ffb060', 0.07], [330, 520, 560, 0.08, 0.03, 2.3, 1, '#ff9a40', 0.03]];
@@ -74,9 +76,9 @@
     { n: '19', img: 'n06', t0: X(11), fade: 1.2, glow: CAND6, cam: [                                       // 19 看到的，是否可信？（杯里的木棍）
       [X(11) - 0.6, 560, 500, 1.25], [L(11).s1, 500, 565, 1.5], [X(12) + 0.8, 500, 565, 1.5]] },   // 杯子放在画面正中偏上：手机上控制条出来、字幕抬高时也不压杯底
     { n: '20', img: 'n07', t0: X(12), fade: 1.6, glow: [[200, 644, 170, 0.16, 0.12, 3.4, 0, '#ff5a30', 0.03]], cam: [   // 20 梦境中的世界（他睡着了，镜头移向左边的暗处）
-      [X(12) - 0.8, 1029, 420, 1.3], [L(12).s0 + 0.5, 1029, 420, 1.3], [D1 + 0.6, 650, 480, 1.3]] },
-    { n: '21', img: 'p05', t0: D1, fade: 1.6, tint: one, cam: [                                            // 21 在梦中行走（旧画罩灰紫）
-      [D1 - 0.8, 669, 560, 1.25], [D2 + 0.4, 650, 566, 1.3]] },
+      [X(12) - 0.8, 1029, 420, 1.3], [L(12).s0 + 0.5, 1029, 420, 1.3], [D1 - 1.3, 770, 470, 1.3]] },   // 停在他还在画面右边的地方：梦从他左边的暗处浮出来
+    { n: '21', img: 'p05', t0: D1, fade: BL, bloom: 1, tint: one, cam: [                                   // 21 在梦中行走（旧画罩灰紫；从暗处一团光里浮出来）
+      [D1 - 1.6, 669, 560, 1.25], [D2 + 0.4, 650, 566, 1.3]] },
     { n: '22', img: 'd12', t0: D2, fade: 0.7, tint: one, cam: [                                            // 22 交谈（旧画罩灰紫）
       [D2 - 0.35, 820, 392, 1.2], [D3 + 0.4, 830, 392, 1.25]] },
     { n: '23', img: 'n08', t0: D3, fade: 0.7, cam: [                                                       // 23 与久别的亲人重逢
@@ -314,6 +316,51 @@
     }
   }
 
+  /* ---------- 梦从暗处浮出来：21 这一幅先只在一团虚边的光里露出来，停一下，再铺满 ---------- */
+  function bloomR(t) { var a = D1 - BL / 2; return key([[a, 0], [a + 0.9, 280], [a + 2.0, 350], [a + BL, 2100]], t); }
+  function buildBloom(g, df) {
+    var rg = el('radialGradient', { id: 'blg', gradientUnits: 'userSpaceOnUse', cx: 0, cy: 0, r: 10, gradientTransform: 'translate(' + BC[0] + ',' + BC[1] + ') scale(1.32,1)' }, df);
+    el('stop', { offset: 0, 'stop-color': '#fff', 'stop-opacity': 1 }, rg); el('stop', { offset: 0.38, 'stop-color': '#fff', 'stop-opacity': 0.92 }, rg);
+    el('stop', { offset: 0.72, 'stop-color': '#fff', 'stop-opacity': 0.4 }, rg); el('stop', { offset: 1, 'stop-color': '#fff', 'stop-opacity': 0 }, rg);
+    var m = el('mask', { id: 'blm', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 1920, height: 1080 }, df);
+    el('rect', { width: 1920, height: 1080, fill: 'url(#blg)' }, m);
+    return { rg: rg };
+  }
+  function drawBloom(s, t) {
+    var on = t < D1 + BL / 2;
+    if (s._m !== on) { if (on) s.g.setAttribute('mask', 'url(#blm)'); else s.g.removeAttribute('mask'); s._m = on; }
+    if (on) s.bq.rg.setAttribute('r', f1(Math.max(1, bloomR(t))));
+  }
+
+  /* ---------- 梦的雾边（屏幕坐标 1920×1080，不跟镜头）：四角沉进夜色，边上几团淡雾慢慢游动；醒来时合拢、散掉 ---------- */
+  var DW = X(15);                                                 // 醒来（25 → 26）
+  function buildDream(svg, df) {
+    var g = el('g', {}, svg), q = { g: g, m: [] }, r = SB.rng(2307), i, e, rg;
+    rg = el('radialGradient', { id: 'drv', gradientUnits: 'userSpaceOnUse', cx: 0, cy: 0, r: 1000, gradientTransform: 'translate(960,520) scale(1.5,1)' }, df);
+    el('stop', { offset: 0.62, 'stop-color': '#211c38', 'stop-opacity': 0 }, rg); el('stop', { offset: 0.84, 'stop-color': '#211c38', 'stop-opacity': 0.36 }, rg); el('stop', { offset: 1, 'stop-color': '#1a1630', 'stop-opacity': 0.8 }, rg);
+    q.rg = rg; el('rect', { width: 1920, height: 1080, fill: 'url(#drv)' }, g);
+    rg = el('radialGradient', { id: 'drm' }, df);
+    el('stop', { offset: 0, 'stop-color': '#e2dbf3', 'stop-opacity': 0.34 }, rg); el('stop', { offset: 0.5, 'stop-color': '#d3cae9', 'stop-opacity': 0.15 }, rg); el('stop', { offset: 1, 'stop-color': '#cfc6e6', 'stop-opacity': 0 }, rg);
+    // 一圈雾：沿着椭圆的边摆 26 团，上下的扁长一些
+    for (i = 0; i < 26; i++) {
+      var a = (i + 0.5 * r()) / 26 * 2 * PI, cx = 960 + 1040 * Math.cos(a), cy = 540 + 585 * Math.sin(a);
+      e = el('ellipse', { cx: 0, cy: 0, rx: 380 + 200 * r(), ry: 170 + 90 * r(), fill: 'url(#drm)' }, g);
+      e._x = cx; e._y = cy; e._ph = r() * 6.28; e._w = 0.16 + 0.14 * r(); e._d = 34 + 30 * r(); e._o = 0.6 + 0.4 * r(); q.m.push(e);
+    }
+    g.style.display = 'none'; g._hid = 1;
+    return q;
+  }
+  function drawDream(q, t) {
+    var a = D1 - BL / 2, o = ss(a + 1.6, a + BL, t) * (1 - ss(DW - 0.5, DW + 0.9, t)), i, e;
+    SB.show(q.g, o); if (o <= 0.004) return;
+    q.rg.setAttribute('r', f1(lerp(660, 420, ss(DW - 1.9, DW + 0.6, t))));           // 醒来：雾从四边合拢
+    for (i = 0; i < q.m.length; i++) {
+      e = q.m[i];
+      tf(e, 'translate(' + f1(e._x + e._d * Math.sin(t * e._w + e._ph)) + ',' + f1(e._y + 0.3 * e._d * Math.cos(t * e._w * 0.8 + e._ph)) + ')');
+      SB.show(e, e._o * (0.8 + 0.2 * Math.sin(t * e._w * 1.7 + e._ph)));
+    }
+  }
+
   function camAt(ks, t) {
     var a, b, u, i;
     if (t <= ks[0][0]) a = b = ks[0], u = 0;
@@ -343,15 +390,17 @@
       if (s.tint) s.tq = buildTint(og);
       if (s.dark) s.dq = buildDark(og, df, s.dark);
       if (s.halo) s.hq = buildHalo(og, df, s.halo);
+      if (s.bloom) s.bq = buildBloom(s.g, df);
       if (!seen[s.img]) { seen[s.img] = 1; (new Image()).src = 'img/' + s.img + '.jpg' + V; }
     });
+    G.dream = buildDream(svg, df);
   };
 
   SB.render = function (t) {
     var i, s, c, v;
     for (i = 0; i < SHOTS.length; i++) {
       s = SHOTS[i];
-      v = t >= s.end ? 0 : (s.fade ? ss(s.t0 - s.fade / 2, s.t0 + s.fade / 2, t) : (t >= s.t0 ? 1 : 0));
+      v = t >= s.end ? 0 : s.bloom ? (t >= s.t0 - s.fade / 2 ? 1 : 0) : (s.fade ? ss(s.t0 - s.fade / 2, s.t0 + s.fade / 2, t) : (t >= s.t0 ? 1 : 0));
       SB.show(s.g, v); if (v <= 0.004) continue;
       if (s.kind === 'meas') { drawMeas(s.q, t); continue; }
       if (s.kind === 'apple') { drawApple(s, t); continue; }
@@ -364,7 +413,9 @@
       if (s.tq) drawTint(s.tq, s.tint(t));
       if (s.dq) drawDark(s.dq, s.dark, t);
       if (s.hq) drawHalo(s.hq, s.halo, t);
+      if (s.bq) drawBloom(s, t);
     }
+    drawDream(G.dream, t);
     /* 这一幕开头不亮起、结尾不收暗：前面接第一幕的苹果树，后面第三幕从她手里的苹果接 */
   };
 })();
