@@ -1,7 +1,7 @@
 /* 由 build/build.py 生成，别手改 */
 window.EPISODE = {
- "dur": 1469.89,
- "audio": "audio/ep02.mp3?v=146989",
+ "dur": 1470.29,
+ "audio": "audio/ep02.mp3?v=147029",
  "acts": [
   {
    "dir": "act01",
@@ -99,15 +99,15 @@ window.EPISODE = {
    "dir": "act06",
    "no": "第六幕",
    "title": "我们生活在怎样的经验世界之中？",
-   "dur": 417.85,
-   "len": 417.85,
+   "dur": 418.25,
+   "len": 418.25,
    "off": 1052.04,
    "scripts": [
-    "js/timeline.js?v=4",
+    "js/timeline.js?v=5",
     "js/data.js?v=1",
     "js/engine.js?v=1",
     "js/chart.js?v=1",
-    "js/scenes.js?v=4",
+    "js/scenes.js?v=5",
     "js/boot.js?v=1"
    ],
    "match": null,
