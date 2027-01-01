@@ -1,0 +1,31 @@
+# 不花钱的回放演示：把 2026-12-29 红伞那次接口真实返回的图（tools/act06-red-umbrella/raw-4.png，LC-0340 第 4 次）
+# 当作「模拟返回」，用新的通用局部合成模块重新贴一遍，验证区域外逐像素不变，并生成差分验收材料。
+#   tools/art-pipeline --episode ep02-yogacara-world run act06-replay M-rain --mock tools/act06-red-umbrella/raw-4.png
+# 只是演示和测试用。结果是模拟图，不能采用；04-rain.png 和已定稿的 04-rain-v3.png 都不动。
+episode: ep02-yogacara-world
+act: act06-replay
+title: 第六幕红伞 · 用旧的接口返回回放（演示，不花钱）
+defaults:
+  model: gpt-image-2.6-sunburst
+  quality: medium
+  output: {width: 1672, height: 941, format: png}
+  max_calls: 0
+jobs:
+  - id: M-rain
+    shot: "21"
+    type: diff
+    title: 雨中街市：母亲给女孩撑一把红伞
+    narration: （回放演示，不对应旁白）
+    brief: 母图 04-rain.png。只允许改母亲右上方那一块（多边形），画进一把红伞；其余逐像素不变。
+    adopt_as: images/act06-red-shawl/04-rain-replay.png
+    base: images/act06-red-shawl/04-rain.png
+    crop: [40, 0, 941, 941]          # 和当年脚本取的是同一块，这样旧的返回图才对得上
+    api_size: 1024x1024
+    feather: 6
+    region:
+      - polygon: [[352, 12], [660, 12], [660, 228], [400, 228], [392, 278], [288, 278], [288, 176], [352, 176]]
+    scene: |
+      The mother in the green dress holds an open red umbrella over the little girl in the blue coat. The whole canopy
+      lies inside the editable area with a clear margin. (Replay of the 2026-12-29 request; nothing is sent.)
+    avoid:
+      - Changing the mother's face or hair, the girl, or the hand on the girl's shoulder.

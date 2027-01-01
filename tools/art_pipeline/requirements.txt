@@ -1,0 +1,7 @@
+# 这台服务器上直接用 ~/luciacosmos/venv（这些都已经有了），不用另装。
+Pillow>=10
+numpy>=1.26
+PyYAML>=6
+openai>=2.0          # 只有真实调用才用到
+python-dotenv>=1.0   # 只有从 env 文件读密钥时用到
+pytest>=8            # 跑测试用

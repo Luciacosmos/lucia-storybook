@@ -1,0 +1,7 @@
+#!/bin/sh
+# 原画自动生产工具入口。用占星应用的 Python 环境跑（里面有 Pillow、numpy、PyYAML、openai）。
+#   tools/art-pipeline list act03
+HERE="$(cd "$(dirname "$0")" && pwd)"
+PY="${ART_PIPELINE_PYTHON:-$HOME/luciacosmos/venv/bin/python}"
+[ -x "$PY" ] || PY=python3
+exec "$PY" "$HERE/art_pipeline/cli.py" "$@"

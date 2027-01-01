@@ -1,1 +1,11 @@
 __pycache__/
+
+# 原画自动生产工具：本地配置、模拟图、接口原始返回、模拟运行的草稿、生成的审图页都不进仓库
+tools/art_pipeline/config.yaml
+episodes/*/art-candidates/**/mock[0-9]*
+episodes/*/art-candidates/**/*.raw.png
+episodes/*/art-candidates/**/*.raw.bad
+episodes/*/art-candidates/**/dryrun/
+episodes/*/art-candidates/*/review/
+.pytest_cache/
+episodes/ep02-yogacara-world/art-candidates/act06-replay/

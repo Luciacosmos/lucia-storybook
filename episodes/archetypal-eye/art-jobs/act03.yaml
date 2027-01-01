@@ -1,0 +1,191 @@
+# 《通过星图，重新观看生命》第三幕「父亲的钥匙」｜接口试画任务清单
+# 格式说明见 tools/art_pipeline/README.md。这份清单由人写，程序只读不改；运行状态记在 art-candidates/act03/<图号>/job.json。
+# 依据：storyboard-act03.md、art-requests/act03.md（ChatGPT 手写，2027-01-01），以及画图前检查 storyboard-act03-check.md
+# 第四、五、七节的要求和第九节 Lucia 的五项决定（加 19-empty、父亲不戴眼镜、旧台灯就是书桌上那盏黄铜灯、门锁上留钥匙）。
+# 坐标是 1672×941 原画像素；写进提示词时换成了画面的百分比位置。
+# 本轮只试三张相对简单的：N15、N21、N14。C02、N16–N19、N19-past、N20、N17-transfer 不在这里，仍由 ChatGPT 主导。
+episode: archetypal-eye
+act: act03
+title: 第三幕 · 父亲的钥匙（接口试画）
+
+defaults:
+  model: gpt-image-2.6-sunburst      # 家里 2026-12-28 给项目 lucia-images 开通并指定的模型；换模型要另外批
+  quality: medium                    # 第一次先用 medium 看实测价；要用 high 先看 budget.yaml 批没批
+  complexity: high                   # 官方文档：不写时这两个模型默认就是 high，没有另外的费用
+  api_size: 1792x1008                # 接口的 16:9 原生尺寸（边长是 16 的倍数）；再等比盖满、居中裁成 1672×941，不拉伸
+  output: {width: 1672, height: 941, format: png}
+  max_calls: 2                       # 每张图最多调几次（含重画）
+
+jobs:
+  - id: N15
+    shot: C02
+    type: new
+    title: 陌生人的来电
+    status: pending
+    adopt_as: images/15.png
+    narration: 有一天下午，她接到了一个陌生人的电话。
+    brief: |
+      白天，她在自己办公桌旁，刚放下手里的工作，手机贴在耳边；神情从平常转为专注、略有担心，不夸张。
+      穿第一、二幕那身灰蓝西装（和后面赶到长椅是同一天下午）。办公室沿用暖橡木和灰蓝色调。
+      看不到手机屏幕，没有号码、没有字；窗外只有树叶和光，不画城市。脸和手在 y 120–620 之间。
+      注意：画的是她自己的办公桌（第一幕 04.png 那张桌子的现在），不是老上司空出来的那间。
+    characters: [heroine-43]
+    scene: |
+      A summer afternoon at her own desk in the open office (an ordinary manager's desk among other desks — NOT a
+      private corner office). The 43-year-old protagonist stands beside her oak desk; she has just put down her work
+      (an open folder and a pen lie on the desk) and holds a plain modern smartphone to her ear with her right hand,
+      the back of the phone towards us. Her left hand rests lightly on the edge of the desk. She is listening to a
+      stranger's voice: her face has just turned from ordinary to attentive and slightly worried — brows a little
+      drawn, lips closed, eyes lowered and unfocused as she listens. Restrained, not alarmed; no gasp, no hand over
+      the mouth. A slim modern flat monitor and a keyboard are on the desk. Warm daylight falls from tall multi-pane
+      wooden windows at the side; through the glass only soft green summer leaves and light are visible.
+      Other desks behind her are empty.
+    composition: |
+      Medium close shot from about waist up, three-quarter view. She stands slightly right of centre, facing left.
+      Her face and the hand holding the phone are the focus: keep them between 13% and 66% of the picture height,
+      well above the subtitle strip. The desk edge and the window give depth on the left; the lower part of the frame
+      is desk surface.
+    continuity: |
+      Same building as the reference pictures: oak wainscot panelling, cream walls, oak desks, grey-blue upholstered
+      chairs, binders on shelves, a potted trailing plant, warm low daylight with window-pane shadows. It is the same
+      desk she had fifteen years ago (Image 3), now in the present day.
+      Her hair (low-tied deep-brown curls), face, grey-blue knitted blazer and cream shirt match the character references.
+    avoid:
+      - Any visible phone screen, phone number, caller name or interface.
+      - A second person in the room (no colleague, no old boss).
+      - Exaggerated shock, tears, an open mouth.
+      - An old CRT monitor or anything that dates the scene to the 1990s; this is the present day.
+      - A city skyline, towers or streets seen through the window (only leaves and light).
+    refs:
+      - path: images/C01.png
+        role: character
+        take: the 43-year-old woman in the upper right of the sheet (face close-up and the three standing views) — hair, face, freckles, blazer, shirt.
+        ignore: the 28-year-old version on the left, the two children, the notebook, all labels and text on the sheet.
+        take_zh: 只取右上 43 岁那一位的头发、脸、雀斑和衣着；不取 28 岁版、两个孩子、手册和设定页上的字。
+      - path: images/03-worried.png
+        role: character
+        take: the same woman's face in profile in the finished picture style, her low-tied curly hair and the texture of her grey-blue blazer; also the slightly worried expression.
+        ignore: the misty city view, the window, the cup.
+        take_zh: 成片画法里的同一张脸、低束卷发、灰蓝外套的质感，和略带愁意的神情；不取雾城、窗和杯子。
+      - path: images/04.png
+        role: environment
+        take: her desk area in the open office — oak desk and drawers, wooden chair, tall multi-pane windows with leaves, shelves, trailing plant, warm light on the floor.
+        ignore: the young woman with the high ponytail and her clothes, the old CRT monitor and beige keyboard (replace with a slim modern flat monitor), the door in the foreground, the buildings outside the window.
+        take_zh: 她自己的办公桌一带（第一幕 28 岁时那张桌子）：橡木桌、木椅、高窗和树叶、书架、吊兰、地上的暖光；不取高马尾的年轻女主、老式显示器（换成现在的薄显示器）、前景的门和窗外的楼。
+      - path: images/11.png
+        role: environment
+        take: the oak desk surface and its warm light, the wainscot and doorway style.
+        ignore: both seated people, the form on the desk.
+        take_zh: 橡木桌面和暖光、墙裙和门的样式；两个人和桌上的表格都不要。
+
+  - id: N21
+    shot: C08
+    type: new
+    title: 成年后的那通电话
+    status: pending
+    adopt_as: images/21.png
+    narration: 即使后来她长大了，有了自己的家庭和事业，每当人生中遇到一些难以抉择的事情时，她依然习惯于给父亲打一个电话。
+    brief: |
+      夜里，家中书桌（和 06 是同一张桌子、同一盏黄铜台灯，但机位不同：从她左前方看）。她是「早些年」的样子，
+      坐着，手机贴在远离镜头的那只耳朵上，安静听父亲说话；桌上摊着几页看不清字的文件，还有一样幼儿的东西。
+      要看得出是以前：头发是低马尾或披着（不是现在的低发髻），衣服不是那件米色麻花毛衣。
+      神情和 N15 分得开：信任、安定、在听。脸心约 (1050,260)；文件和孩子的东西在 x 300–900、y 450–680。
+      独立新画，不改 06.png。
+    characters: [heroine-late30s]
+    scene: |
+      Night, at home, at her wooden writing desk under a warm brass desk lamp with a domed shade. The protagonist in
+      her late thirties sits at the desk, a plain smartphone held to the ear that is farther from us (so the hand does
+      not hide her face). She is listening to her father on the phone: relaxed shoulders, a small calm smile, eyes
+      lowered and soft — trusting, settled, listening. Her other hand rests on a few loose sheets of paper spread on
+      the desk (the writing on them is only faint unreadable pencil lines). Next to the papers lies one small thing
+      belonging to a toddler: a little cloth doll and a child's crayon drawing. A blue-and-white vase with white
+      flowers and a blue-and-white teacup stand on the desk. Behind her a window shows deep blue night.
+    composition: |
+      Medium shot from her front-left, slightly above desk height (NOT the overhead view of the reference picture).
+      The lit brass lamp stands at upper left (its shade centred about a quarter of the way in from the left edge and
+      a third of the way down) and gives one warm pool of light over the desk and her face. She sits right of centre:
+      her face is centred about 63% across and 28% down. The papers and the toddler's things lie on the desk in the
+      left-centre, between 48% and 72% of the picture height, above the subtitle strip. The bottom of the frame is
+      desk wood.
+    continuity: |
+      The very same desk and lamp as in the reference picture of her desk: dark honey-coloured wooden desk with visible
+      grain, brass lamp with a domed shade, blue-and-white vase with white flowers, blue-and-white teacup, slat-back
+      wooden chair, blue night window. Same woman as the character reference, some years earlier.
+      Her expression must be clearly different from a worried phone call: here she is at ease.
+    avoid:
+      - Any visible phone screen, phone number or caller name.
+      - The open planning handbook with handwritten checklists from the reference picture; readable handwriting of any kind.
+      - A split screen or an inset showing the father.
+      - Worry, tears, tension in the face or shoulders.
+      - The cream cable-knit cardigan and the low bun she wears in the present-day pictures.
+    refs:
+      - path: images/C01.png
+        role: character
+        take: the woman's face, freckles, deep-brown curly hair and build, as in the 43-year-old version in the upper right of the sheet.
+        ignore: her present-day low bun and her clothes, the 28-year-old version with the high ponytail, the two children, the notebook, all labels and text.
+        take_zh: 只取 43 岁那一位的脸、雀斑、深棕卷发和身形；不取现在的低发髻和衣着、高马尾的 28 岁版、孩子、手册和字。
+      - path: images/06.png
+        role: environment
+        take: the wooden desk, the brass domed lamp and its warm light, the blue-and-white vase with white flowers, the teacup, the cloth-bound books, the slat-back chair, the blue night window.
+        ignore: the open handbook and every handwritten line in it, the overhead camera angle, the hand pointing at the page, her cream cardigan.
+        take_zh: 同一张木桌、黄铜圆罩台灯和暖光、青花瓶和白花、青花杯、布面书、条背木椅、夜里的蓝窗；不要摊开的手册和字，不照搬俯视机位，不要米色毛衣。
+
+  - id: N14
+    shot: C01
+    type: new
+    title: 父母家门前
+    status: blocked
+    blocked_reason: 父亲的人物设定（C02.png）和街区母图（19-empty.png）还没有定稿，它们由 ChatGPT 主导。定稿前只留任务和提示词，不凭空设计父亲和住宅。
+    adopt_as: images/14.png
+    narration: 也是在这一年，她开始频繁地往父母家里跑。父亲的记忆力越来越差了。
+    brief: |
+      夏日，父母家门前的中景（半个院门，不是整栋房子）：三阶石台阶、蓝灰木门、砖柱、一盏没亮的门灯、一株老树。
+      她是另一天的衣服（米色针织开衫），提着购物袋、背着包，从画面左边走向家门，背影；父亲在右侧门边，
+      头心约 (1160,330)，头高不小于 90 像素。门锁上留着一串忘了拔的钥匙，画得很小（Lucia 2027-01-01 定）。
+      上面三分之一多是偏暖的黄绿树冠，叶子每片约 20–30 像素，接第二幕空办公室的树影；光从右上方来。
+      起幅（x 0–1115、y 0–627）里只有树冠、墙和她的背影，没有父亲。家门要和 19-empty 对得上。
+    characters: [heroine-43, father-old]
+    scene: |
+      A summer afternoon in front of her parents' low house: a medium shot of half the front gate, not the whole
+      building. Three stone steps lead up to a grey-blue wooden door beside a brick post; an unlit door lamp hangs by
+      the door; a small bunch of keys (a plain ring with three keys) has been left forgotten in the door lock, drawn
+      very small. An old tree stands to the side and its warm yellow-green canopy fills more than the upper third of
+      the picture, throwing dappled leaf shadow over the wall, the steps and the path; the light comes from the upper
+      right. The protagonist, on a different day and in a cream knitted cardigan, with her brown shoulder bag and an
+      ordinary shopping bag, walks towards the door, seen from behind. Her elderly father stands at the door to
+      greet her, turned towards her so that his face is seen in three-quarter profile.
+    composition: |
+      She walks in the left-centre of the frame, seen from behind. The door and the father are on the right: his head
+      is centred about 69% across and 35% down and is at least a tenth of the picture height tall. The upper-left two
+      thirds of the frame (tree canopy, wall and her back) must work as an opening crop on its own, with the father
+      outside it. Faces, the bag and the doorway are above the subtitle strip.
+    continuity: |
+      The grey-blue door, brick post, three steps, unlit door lamp and old tree must match the street picture of the
+      walk home (environment reference) — same door colour, post on the same side, tree on the same side.
+      The father matches his approved character sheet exactly. Leaves are warm yellow-green, like the summer leaves
+      seen through the office window in the last reference.
+    avoid:
+      - Inventing a new look for the father or the house that differs from the approved reference pictures.
+      - Glasses or a beard on the father.
+      - A grand or decorated entrance; onlookers; any sign of illness or distress; a close-up of the keys.
+    refs:
+      - path: images/C02.png
+        role: character
+        take: the elderly father — broad face, thin short white hair, round shoulders, grey-green knitted cardigan, dark grey trousers.
+        ignore: the young father, the child, the key study, the street plan, all labels.
+        take_zh: 年老的父亲：宽脸、稀疏的白短发、圆肩、灰绿针织开衫、深灰裤；不取年轻父亲、女孩、钥匙小样、平面图和字。
+      - path: images/C01.png
+        role: character
+        take: the 43-year-old woman — hair, build, back view, brown shoulder bag, and the cream knitted cardigan from the small desk picture.
+        ignore: everything else on the sheet.
+        take_zh: 43 岁女主的头发、身形、背影、棕色挎包，和设定页小图里的米色针织开衫。
+      - path: images/19-empty.png
+        role: environment
+        take: the parents' house — brick post, grey-blue door, three steps, unlit door lamp, the old tree, the wall and the late-afternoon light.
+        ignore: the distance and camera angle; the new picture is a closer view of the same gate.
+        take_zh: 父母家：砖柱、蓝灰门、三级台阶、没亮的门灯、老树、院墙和光；新画是同一个门的近景，不照搬机位。
+      - path: images/13-empty.png
+        role: composition
+        take: only the patch of warm summer leaves seen through the window and the leaf-patterned light.
+        ignore: the office room, desk and chairs.
+        take_zh: 只取窗外那片偏暖的夏天树叶和叶影的光；不取办公室。

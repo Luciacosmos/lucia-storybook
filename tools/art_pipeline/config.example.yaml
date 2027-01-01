@@ -1,0 +1,27 @@
+# 原画自动生产工具的配置。这份是默认值，直接生效；要改就另存一份 config.yaml（不进仓库）只写要改的几项。
+# 这里不放密钥。密钥只从环境变量或下面指的 env 文件里读那一个变量，不打印、不记录。
+
+default_episode: archetypal-eye
+
+key_env: LC_OPENAI_IMAGE_API_KEY           # 家里批的图片密钥（OpenAI 项目 lucia-images）。不换别的密钥、别的账号。
+key_env_file: ~/luciacosmos/.env           # 环境变量里没有时，从这个文件里只读上面那一个变量
+timeout_s: 300
+
+ref_max_side: 1280                         # 参考图送出前缩到最长边这么多像素（原文件不动），省输入用量
+
+# 价目（美元 / 百万 token）。2027-01-01 核对 OpenAI 价目页：gpt-image-2.6-sunburst 和 flare 同价。价目变了改这里并写日期。
+pricing_per_million: {text_input: 5.0, image_input: 8.0, image_output: 30.0}
+
+# 每次调用前按质量档预留的钱（保守估计，不是报价）。调用后按实际用量记账。
+# 实测参考：2026-12-29 红伞 1024×1024 medium 每次约 0.053 美元。1792×1008 high 没有实测过。
+reserve_usd_per_call: {low: 0.10, medium: 0.25, high: 0.50, auto: 0.50, xhigh: 1.00, max: 1.50}
+
+# 每一张图都带上的禁止项
+always_avoid:
+  - Any readable text, letters, numbers, logos, watermarks, signatures or captions inside the picture.
+  - Astrological symbols, zodiac glyphs, glowing halos, magic light effects, explanatory mist.
+  - Cartoon or anime proportions, 3D render look, photographic look, glossy digital painting.
+  - Extra people who are not listed in section 2.
+
+# review --publish 把审图页拷到哪里（沙盒站的 static，公网看得到）
+publish_dir: ~/luciacosmos/static/storybook/{episode}/art-review/{act}/review

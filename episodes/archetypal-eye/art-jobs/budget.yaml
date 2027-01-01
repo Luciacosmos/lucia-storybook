@@ -1,0 +1,18 @@
+# 付费调用的授权。没有 status: approved 且写了 approved_by 的一条，工具一次真实调用都发不出去。
+# 这份文件由 Claude Code 在得到明确批准之后填写：谁批的、哪天、依据哪份文件。以前项目的授权不能挪到这里用。
+# 红伞那次（LC-0340，4 次，已用完）只管那一张图，这里不算。
+authorizations:
+  - id: act03-trial-1
+    status: proposed            # 拟议，还没批。批了才改成 approved，并填下面三行。
+    approved_by:
+    approved_on:
+    reference:                  # 批准依据，例如 to-seat/…-APPROVED.md，或 Lucia 在会话里的原话和日期
+    acts: [act03]
+    jobs: [N15, N21, N14]
+    models: [gpt-image-2.6-sunburst]
+    qualities: [medium, high]
+    max_calls: 6                # 总请求数上限
+    max_calls_per_job: 2        # 每张最多两次
+    max_usd: 3.00               # 本工具记账的上限（按接口返回的用量估算，不等于账单）
+    stop_if_one_call_over_usd: 0.60
+    expires: 2027-01-31

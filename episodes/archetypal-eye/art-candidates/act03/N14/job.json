@@ -1,0 +1,13 @@
+{
+ "status": "blocked",
+ "versions": {},
+ "adopted": null,
+ "history": [],
+ "blocked_reasons": [
+  "任务清单标了阻塞：父亲的人物设定（C02.png）和街区关键原画（16.png、19.png）还没有定稿，它们由 ChatGPT 主导。定稿前只留任务和提示词，不凭空设计父亲和住宅。",
+  "人物设定 father-old（父亲（约 75–80 岁））还没定稿：设定页 C02.png 还没画（ChatGPT 主导）。定稿前不凭空设计父亲的长相。",
+  "缺参考图 images/C02.png（人物参考）",
+  "缺参考图 images/16.png（建筑和场景参考）",
+  "缺参考图 images/19.png（建筑和场景参考）"
+ ]
+}

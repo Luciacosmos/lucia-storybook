@@ -1,0 +1,34 @@
+# 本集人物设定登记。任务清单里用这里的名字点人物；提示词只带被点到的人。
+# status: approved = 设定已定稿，可以画；其余一律挡住用到这个人物的任务。
+characters:
+  heroine-43:
+    name: 女主（43 岁，现在）
+    name_en: The protagonist, a 43-year-old office manager
+    status: approved
+    sheet: images/C01.png
+    note: Lucia 2027-01-01 定：深棕卷发扎在脑后，和红披肩女子不是一个人。
+    description: >
+      A 43-year-old East Asian woman. Deep-brown wavy, curly hair tied low at the nape in a loose low ponytail,
+      with a few loose curls beside the ears and temples. Soft oval face, faint freckles across the nose and cheeks, gentle
+      eyes, fine lines of a woman in her forties. She wears a grey-blue knitted blazer over a cream shirt and loose khaki
+      trousers. She is NOT the red-shawl woman of the series: no shawl, no short black hair.
+  heroine-late30s:
+    name: 女主（约 35–38 岁，成年回忆）
+    name_en: The same protagonist some years earlier, in her late thirties
+    status: approved
+    sheet: images/C01.png
+    note: 照 C01 的脸和发色。第三幕检查第四节：要看得出是「早些年」——头发低马尾或披着，不穿那件米色麻花毛衣。C02 设定页交了「早些年发型小样」后以它为准。
+    description: >
+      The same woman as the 43-year-old on the character sheet, about five to eight years younger: the same oval face,
+      faint freckles and deep-brown wavy, curly hair — but worn differently from the present day: a loose low ponytail
+      over one shoulder with curls falling free (not a bun). Slightly smoother skin. At home in the evening she wears
+      a soft slate-blue knitted pullover.
+  father-old:
+    name: 父亲（约 75–80 岁）
+    name_en: Her father, in his late seventies
+    status: missing
+    sheet: images/C02.png
+    note: 设定页 C02.png 还没画（ChatGPT 主导）。定稿前不凭空设计父亲的长相。Lucia 2027-01-01 定：不戴眼镜。
+    description: >
+      (Not approved yet.) Broad face, thick grey-white brows, thin short white hair, round shoulders, no glasses, no beard,
+      grey-green knitted cardigan, dark grey trousers; kind, dignified, a little shy.
