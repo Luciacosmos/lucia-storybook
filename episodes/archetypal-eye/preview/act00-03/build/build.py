@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""《通过星图，重新观看生命》序幕 + 第一幕 + 第二幕 + 第三幕：把三段试片接成一段。
+
+用法：  ~/.venvs/storybook/bin/python build/build.py      （在 preview/act00-03/ 里跑；--no-audio 不出声音）
+先要在 ../act00-01/、../act02/、../act03/ 里各跑过一次 build（要它们的 js/timeline.js、img/、build/voice/）。
+这里不定任何镜头和时刻：字幕、换画、镜头都照那两段，只把第二幕、第三幕的时间整体往后挪。
+要改镜头或停顿，去那两段改、跑它们的 build，再回来跑这个。
+出：js/timeline.js（合起来的时间表）、js/scenes-a.js、-b.js、-c.js（拷来的镜头表）、img/、audio/mix.mp3、audio/voice.mp3、font/。
+"""
+import importlib.util, json, re, shutil, subprocess, sys, wave
+from pathlib import Path
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parent
+P1, P2, P3 = OUT.parent / 'act00-01', OUT.parent / 'act02', OUT.parent / 'act03'
+FONT = Path.home() / '.local/share/fonts/LXGWWenKai-Regular.ttf'
+OVER = 1.0          # 第二幕开头有 1 秒和第一幕结尾是同一个画面（雾里的楼），叠在一起：第一幕说完到第二幕开口约 7.6 秒
+
+
+def tl(p):
+    s = (p / 'js/timeline.js').read_text(encoding='utf-8')
+    return json.loads(s[s.index('{'):s.rindex('};') + 1])
+
+
+def mod(p):
+    sp = importlib.util.spec_from_file_location('amb_' + p.parent.parent.name.replace('-', '_'), p)
+    m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+
+
+def rd(p):
+    with wave.open(str(p)) as w:
+        assert w.getframerate() == 22050 and w.getnchannels() == 1
+        return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32767
+
+
+def main():
+    t1, t2, t3 = tl(P1), tl(P2), tl(P3)
+    OFF = round(t1['dur'] - OVER, 2); OFF3 = round(OFF + t2['dur'] - t3['over'], 2); dur = round(OFF3 + t3['dur'], 2)   # 第三幕开头和第二幕结尾的空办公室重叠 t3['over'] 秒
+    sh = lambda v: round(v + OFF, 2); sh3 = lambda v: round(v + OFF3, 2)
+    shots2 = [{'n0': sh(s['n0']), 'n1': sh(s['n1']), 's0': sh(s['s0']), 's1': sh(s['s1']),
+               'cues': [{'t0': sh(c['t0']), 't1': sh(c['t1']), 'text': c['text']} for c in s['cues']]} for s in t2['shots']]
+    shots3 = [{'n0': sh3(s['n0']), 'n1': sh3(s['n1']), 's0': sh3(s['s0']), 's1': sh3(s['s1']),
+               'cues': [{'t0': sh3(c['t0']), 't1': sh3(c['t1']), 'text': c['text']} for c in s['cues']]} for s in t3['shots']]
+    assert not set(t1['marks']) & set(t2['marks']) and not (set(t1['marks']) | set(t2['marks'])) & set(t3['marks'])
+    marks = dict(t1['marks']); marks.update({k: sh(v) for k, v in t2['marks'].items()}); marks.update({k: sh3(v) for k, v in t3['marks'].items()})
+    shots = t1['shots'] + shots2 + shots3
+    ver = str(int(dur * 100))
+    allt = {'dur': dur, 'tail': t3['tail'], 'off': OFF, 'off3': OFF3, 'act3': shots3[0]['n0'], 'audio': 'audio/mix.mp3?v=' + ver, 'audioVoice': 'audio/voice.mp3?v=' + ver, 'provisional': False,
+            'act1': t1['act1'], 'act2': shots2[0]['n0'], 'marks': marks, 'shots': shots}
+    (OUT / 'js').mkdir(exist_ok=True)
+    (OUT / 'js/timeline.js').write_text('/* build/build.py 生成，别手改 */\nwindow.TL_PARTS = ' + json.dumps([t1, t2, t3], ensure_ascii=False) +
+                                        ';\nwindow.TL_ALL = ' + json.dumps(allt, ensure_ascii=False, indent=1) +
+                                        ';\nif (/[?&]amb=0/.test(location.search)) window.TL_ALL.audio = window.TL_ALL.audioVoice;\nwindow.TIMELINE = window.TL_ALL;\n', encoding='utf-8')
+    # 镜头表：原样拷来，前后各加一行（让它读自己那一段的时间表，再把画法登记出来）
+    for k, (p, nm) in enumerate(((P1, 'scenes-a.js'), (P2, 'scenes-b.js'), (P3, 'scenes-c.js'))):
+        src = (p / 'js/scenes.js').read_text(encoding='utf-8')
+        (OUT / 'js' / nm).write_text(f'/* build 从 ../{p.name}/js/scenes.js 拷来的，别改这里 */\nwindow.TIMELINE = window.TL_PARTS[{k}];\n' + src +
+                                     '\n(window.SB_PARTS = window.SB_PARTS || []).push({ build: window.SB.build, render: window.SB.render });\n', encoding='utf-8')
+    for f in ('js/engine.js', 'js/boot.js', 'js/data.js', 'css/player.css'):
+        (OUT / f).parent.mkdir(exist_ok=True); shutil.copyfile(P1 / f, OUT / f)
+    (OUT / 'img').mkdir(exist_ok=True)
+    for p in (P1, P2, P3):
+        for f in sorted((p / 'img').glob('*.jpg')):
+            d = OUT / 'img' / f.name
+            if d.exists() and p is not P1: assert d.read_bytes() == f.read_bytes(), f'两段里的 {f.name} 不一样'
+            shutil.copyfile(f, d)
+
+    if '--no-audio' not in sys.argv:
+        (OUT / 'audio').mkdir(exist_ok=True)
+        v1 = [(q['s0'], q['s1']) for q in t1['shots']]; v2 = [(q['s0'], q['s1']) for q in t2['shots']]; v3 = [(q['s0'], q['s1']) for q in t3['shots']]
+        # 环境声：第一幕那段多做 9 秒（雾里的车流和低音带进第二幕开头，慢慢收掉），第二幕那段去掉自己开头的低音和车流
+        EXT = 9.0
+        mod(P1 / 'build/ambient.py').make(t1['dur'] + EXT, t1['marks'], v1 + [(a + OFF, b + OFF) for a, b in v2[:2]], HERE / 'amb1.wav')
+        mod(P2 / 'build/ambient.py').make(t2['dur'], t2['marks'], v2, HERE / 'amb2.wav', joined=True)
+        SR = 22050; a1, a2 = rd(HERE / 'amb1.wav'), rd(HERE / 'amb2.wav'); n = int(dur * SR); T = np.arange(n) / SR
+        x = np.zeros(n); m = min(n, len(a1)); tw = t1['marks']['tower']                       # 多做的这几秒让低音比原来长、也更响：从「雾里的楼」起压到四成半，再在第二幕开头收掉
+        x[:m] = a1[:m] * (1 - 0.55 * np.clip((T[:m] - tw) / 3.0, 0, 1)) * np.clip((OFF + OVER + EXT - 0.5 - T[:m]) / (EXT - 1.5), 0, 1)
+        i = int(OFF * SR); m = min(n - i, len(a2)); x[i:i + m] += a2[:m]
+        # 第三幕：和第二幕结尾重叠的那几秒里，前面的收掉、后面的进来
+        mod(P3 / 'build/ambient.py').make(t3['dur'], t3['marks'], v3, HERE / 'amb3.wav', joined=True); a3 = rd(HERE / 'amb3.wav')
+        x *= np.clip((OFF3 + t3['over'] - T) / (t3['over'] - 0.5), 0, 1)
+        i = int(OFF3 * SR); m = min(n - i, len(a3)); x[i:i + m] += a3[:m]
+        with wave.open(str(HERE / 'ambient.wav'), 'wb') as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -0.5, 0.5) * 32767).astype(np.int16).tobytes())
+        wavs = [P1 / 'build/voice' / f'n{i+1:02d}.wav' for i in range(len(t1['shots']))] + [P2 / 'build/voice' / f'n{i+1:02d}.wav' for i in range(len(t2['shots']))] + [P3 / 'build/voice' / f'n{i+1:02d}.wav' for i in range(len(t3['shots']))]
+        assert all(f.exists() for f in wavs), '先在 ../act00-01/、../act02/、../act03/ 里各跑一次 build'
+        base = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-t', str(dur), '-i', 'anullsrc=r=44100:cl=stereo']
+        flt, mix, N = [], '[0:a]', len(wavs)
+        for i, f in enumerate(wavs):
+            base += ['-i', str(f)]
+            flt.append(f'[{i+1}:a]aresample=44100,adelay={int(shots[i]["n0"]*1000)}:all=1[a{i}]'); mix += f'[a{i}]'
+        v = ';'.join(flt + [f'{mix}amix=inputs={N+1}:normalize=0:duration=first[v]'])
+        enc = ['-c:a', 'libmp3lame', '-b:a', '128k']
+        subprocess.run(base + ['-filter_complex', v + ';[v]alimiter=limit=0.95[o]', '-map', '[o]'] + enc + [str(OUT / 'audio/voice.mp3')], check=True)
+        subprocess.run(base + ['-i', str(HERE / 'ambient.wav'), '-filter_complex',
+                               v + f';[{N+1}:a]aresample=44100,pan=stereo|c0=c0|c1=c0[am];[v][am]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[o]',
+                               '-map', '[o]'] + enc + [str(OUT / 'audio/mix.mp3')], check=True)
+
+    from fontTools import subset
+    page = re.sub(r'<[^>]+>', '', (OUT / 'index.html').read_text(encoding='utf-8'))
+    chars = ''.join(sorted(set(''.join(c['text'] for s in shots for c in s['cues']) + page + '播放暂停重播横屏退出进度 ,.?!，。？、：；“”「」《》/0123456789')))
+    opt = subset.Options(); opt.flavor = 'woff2'; opt.layout_features = ['*']
+    f = subset.load_font(str(FONT), opt)
+    ss = subset.Subsetter(opt); ss.populate(text=chars); ss.subset(f)
+    (OUT / 'font').mkdir(exist_ok=True); subset.save_font(f, str(OUT / 'font/kai-subset.woff2'), opt)
+    print('总长', dur, '秒 =', f'{int(dur)//60}:{int(dur)%60:02d}', '；第一幕旁白从', allt['act1'], '；第二幕接在', OFF, '，旁白从', allt['act2'],
+          '；第一幕最后一句说完', t1['shots'][-1]['s1'], '；第三幕接在', OFF3, '，旁白从', allt['act3'], '；第二幕最后一句说完', shots2[-1]['s1'])
+
+
+if __name__ == '__main__':
+    main()
