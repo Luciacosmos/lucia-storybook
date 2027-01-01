@@ -6,7 +6,7 @@ import wave
 import numpy as np
 
 
-def make(dur, M, VOICE, path):
+def make(dur, M, VOICE, path, joined=False):     # joined：接在第一幕后面（../act00-02/），开头的低音和车流由第一幕那边带过来
     SR = 22050; n = int(dur * SR) + SR; rs = np.random.RandomState(20270102); T = np.arange(n) / SR
 
     def shaped(lo, hi, seed, tilt=0.0):
@@ -71,7 +71,7 @@ def make(dur, M, VOICE, path):
             for j in range(k):
                 put(birds, t + j * r.uniform(0.09, 0.16), vv * chirp(f * r.uniform(0.9, 1.1), f * r.uniform(1.05, 1.5), r.uniform(0.05, 0.11), 180))
 
-    put(one, 0, 0.4 * pad(87.3, M['b01e'] + 1.0, 0.1, 5.0))                            # 接第一幕结尾的低音，慢慢收掉
+    if not joined: put(one, 0, 0.4 * pad(87.3, M['b01e'] + 1.0, 0.1, 5.0))                            # 接第一幕结尾的低音，慢慢收掉
     put(one, M['b02'] + 0.9, 0.16 * bell(784, 2.5)); put(one, M['b02'] + 1.25, 0.13 * bell(622, 2.5))     # 电梯「叮—咚」
     t = M['b03'] + 0.4; k = 0                                                           # 走远
     while t < M['b03b'] - 0.2: put(one, t, step(0.22 * max(0.25, 1 - k * 0.12))); t += 0.56; k += 1
@@ -81,7 +81,7 @@ def make(dur, M, VOICE, path):
     put(one, M['fork0'] - 1.0, 0.6 * pad(103.8, M['b07'] - M['fork0'] + 2.5, 3.0, 4.0))  # 岔路口：一个悬着的长音
     put(one, M['b08'] + 1.0, 0.45 * pad(92.5, dur - M['b08'] - 1.0 + 1.0, 4.0, 0.1))       # 空房：低音留到下一幕
     birdsong(M['b03'], M['b07'] - 1.0, 0.28, 51, 0.9, 0.6); birdsong(M['b08'] - 0.5, dur, 0.7, 53)
-    mix = (0.030 * city * env([(0, M['b01'] + 1.0, 1.0)], 1.8)
+    mix = ((0 if joined else 0.030) * city * env([(0, M['b01'] + 1.0, 1.0)], 1.8)
            + 0.018 * room * env([(M['b01'], dur, 0.9)], 1.5)
            + 0.016 * murmur * env([(M['b01'] + 0.5, M['b02'] - 0.5, 1.0), (M['b02'], M['b02b'], 0.5)], 1.0)
            + 0.022 * wind * env([(M['b07'], M['b08'] - 0.6, 1.0)], 1.5)

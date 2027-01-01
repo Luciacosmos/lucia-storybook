@@ -11,7 +11,7 @@
   function L(k) { return TL.shots[k - 1]; }
   function full(t) { return [t, 836, 470.5, 1.0]; }
   function view(t, x0, y0, s) { return [t, x0 + W / 2 / s, y0 + H / 2 / s, s]; }       // 左上角 + 倍数 → 关键帧
-  var uid = 0;
+  var uid = 1000;                 // 从 1000 起：和序幕、第一幕接成一段时（../act00-02/）编号不撞
   function blur(df, sd) { var id = 'b' + (uid++), f = el('filter', { id: id, x: '-50%', y: '-50%', width: '200%', height: '200%' }, df); el('feGaussianBlur', { stdDeviation: sd }, f); return 'url(#' + id + ')'; }
   function pic(g, name) { return el('image', { href: 'img/' + name + '.jpg' + V, x: 0, y: 0, width: W, height: H, preserveAspectRatio: 'none' }, g); }
 
@@ -24,7 +24,7 @@
       return { e: el('ellipse', { cx: q[0], cy: q[1], rx: q[2], ry: q[3], fill: '#f3f1ee', filter: fl }, z), q: q };
     });
     return function (t0) {
-      var t = t0 + 209.7;
+      var t = t0 + (SB.fog0 || 209.7);    // 接成一段时由 ../act00-02/js/join.js 给出，雾不跳
       bs.forEach(function (b) { var q = b.q; tf(b.e, 'translate(' + f1(70 * Math.sin(t / q[4] * 6.283 + q[5])) + ',' + f1(10 * Math.sin(t / q[4] * 9.1 + q[5])) + ')'); show(b.e, 0.2 + 0.1 * Math.sin(t / (q[4] * 0.6) * 6.283 + q[5] * 2)); });
     };
   };
