@@ -1,0 +1,124 @@
+{
+ "version": "v002",
+ "job": "N21",
+ "act": "act03",
+ "episode": "archetypal-eye",
+ "shot": "C08",
+ "type": "new",
+ "mock": false,
+ "fingerprint": "6533a1611644d388304a3f14e0754ae1fda4c0314b9bd035ded9a34207574201",
+ "params": {
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "medium",
+  "complexity": "high",
+  "api_size": "1792x1008",
+  "output": {
+   "width": 1672,
+   "height": 941,
+   "format": "png"
+  },
+  "type": "new"
+ },
+ "request": {
+  "kind": "images.edit",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1792x1008",
+  "quality": "medium",
+  "complexity": "high",
+  "n": 1,
+  "images": [
+   {
+    "name": "ref01-character.png",
+    "from": "images/C01.png",
+    "bytes": 1875578
+   },
+   {
+    "name": "ref02-environment.png",
+    "from": "images/06.png",
+    "bytes": 1999852
+   }
+  ],
+  "mask_bytes": null,
+  "prompt_chars": 6292
+ },
+ "refs": [
+  {
+   "n": 1,
+   "path": "images/C01.png",
+   "role": "character",
+   "sha256": "5183104385e56b61fe6526e787605685b8ab6d6473f4913050bd943226f75e27",
+   "sent_size": [
+    1280,
+    720
+   ],
+   "take": "the woman's face, freckles, deep-brown curly hair and build, as in the 43-year-old version in the upper right of the sheet.",
+   "ignore": "her present-day low bun and her clothes, the 28-year-old version with the high ponytail, the two children, the notebook, all labels and text."
+  },
+  {
+   "n": 2,
+   "path": "images/06.png",
+   "role": "environment",
+   "sha256": "08b887c1f622302631db6400f61b73259ecc071c6f1d9d1a9b12df0b952a350a",
+   "sent_size": [
+    1280,
+    720
+   ],
+   "take": "the wooden desk, the brass domed lamp and its warm light, the blue-and-white vase with white flowers, the teacup, the cloth-bound books, the slat-back chair, the blue night window.",
+   "ignore": "the open handbook and every handwritten line in it, the overhead camera angle, the hand pointing at the page, her cream cardigan."
+  }
+ ],
+ "created": "2027-01-01T18:44:21Z",
+ "call_id": "20270101T184421Z-5a4139",
+ "status": "review",
+ "notes": [],
+ "request_id": "req_2d75b52b93274616b07c35ab1201c190",
+ "usage": {
+  "input_tokens": 3294,
+  "output_tokens": 1056,
+  "total_tokens": 4350,
+  "input_tokens_details": {
+   "text_tokens": 1454,
+   "image_tokens": 1840
+  }
+ },
+ "usd_estimate": 0.0537,
+ "usd_if_real": null,
+ "elapsed_s": 20.1,
+ "raw": {
+  "width": 1792,
+  "height": 1008,
+  "mode": "RGB",
+  "bytes": 4141443,
+  "sha256": "8456eda4619eee73608deed3fa99cf54cd9cb63cc27c00e1796d1b5463777091",
+  "problems": [],
+  "file": "v002.raw.png"
+ },
+ "convert": {
+  "from": [
+   1792,
+   1008
+  ],
+  "scale": 0.93353,
+  "scaled": [
+   1673,
+   941
+  ],
+  "cropped": [
+   1,
+   0
+  ],
+  "stretch": 7e-05
+ },
+ "file": "v002.png",
+ "tech": {
+  "ok": true,
+  "problems": [],
+  "bytes": 3157808,
+  "sha256": "430c6704d00239f0c9f346788d39aaff6e9512cf10b899f4df11935688ec3546",
+  "width": 1672,
+  "height": 941,
+  "mode": "RGB",
+  "format": "PNG",
+  "nonopaque": 0
+ }
+}

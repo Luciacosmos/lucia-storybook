@@ -14,8 +14,8 @@ blockquote{margin:8px 0;padding:6px 14px;border-left:4px solid #8a3b2a;backgroun
 .st-rejected{background:#d9b3ad}.st-blocked{background:#c76a5a;color:#fff}.st-revise{background:#f3b27a}
 .why{color:#a1382a;font-size:15px;margin:6px 0}
 .none{color:#888}
-.refs,.versions{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.versions{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.refs,.versions{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.versions{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
 figure{margin:0}
 figure img{width:100%;display:block;border:1px solid #c9bb96}
 figcaption{font-size:13px;color:#55607a;word-break:break-all}

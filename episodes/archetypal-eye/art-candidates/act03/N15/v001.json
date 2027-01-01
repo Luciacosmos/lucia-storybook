@@ -1,0 +1,158 @@
+{
+ "version": "v001",
+ "job": "N15",
+ "act": "act03",
+ "episode": "archetypal-eye",
+ "shot": "C02",
+ "type": "new",
+ "mock": false,
+ "fingerprint": "5789cb97f4bb7df0fc5b9eb1d13250f642686d4fec7d5547447ea0782711b8b3",
+ "params": {
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "medium",
+  "complexity": "high",
+  "api_size": "1792x1008",
+  "output": {
+   "width": 1672,
+   "height": 941,
+   "format": "png"
+  },
+  "type": "new"
+ },
+ "request": {
+  "kind": "images.edit",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1792x1008",
+  "quality": "medium",
+  "complexity": "high",
+  "n": 1,
+  "images": [
+   {
+    "name": "ref01-character.png",
+    "from": "images/C01.png",
+    "bytes": 1875578
+   },
+   {
+    "name": "ref02-character.png",
+    "from": "images/03-worried.png",
+    "bytes": 1648647
+   },
+   {
+    "name": "ref03-environment.png",
+    "from": "images/04.png",
+    "bytes": 1832499
+   },
+   {
+    "name": "ref04-environment.png",
+    "from": "images/11.png",
+    "bytes": 1639911
+   }
+  ],
+  "mask_bytes": null,
+  "prompt_chars": 6495
+ },
+ "refs": [
+  {
+   "n": 1,
+   "path": "images/C01.png",
+   "role": "character",
+   "sha256": "5183104385e56b61fe6526e787605685b8ab6d6473f4913050bd943226f75e27",
+   "sent_size": [
+    1280,
+    720
+   ],
+   "take": "the 43-year-old woman in the upper right of the sheet (face close-up and the three standing views) — hair, face, freckles, blazer, shirt.",
+   "ignore": "the 28-year-old version on the left, the two children, the notebook, all labels and text on the sheet."
+  },
+  {
+   "n": 2,
+   "path": "images/03-worried.png",
+   "role": "character",
+   "sha256": "4a517a8a5e84819348b5c52fd511fc20e18ba458f4bf5052838cd3c0cf419547",
+   "sent_size": [
+    1280,
+    720
+   ],
+   "take": "the same woman's face in profile in the finished picture style, her low-tied curly hair and the texture of her grey-blue blazer; also the slightly worried expression.",
+   "ignore": "the misty city view, the window, the cup."
+  },
+  {
+   "n": 3,
+   "path": "images/04.png",
+   "role": "environment",
+   "sha256": "b2d8a41ac003ac8aa5785ac4baab6e792e22005547974d7cdc43a2f3c16eefbb",
+   "sent_size": [
+    1280,
+    720
+   ],
+   "take": "her desk area in the open office — oak desk and drawers, wooden chair, tall multi-pane windows with leaves, shelves, trailing plant, warm light on the floor.",
+   "ignore": "the young woman with the high ponytail and her clothes, the old CRT monitor and beige keyboard (replace with a slim modern flat monitor), the door in the foreground, the buildings outside the window."
+  },
+  {
+   "n": 4,
+   "path": "images/11.png",
+   "role": "environment",
+   "sha256": "549ff0186d84844fc4ed6de723ca1ef96ffda965c04552c5ff998ba180fe9cb1",
+   "sent_size": [
+    1280,
+    720
+   ],
+   "take": "the oak desk surface and its warm light, the wainscot and doorway style.",
+   "ignore": "both seated people, the form on the desk."
+  }
+ ],
+ "created": "2027-01-01T18:42:30Z",
+ "call_id": "20270101T184230Z-3f0660",
+ "status": "review",
+ "notes": [],
+ "request_id": "req_391f0b04c4da4ab2a38dde817365480f",
+ "usage": {
+  "input_tokens": 5207,
+  "output_tokens": 1056,
+  "total_tokens": 6263,
+  "input_tokens_details": {
+   "text_tokens": 1527,
+   "image_tokens": 3680
+  }
+ },
+ "usd_estimate": 0.0688,
+ "usd_if_real": null,
+ "elapsed_s": 23.9,
+ "raw": {
+  "width": 1792,
+  "height": 1008,
+  "mode": "RGB",
+  "bytes": 4025896,
+  "sha256": "733636db1966097dd15cca105fefff9c4bd5553eb80eb7a9d92ddaf062e6be96",
+  "problems": [],
+  "file": "v001.raw.png"
+ },
+ "convert": {
+  "from": [
+   1792,
+   1008
+  ],
+  "scale": 0.93353,
+  "scaled": [
+   1673,
+   941
+  ],
+  "cropped": [
+   1,
+   0
+  ],
+  "stretch": 7e-05
+ },
+ "file": "v001.png",
+ "tech": {
+  "ok": true,
+  "problems": [],
+  "bytes": 3099441,
+  "sha256": "8e2f8877c0cc64793df1f6522fd2c2165de432c674d85c1e4ca83e164a317758",
+  "width": 1672,
+  "height": 941,
+  "mode": "RGB",
+  "format": "PNG",
+  "nonopaque": 0
+ }
+}

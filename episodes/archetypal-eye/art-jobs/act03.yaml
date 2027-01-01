@@ -35,9 +35,10 @@ jobs:
       private corner office). The 43-year-old protagonist stands beside her oak desk; she has just put down her work
       (an open folder and a pen lie on the desk) and holds a plain modern smartphone to her ear with her right hand,
       the back of the phone towards us. Her left hand rests lightly on the edge of the desk. She is listening to a
-      stranger's voice: her face has just turned from ordinary to attentive and slightly worried — brows a little
-      drawn, lips closed, eyes lowered and unfocused as she listens. Restrained, not alarmed; no gasp, no hand over
-      the mouth. A slim modern flat monitor and a keyboard are on the desk. Warm daylight falls from tall multi-pane
+      stranger's voice: her face has just turned from ordinary to attentive, with only the first trace of concern —
+      eyebrows level and only very slightly drawn together, lips closed and relaxed, eyes open, lowered and unfocused
+      as she concentrates on listening. She does not yet know what has happened: she is NOT sad, NOT distressed, not
+      close to tears. Restrained; no gasp, no hand over the mouth. A slim modern flat monitor and a keyboard are on the desk. Warm daylight falls from tall multi-pane
       wooden windows at the side; through the glass only soft green summer leaves and light are visible.
       Other desks behind her are empty.
     composition: |
@@ -53,7 +54,8 @@ jobs:
     avoid:
       - Any visible phone screen, phone number, caller name or interface.
       - A second person in the room (no colleague, no old boss).
-      - Exaggerated shock, tears, an open mouth.
+      - Exaggerated shock, tears, an open mouth, a sorrowful or pained face, deeply furrowed brows.
+      - Unexplained objects on the desks (no cloth-covered boxes or cushions on the desk top).
       - An old CRT monitor or anything that dates the scene to the 1990s; this is the present day.
       - A city skyline, towers or streets seen through the window (only leaves and light).
     refs:
@@ -93,9 +95,12 @@ jobs:
       独立新画，不改 06.png。
     characters: [heroine-late30s]
     scene: |
-      Night, at home, at her wooden writing desk under a warm brass desk lamp with a domed shade. The protagonist in
-      her late thirties sits at the desk, a plain smartphone held to the ear that is farther from us (so the hand does
-      not hide her face). She is listening to her father on the phone: relaxed shoulders, a small calm smile, eyes
+      Night, at home, at her wooden writing desk under a warm brass desk lamp. The lamp is exactly the one in the
+      environment reference: a round domed brass shade on a single smoothly curved gooseneck arm rising from a round
+      brass base (NOT an articulated architect's lamp with joints, knobs or straight arm segments). The protagonist in
+      her late thirties sits at the desk and faces left. Her phone is at her LEFT ear — the ear on the far side of her
+      head, hidden from us — held by her left hand, so that from the camera we see her whole face and jaw unobstructed
+      and only the fingertips and the edge of the phone behind her cheek. She is listening to her father on the phone: relaxed shoulders, a small calm smile, eyes
       lowered and soft — trusting, settled, listening. Her other hand rests on a few loose sheets of paper spread on
       the desk (the writing on them is only faint unreadable pencil lines). Next to the papers lies one small thing
       belonging to a toddler: a little cloth doll and a child's crayon drawing. A blue-and-white vase with white
@@ -104,9 +109,9 @@ jobs:
       Medium shot from her front-left, slightly above desk height (NOT the overhead view of the reference picture).
       The lit brass lamp stands at upper left (its shade centred about a quarter of the way in from the left edge and
       a third of the way down) and gives one warm pool of light over the desk and her face. She sits right of centre:
-      her face is centred about 63% across and 28% down. The papers and the toddler's things lie on the desk in the
-      left-centre, between 48% and 72% of the picture height, above the subtitle strip. The bottom of the frame is
-      desk wood.
+      her face is centred about 63% across and 28% down. The papers, the cloth doll and the crayon drawing all lie on
+      the far half of the desk top, in the left-centre, entirely between 48% and 70% of the picture height. The lowest
+      quarter of the frame shows only empty desk wood: no doll, no drawing, no crayons, no books there.
     continuity: |
       The very same desk and lamp as in the reference picture of her desk: dark honey-coloured wooden desk with visible
       grain, brass lamp with a domed shade, blue-and-white vase with white flowers, blue-and-white teacup, slat-back
@@ -135,7 +140,7 @@ jobs:
     type: new
     title: 父母家门前
     status: blocked
-    blocked_reason: 父亲的人物设定（C02.png）和街区母图（19-empty.png）还没有定稿，它们由 ChatGPT 主导。定稿前只留任务和提示词，不凭空设计父亲和住宅。
+    blocked_reason: 父亲设定页 C02.png 和街区母图 19-empty.png 在 2027-01-01 已经交图（0f6758f），但还没有复验、Lucia 也还没有定稿。定稿后把这里改成 pending、把 characters.yaml 里 father-old 改成 approved 再画；现在不画。
     adopt_as: images/14.png
     narration: 也是在这一年，她开始频繁地往父母家里跑。父亲的记忆力越来越差了。
     brief: |
