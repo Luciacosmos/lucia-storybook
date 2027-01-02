@@ -46,6 +46,9 @@ HIDE = {7: (0, 2.5)}            # 第 7 句第一条字幕说完就收掉，不�
 LEAD = 2.6                      # 开头：第三幕末帧的门灯，叠成客厅远处的台灯，再开口（第三幕末句后已有 3.6 秒，这里净加 1.9 秒）
 GAP = 0.3
 GAPS = {2: 1.4, 3: 1.6, 4: 2.8, 5: 1.5, 6: 0.5, 7: 2.6, 8: 4.4, 9: 1.2, 10: 2.4, 11: 1.6}     # 第 k 句之前留多久
+# 2027-01-02 Lucia 定的停顿标准：句与句之间 0.9 秒，换场景 1.4 秒（前一句说完到后一句开口）。
+# PAUSE = {第 k 句之前: 秒}；写在这里的按它算（盖过 GAPS），没写的是要停下来想一想、或画面上有无声动作的地方，仍照 GAPS。
+PAUSE = {2:1.4,3:1.4,4:1.4,5:1.4,7:1.4,9:0.9,10:1.4,11:1.4}
 TAIL = 3.2                      # 最后一句说完：路一直伸向远处（接第五幕）
 
 
@@ -114,7 +117,10 @@ def timing():
             else:
                 cuts.append(round(est, 2)); report.append(f'  第 {i+1:02d} 句 切点 ~{est:.2f}（没有停顿，按字数估的）「{parts[k][-4:]}｜{parts[k+1][:4]}」')
         report.append(f'  第 {i+1:02d} 句 长 {d:.2f}，开口 {lead:.2f}，收声 {vend:.2f}；停顿 ' + ' '.join(f'{a:.2f}-{b:.2f}' for a, b in zip(st, en)))
-        if i: t += GAPS.get(i + 1, GAP)
+        if i:
+            g = GAPS.get(i + 1, GAP)
+            if (i + 1) in PAUSE: g = max(0.05, PAUSE[i + 1] - (shots[-1]['n1'] - shots[-1]['s1']) - lead - 0.15)
+            t += g
         n0 = t; t += d
         edges = [lead] + cuts + [min(d + 0.2, tail + 0.25)]
         assert len(edges) == len(parts) + 1 and edges == sorted(edges), (i + 1, edges)
@@ -133,7 +139,7 @@ def marks(shots, dur):
         'd01': 1.7,                                                          # 门灯 → 客厅远处的台灯（叠 2 秒）
         'd02': L(2)['s0'] - 0.9,                                             # 年初的书架
         'd03': L(3)['s0'] - 0.9,                                             # 空白的手册
-        'd04': L(4)['s0'] - 1.3, 'd04f': C(4, 2) - 0.2, 'd04h': C(4, 3) + 0.3,   # 灯 → 脸 → 握笔的手
+        'd04': L(4)['s0'] - 1.1, 'd04f': C(4, 2) - 0.2, 'd04h': C(4, 3) + 0.3,   # 灯 → 脸 → 握笔的手
         'd05': L(5)['s0'] - 0.8,                                             # 纸面：手带着笔进来
         'w1': L(6)['n0'] + 0.25, 'w2': L(6)['n0'] + 2.55, 'w3': L(6)['n0'] + 4.95, 'w3e': L(6)['n0'] + 7.45,   # 三行字各从哪一刻写起；第三行写完
         'd06': L(7)['s0'] - 1.0,                                             # 她看着
@@ -144,6 +150,8 @@ def marks(shots, dur):
     }
     M = {k: round(v, 2) for k, v in M.items()}
     order = ['d01', 'd02', 'd03', 'd04', 'd04f', 'd04h', 'd05', 'w1', 'w2', 'w3', 'w3e', 'd06', 'd07', 'k1', 'k2', 'k3', 'k3e', 'd08', 'd08f', 'd08r', 'd09', 'd10', 'd10w', 'plain']
+    for a, b in zip(order, order[1:]):          # 停顿缩短以后：后一个时刻不许早于前一个（早了就顺延，并说一声）
+        if M[b] < M[a]: print(f'  顺延 {b}: {M[b]} → {M[a]}'); M[b] = M[a]
     seq = [0.0] + [M[k] for k in order] + [dur]
     assert seq == sorted(seq), [(k, M[k]) for k in order]
     return M, order

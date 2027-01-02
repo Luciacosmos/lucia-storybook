@@ -35,6 +35,9 @@ CUTS = [[None] * (c.count('|')) for c in CUES]      # 句中切点离停顿远�
 LEAD = 3.6                      # 开头：第一幕末帧的雾中楼 → 叠成玻璃竖框，再开口
 GAP = 0.3
 GAPS = {2: 1.9, 3: 2.1, 4: 1.9, 5: 1.6, 6: 1.9, 7: 2.6, 8: 1.5, 9: 1.1}     # 第 k 句之前留多久
+# 2027-01-02 Lucia 定的停顿标准：句与句之间 0.9 秒，换场景 1.4 秒（前一句说完到后一句开口）。
+# PAUSE = {第 k 句之前: 秒}；写在这里的按它算（盖过 GAPS），没写的是要停下来想一想、或画面上有无声动作的地方，仍照 GAPS。
+PAUSE = {2:1.4,3:1.4,4:1.4,5:1.4,6:1.4,7:1.4,8:0.9,9:0.9}
 TAIL = 5.0                      # 最后一句说完：停在空办公室（接第三幕）
 
 
@@ -86,7 +89,10 @@ def timing():
             else:
                 cuts.append(round(est, 2)); report.append(f'  第 {i+1:02d} 句 切点 ~{est:.2f}（没有停顿，按字数估的）「{parts[k][-4:]}｜{parts[k+1][:4]}」')
         report.append(f'  第 {i+1:02d} 句 长 {d:.2f}，开口 {lead:.2f}，收声 {vend:.2f}')
-        if i: t += GAPS.get(i + 1, GAP)
+        if i:
+            g = GAPS.get(i + 1, GAP)
+            if (i + 1) in PAUSE: g = max(0.05, PAUSE[i + 1] - (shots[-1]['n1'] - shots[-1]['s1']) - lead - 0.15)
+            t += g
         n0 = t; t += d
         edges = [lead] + cuts + [min(d + 0.2, tail + 0.25)]
         assert len(edges) == len(parts) + 1 and edges == sorted(edges), (i + 1, edges)
@@ -105,12 +111,14 @@ def marks(shots, dur):
         'b03': L(3)['s0'] - 1.1, 'b03b': C(3, 3) - 0.1,             # 走廊去 →「来来回回地」切回程
         'b04': L(4)['s0'] - 1.0, 'doc0': C(4, 2) - 0.3, 'doc1': L(4)['s1'] + 0.2,
         'b05': L(5)['s0'] - 0.8, 'b05b': C(5, 2) - 0.2,             # 退回文件 →「这件事情如今」切门口
-        'b06': L(6)['s0'] - 1.2, 'fork0': C(6, 1) - 0.6, 'fork1': L(6)['s1'] + 0.4,
-        'b07': L(7)['s0'] - 1.3, 'b07e': L(7)['s1'] + 0.9,
+        'b06': L(6)['s0'] - 1.1, 'fork0': C(6, 1) - 0.6, 'fork1': L(6)['s1'] + 0.4,
+        'b07': L(7)['s0'] - 1.1, 'b07e': L(7)['s1'] + 0.9,
         'b08': L(8)['s0'] + 1.1,                                    # 「如今」起 2 秒叠化到空房
     }
     M = {k: round(v, 2) for k, v in M.items()}
     order = ['b01', 'b01e', 'b02', 'b02b', 'b03', 'b03b', 'b04', 'doc0', 'doc1', 'b05', 'b05b', 'b06', 'fork0', 'fork1', 'b07', 'b07e', 'b08']
+    for a, b in zip(order, order[1:]):          # 停顿缩短以后：后一个时刻不许早于前一个（早了就顺延，并说一声）
+        if M[b] < M[a]: print(f'  顺延 {b}: {M[b]} → {M[a]}'); M[b] = M[a]
     seq = [0.0] + [M[k] for k in order] + [dur]
     assert seq == sorted(seq), [(k, M[k]) for k in order]
     return M, order

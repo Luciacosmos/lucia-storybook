@@ -58,6 +58,9 @@ GAP = 1.0
 GAPS = {2: 2.6, 3: 1.6, 4: 3.4, 5: 1.5, 6: 1.6, 7: 1.6, 8: 3.6, 9: 1.4, 10: 5.2, 11: 1.6, 12: 1.6, 13: 2.2, 14: 2.4, 15: 2.6, 16: 3.0}
 #   第 2 句之前：两枚符号移到星图上（句后 1.5 秒）；第 4 句之前：术语留 1.5 秒再开圆孔；第 8 句之前：她迟迟没有落笔，留 2 秒；
 #   第 10 句之前：三联画到齐以后静留 4 秒
+# 2027-01-02 Lucia 定的停顿标准：句与句之间 0.9 秒，换场景 1.4 秒（前一句说完到后一句开口）。
+# PAUSE = {第 k 句之前: 秒}；写在这里的按它算（盖过 GAPS），没写的是要停下来想一想、或画面上有无声动作的地方，仍照 GAPS。
+PAUSE = {2:2.0,3:0.9,4:2.4,5:1.4,6:1.4,7:1.4,8:1.4,9:0.9,11:1.4,12:1.4,13:1.4,14:0.9}
 TAIL = 3.0                      # 最后一句说完：夜窗停住（接制作第八幕，不收暗）
 
 
@@ -127,7 +130,10 @@ def timing():
             else:
                 cuts.append(round(est, 2)); report.append(f'  第 {i+1:02d} 句 切点 ~{est:.2f}（没有停顿，按字数估的）「{parts[k][-4:]}｜{parts[k+1][:4]}」')
         report.append(f'  第 {i+1:02d} 句 长 {d:.2f}，开口 {lead:.2f}，收声 {vend:.2f}；停顿 ' + ' '.join(f'{a:.2f}-{b:.2f}' for a, b in zip(st, en)))
-        if i: t += GAPS.get(i + 1, GAP)
+        if i:
+            g = GAPS.get(i + 1, GAP)
+            if (i + 1) in PAUSE: g = max(0.05, PAUSE[i + 1] - (shots[-1]['n1'] - shots[-1]['s1']) - lead - 0.15)
+            t += g
         n0 = t; t += d
         edges = [lead] + cuts + [min(d + 0.2, tail + 0.25)]
         assert len(edges) == len(parts) + 1 and edges == sorted(edges), (i + 1, edges)
@@ -149,7 +155,7 @@ def marks(shots, dur):
         'h05': L(5)['s0'] - 0.75, 'h05m': L(5)['s0'] + 4.6,                            # 组织图；连线洇开
         'h06': L(6)['s0'] - 0.7, 'h06b': C(6, 1) - 0.1,                                # 童年的街；如今的岔路口
         'h07': L(7)['s0'] - 0.7, 'h07b': L(7)['n0'] + 5.4, 'h07c': C(7, 2) + 0.2,      # 写满的手册；字迹淡去；灯下的她
-        'h08': L(8)['s0'] - 1.4,                                                      # 三联画
+        'h08': L(8)['s0'] - 1.1,                                                      # 三联画
         'h9a': L(9)['s0'] + 0.5, 'h9b': L(9)['s0'] + 2.3, 'h9c': L(9)['s0'] + 4.1,     # 左格换走廊；中格换长椅；右格字迹淡尽
         'h10': L(10)['s0'] - 1.0, 'h10f': L(10)['s1'] - 0.2,                           # 右格放大；铺满
         'h11': L(11)['s0'] - 0.3, 'h11b': L(11)['s0'] + 2.9,                           # 灯下的她；望着窗外的侧脸
@@ -162,6 +168,8 @@ def marks(shots, dur):
     M = {k: round(v, 2) for k, v in M.items()}
     order = ['hring', 'hmv', 'hnep', 'hsat', 'hang', 'hsq', 'hl1', 'hl2', 'hl3', 'hole', 'hole2', 'hole3', 'hole4', 'h05', 'h05m', 'h06', 'h06b',
              'h07', 'h07b', 'h07c', 'h08', 'h9a', 'h9b', 'h9c', 'h10', 'h10f', 'h11', 'h11b', 'h12', 'h12b', 'h13', 'h13x', 'h13b', 'h14a', 'h14b', 'h15']
+    for a, b in zip(order, order[1:]):          # 停顿缩短以后：后一个时刻不许早于前一个（早了就顺延，并说一声）
+        if M[b] < M[a]: print(f'  顺延 {b}: {M[b]} → {M[a]}'); M[b] = M[a]
     seq = [0.0] + [M[k] for k in order] + [dur]
     assert seq == sorted(seq), [(k, M[k]) for k in order]
     M['hend'] = round(shots[-1]['s1'] + 1.0, 2)                                       # 推近停稳

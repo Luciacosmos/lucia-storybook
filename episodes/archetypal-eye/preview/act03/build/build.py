@@ -42,6 +42,9 @@ CUTS[12][1] = 3.64              # 「钥匙，｜牵着」：这里换到回家�
 LEAD = 4.4                      # 开头：第二幕末帧的空办公室，树影漫开 → 叠成门前的树冠，再开口
 GAP = 0.3
 GAPS = {2: 1.2, 3: 2.2, 4: 2.4, 5: 1.3, 6: 2.0, 7: 1.0, 8: 2.4, 9: 1.6, 10: 1.8, 11: 0.9, 12: 1.8, 13: 2.6}     # 第 k 句之前留多久
+# 2027-01-02 Lucia 定的停顿标准：句与句之间 0.9 秒，换场景 1.4 秒（前一句说完到后一句开口）。
+# PAUSE = {第 k 句之前: 秒}；写在这里的按它算（盖过 GAPS），没写的是要停下来想一想、或画面上有无声动作的地方，仍照 GAPS。
+PAUSE = {2:0.9,3:1.4,4:1.4,5:0.9,6:1.4,7:0.9,9:0.9,10:0.9,11:0.9,12:0.9,13:1.4}
 TAIL = 3.6                      # 最后一句说完：天色转暗、门灯亮起（接第四幕）
 
 
@@ -93,7 +96,10 @@ def timing():
             else:
                 cuts.append(round(est, 2)); report.append(f'  第 {i+1:02d} 句 切点 ~{est:.2f}（没有停顿，按字数估的）「{parts[k][-4:]}｜{parts[k+1][:4]}」')
         report.append(f'  第 {i+1:02d} 句 长 {d:.2f}，开口 {lead:.2f}，收声 {vend:.2f}')
-        if i: t += GAPS.get(i + 1, GAP)
+        if i:
+            g = GAPS.get(i + 1, GAP)
+            if (i + 1) in PAUSE: g = max(0.05, PAUSE[i + 1] - (shots[-1]['n1'] - shots[-1]['s1']) - lead - 0.15)
+            t += g
         n0 = t; t += d
         edges = [lead] + cuts + [min(d + 0.2, tail + 0.25)]
         assert len(edges) == len(parts) + 1 and edges == sorted(edges), (i + 1, edges)
@@ -109,7 +115,7 @@ def marks(shots, dur):
     M = {
         'c01': 2.7, 'c01w': L(1)['s1'] + 0.6, 'c01f': L(2)['s1'] + 0.9,      # 空办公室 → 门前树冠（叠 2 秒）→ 退到全幅 → 推到父亲
         'c02': L(3)['s0'] - 0.9,                                             # 电话
-        'c03': L(4)['s0'] - 1.8,                                             # 街口长椅：先看见两条路
+        'c03': L(4)['s0'] - 1.1,                                             # 街口长椅：先看见两条路
         'c04': C(5, 2) - 0.1,                                                # 「手里紧紧地攥着」切钥匙
         'c05': L(6)['s0'] - 0.9, 'c05w': L(6)['s1'] + 0.5, 'c05e': L(7)['s1'] + 0.9,
         'c06': L(8)['s0'] - 1.1, 'past': L(9)['s0'] + 0.4, 'past1': L(10)['s0'] - 0.3,   # 无人的街 →「小时候」原地化成三十多年前
@@ -120,6 +126,8 @@ def marks(shots, dur):
     }
     M = {k: round(v, 2) for k, v in M.items()}
     order = ['c01', 'c01w', 'c01f', 'c02', 'c03', 'c04', 'c05', 'c05w', 'c05e', 'c06', 'past', 'past1', 'c07', 'c07m', 'c08', 'c08a', 'c08b', 'c09', 'give', 'c10', 'dusk', 'c10e']
+    for a, b in zip(order, order[1:]):          # 停顿缩短以后：后一个时刻不许早于前一个（早了就顺延，并说一声）
+        if M[b] < M[a]: print(f'  顺延 {b}: {M[b]} → {M[a]}'); M[b] = M[a]
     seq = [0.0] + [M[k] for k in order] + [dur]
     assert seq == sorted(seq), [(k, M[k]) for k in order]
     return M, order
