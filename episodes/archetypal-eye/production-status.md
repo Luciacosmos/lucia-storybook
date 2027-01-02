@@ -12,7 +12,7 @@
 | 03 | 父亲的钥匙 | 第三幕 | 沿用已有分镜与素材 |
 | 04 | 一本空白的计划手册 | 第四幕 | 七张原画全部定稿；动画按 Lucia 指示另行启动 |
 | 05 | 让我们再看一遍 | 原第五、六、七幕 | [分镜](storyboard-act05.md) 与 [要图单](art-requests/act05.md) 已按决定同步；N26 已[验收通过](storyboard-act05-art-check.md)，原画齐备，[试片已交](preview/act05/README.md)，待 Lucia 审看 |
-| 06 | 从万千事物中，感受原型 | 原第八、九幕 | [分镜](storyboard-act06.md)、[要图单](art-requests/act06.md)；六张原画[全部验收通过](storyboard-act06-art-check.md)，待 Lucia 指示做动画 |
+| 06 | 从万千事物中，感受原型 | 原第八、九幕 | [分镜](storyboard-act06.md)、[要图单](art-requests/act06.md)；六张原画[全部验收通过](storyboard-act06-art-check.md)；[试片已交](preview/act06/README.md)，并接成[序幕到第六幕](preview/act00-06/README.md)一段，待 Lucia 审看 |
 | 07 | 打开她的星图 | 原第十、十一幕 | [分镜初稿](storyboard-act07.md)、[要图单](art-requests/act07.md) 已交，已按 Lucia 确认方案修订，N32 一组待画，先静态检查 |
 | 08 | 合上星图 | 原第十二幕 | 待规划 |
 
