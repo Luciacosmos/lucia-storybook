@@ -1,0 +1,134 @@
+{
+ "version": "v002",
+ "job": "M04",
+ "act": "act08",
+ "episode": "archetypal-eye",
+ "shot": "H11",
+ "type": "edit",
+ "mock": false,
+ "fingerprint": "b14398cd9967463b0159db09af919a4b3380a400c1ed4241749e4f9002ed9b64",
+ "params": {
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "medium",
+  "complexity": "high",
+  "api_size": null,
+  "output": {
+   "width": 1672,
+   "height": 941,
+   "format": "png"
+  },
+  "type": "edit"
+ },
+ "request": {
+  "kind": "images.edit",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1312x896",
+  "quality": "medium",
+  "complexity": "high",
+  "n": 1,
+  "images": [
+   {
+    "name": "base-crop.png",
+    "from": "art-candidates/act08/M04/v001.png",
+    "bytes": 1756298
+   }
+  ],
+  "mask_bytes": 1970427,
+  "prompt_chars": 3610
+ },
+ "refs": [
+  {
+   "n": 1,
+   "path": "art-candidates/act08/M04/v001.png",
+   "role": "base",
+   "sha256": "b7fe388630d086242710c89724045fcda6b77edb14c4a79b72dde83e1a677c54",
+   "take": "the whole picture",
+   "ignore": ""
+  }
+ ],
+ "created": "2027-01-02T16:22:29Z",
+ "call_id": "20270102T162229Z-5c3cc8",
+ "status": "review",
+ "notes": [],
+ "request_id": "req_6c18a9b2b51543f1bbbd99d6ca0bb62e",
+ "usage": {
+  "input_tokens": 1963,
+  "output_tokens": 1007,
+  "total_tokens": 2970,
+  "input_tokens_details": {
+   "text_tokens": 815,
+   "image_tokens": 1148
+  }
+ },
+ "usd_estimate": 0.0435,
+ "usd_if_real": null,
+ "elapsed_s": 16.1,
+ "raw": {
+  "width": 1312,
+  "height": 896,
+  "mode": "RGBA",
+  "bytes": 2357088,
+  "sha256": "386e980f48efcc6e48b6df5c0aa669282e0f39e2d044967f87d5fd1eba7a0242",
+  "problems": [],
+  "file": "v002.raw.png"
+ },
+ "edit": {
+  "outside_diff_pixels": 0,
+  "changed_pixels": 9609,
+  "changed_bbox": [
+   622,
+   67,
+   1070,
+   319
+  ],
+  "region_pixels": 9793,
+  "region_bbox": [
+   622,
+   66,
+   1071,
+   319
+  ],
+  "max_diff": 202,
+  "problems": [],
+  "ok": true,
+  "plan": {
+   "box": [
+    518,
+    0,
+    656,
+    448
+   ],
+   "k": 2,
+   "api_size": [
+    1312,
+    896
+   ],
+   "bbox": [
+    622,
+    66,
+    1071,
+    319
+   ]
+  },
+  "feather": 3,
+  "base": "art-candidates/act08/M04/v001.png",
+  "base_sha256": "b7fe388630d086242710c89724045fcda6b77edb14c4a79b72dde83e1a677c54",
+  "files": {
+   "mask": "v002.mask.png",
+   "diff": "v002.diff.png",
+   "zoom": "v002.zoom.jpg"
+  }
+ },
+ "file": "v002.png",
+ "tech": {
+  "ok": true,
+  "problems": [],
+  "bytes": 3021416,
+  "sha256": "f78a95989e4636daa6944d763a83b38c824b7af7bf77bc4b4e9830d71722787e",
+  "width": 1672,
+  "height": 941,
+  "mode": "RGB",
+  "format": "PNG",
+  "nonopaque": 0
+ }
+}

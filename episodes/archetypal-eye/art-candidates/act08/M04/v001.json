@@ -1,0 +1,134 @@
+{
+ "version": "v001",
+ "job": "M04",
+ "act": "act08",
+ "episode": "archetypal-eye",
+ "shot": "H11",
+ "type": "edit",
+ "mock": false,
+ "fingerprint": "a6b265f958456def7c6b6cedbf833f2e6de87f4100753080ac2612c826157bf7",
+ "params": {
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "medium",
+  "complexity": "high",
+  "api_size": null,
+  "output": {
+   "width": 1672,
+   "height": 941,
+   "format": "png"
+  },
+  "type": "edit"
+ },
+ "request": {
+  "kind": "images.edit",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1440x1184",
+  "quality": "medium",
+  "complexity": "high",
+  "n": 1,
+  "images": [
+   {
+    "name": "base-crop.png",
+    "from": "../ep02-yogacara-world/images/act01-red-shawl/01.png",
+    "bytes": 2532072
+   }
+  ],
+  "mask_bytes": 2872594,
+  "prompt_chars": 4931
+ },
+ "refs": [
+  {
+   "n": 1,
+   "path": "../ep02-yogacara-world/images/act01-red-shawl/01.png",
+   "role": "base",
+   "sha256": "71914ca4b74aaf44efa9b5b388e16a3086c0c321f2a3b07422f32eae4e15ff72",
+   "take": "the whole picture",
+   "ignore": ""
+  }
+ ],
+ "created": "2027-01-02T16:21:08Z",
+ "call_id": "20270102T162108Z-398515",
+ "status": "review",
+ "notes": [],
+ "request_id": "req_64dc40a021374d8f9af58f97bf3f5d31",
+ "usage": {
+  "input_tokens": 2619,
+  "output_tokens": 1469,
+  "total_tokens": 4088,
+  "input_tokens_details": {
+   "text_tokens": 1114,
+   "image_tokens": 1505
+  }
+ },
+ "usd_estimate": 0.0617,
+ "usd_if_real": null,
+ "elapsed_s": 26.1,
+ "raw": {
+  "width": 1440,
+  "height": 1184,
+  "mode": "RGBA",
+  "bytes": 3187739,
+  "sha256": "bad60972ff5095d7e56e7aa368ad507f63d2134f53e9544a62e04c1b3c5e4e84",
+  "problems": [],
+  "file": "v001.raw.png"
+ },
+ "edit": {
+  "outside_diff_pixels": 0,
+  "changed_pixels": 136096,
+  "changed_bbox": [
+   642,
+   67,
+   1164,
+   459
+  ],
+  "region_pixels": 136361,
+  "region_bbox": [
+   642,
+   66,
+   1165,
+   459
+  ],
+  "max_diff": 230,
+  "problems": [],
+  "ok": true,
+  "plan": {
+   "box": [
+    544,
+    0,
+    720,
+    592
+   ],
+   "k": 2,
+   "api_size": [
+    1440,
+    1184
+   ],
+   "bbox": [
+    642,
+    66,
+    1165,
+    459
+   ]
+  },
+  "feather": 4,
+  "base": "../ep02-yogacara-world/images/act01-red-shawl/01.png",
+  "base_sha256": "71914ca4b74aaf44efa9b5b388e16a3086c0c321f2a3b07422f32eae4e15ff72",
+  "files": {
+   "mask": "v001.mask.png",
+   "diff": "v001.diff.png",
+   "zoom": "v001.zoom.jpg"
+  }
+ },
+ "file": "v001.png",
+ "tech": {
+  "ok": true,
+  "problems": [],
+  "bytes": 3022232,
+  "sha256": "b7fe388630d086242710c89724045fcda6b77edb14c4a79b72dde83e1a677c54",
+  "width": 1672,
+  "height": 941,
+  "mode": "RGB",
+  "format": "PNG",
+  "nonopaque": 0
+ }
+}

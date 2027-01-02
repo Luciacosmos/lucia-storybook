@@ -30,3 +30,17 @@ authorizations:
     max_usd: 0.30
     stop_if_one_call_over_usd: 0.30
     expires: 2027-01-31
+  - id: act08-m04-n33-1
+    status: approved
+    approved_by: Lucia
+    approved_on: 2027-01-02
+    reference: Lucia 2027-01-02 在会话里说第八幕另外两张「API画」；我问额度，她选了 M04「最多 3 次（0.40 美元内）」、N33「也用接口画」（最多 3 次、0.30 美元内）。单次超过 0.30 美元就停下来报告。花钱的事 Lucia 或 Jim 一人明确同意即可（Jim 2026-12-28 定），事后告诉 Jim。OpenAI 项目每月硬上限 1 美元，本月此前已用约 0.30。
+    acts: [act08]
+    jobs: [M04, N33]
+    models: [gpt-image-2.6-sunburst]
+    qualities: [medium]
+    max_calls: 6
+    max_calls_per_job: 3
+    max_usd: 0.70
+    stop_if_one_call_over_usd: 0.30
+    expires: 2027-01-31

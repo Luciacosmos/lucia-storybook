@@ -11,7 +11,7 @@ defaults:
   quality: medium
   complexity: high
   output: {width: 1672, height: 941, format: png}
-  max_calls: 2
+  max_calls: 3
 
 jobs:
   - id: M05
@@ -56,3 +56,94 @@ jobs:
       - Changing the red shawl, its fringe, her dress, her posture, the young plant or the grass.
       - A second book, or a book larger than the old one.
       - A glowing or very bright book.
+
+  - id: M04
+    # 分三步。第一步 v001（2027-01-02，接口）：母图 R11，重画整本书、左手和裙褶，区域和提示词存在 art-candidates/act08/M04/v001.prompt.md / v001.json。
+    # 第二步 v002（接口）：想修裙子上的一道浅色弧线和旧手腕，没修干净——弧线其实是母图书页上缘留在区域软边里的颜色，不是模型画的。
+    # 中间 work-a.png（程序，不花钱）：把 v001 的接口原图按上沿上移约 10 像素的多边形重新贴回 R11，弧线消失。
+    #   多边形 642,168 / 700,150 / 744,76 / 768,61 / 962,117 / 1152,172 / 1166,200 / 1062,446 / 1046,458 / 850,410 / 650,346 / 642,300，软边 4。
+    # 第三步（下面这份，接口）：以 work-a.png 为底，只修头发右边露出来的一小块旧手腕。
+    shot: H11
+    type: edit
+    title: 肩后近景：绘本合上，左手搭在封面上（第三步：去掉旧手腕）
+    status: pending
+    adopt_as: images/M04.png
+    narration: （「有时候，我们所生活的世界，尚未发生任何改变。」说完以后的合书落定）
+    brief: |
+      底图是 work-a.png（R11 上合书、左手搭封面，弧线已由程序去掉）。只修头发右边、发丝之间露出来的一小块旧手腕
+      （x 624–656、y 250–332，比原定的 x 640 往左多出 16 像素）。其余逐像素不变。
+    base: art-candidates/act08/M04/work-a.png
+    pad: 96
+    feather: 2
+    region:
+      - polygon: [[624, 250], [654, 250], [657, 330], [624, 332]]
+    scene: |
+      An enlarged detail of a night scene seen from above: the right edge of a woman's short dark wavy hair (left side
+      of the crop) against the lap of her dark speckled blue dress (right side), with her blue sleeve below.
+      One small blemish must be repaired: between and beside the strands of hair at the hair's right edge there is a
+      small skin-coloured patch (the remains of a wrist that is no longer there). Remove every bit of it. Where it
+      was, continue the loose dark-brown strands of hair over DARK BLUE dress cloth in shadow — the same speckled blue
+      cloth as immediately to the right. No skin, no hand, no arm in this area.
+    composition: |
+      No new objects. The hair keeps the same strand direction and thickness as the strands above and below.
+    continuity: |
+      Same woodcut-like line work and paper grain; hair dark brown with thin warm ochre highlight lines exactly like
+      the surrounding hair; dress dark speckled blue in shadow.
+    avoid:
+      - Any skin-coloured or orange patch, fingers, wrist or ear.
+      - Bright highlights.
+      - Changing the sleeve or the dress folds outside the blemish.
+
+  - id: N33
+    shot: H09
+    type: new
+    title: 神话：阿里阿德涅把线团递给忒修斯
+    status: pending
+    adopt_as: images/33.png
+    api_size: 1792x1008
+    narration: 渐渐地，我们开始在一部电影里，在一个古老的神话中，……辨认出这些熟悉的身影。
+    brief: |
+      一幅独立的古希腊神话插画，画满幅。迷宫入口：左边的阿里阿德涅把一团赭红色的线递给右边即将入内的忒修斯，
+      两只手将接未接，线头垂下。近处暖色石墙，忒修斯身后的回廊折入靛蓝暗处。手和线团在 (795,505) 附近（横 47.5%、纵 54%），
+      线团直径约 110–140 像素（画宽的 7–8%）。脸和手在字幕线以上，y 750（80%）以下不放要紧的东西。
+      不画银幕边、影院、文字。先缩在银幕里看（0.6 倍），所以线团要和底色分明，两手之间留空。服饰和建筑从简。
+    scene: |
+      A standalone illustration of an ancient Greek myth, at the entrance of the labyrinth. On the left stands a young
+      woman (Ariadne) in a simple long pale chiton, dark hair bound up with a ribbon; on the right a young man
+      (Theseus) in a short plain tunic with a cloak over one shoulder, about to step into the dark passage behind him.
+      She is holding out a ball of ochre-red thread to him with one hand; his open hand reaches towards it — the two
+      hands are close but NOT yet touching, with a clear gap of background between them. A loose end of the red
+      thread hangs down from the ball in a gentle curve. Both look at the ball, calm and serious: she is giving him a
+      way to come back.
+      Near us, on the left and along the bottom, warm sunlit sandstone blocks of the labyrinth wall and a plain
+      threshold. Behind Theseus, on the right, the stone corridor turns and falls into deep indigo shadow. Simple,
+      plain architecture and clothing; no ornament.
+    composition: |
+      Wide 16:9 picture, both figures seen from about the knees up, in profile or three-quarter view, facing each
+      other. The ball of thread and the two hands are the centre of the picture: the ball sits just left of the
+      horizontal centre (about 47% across) and slightly below the vertical centre (about 54% down). The ball is about
+      7–8% of the picture width in diameter. Behind the ball and the gap between the hands the background is a plain,
+      fairly dark tone so that the ochre-red ball stands out clearly even when the picture is shown small.
+      Both faces are in the upper half. Keep the lowest fifth of the picture free of anything important (only stone
+      floor and the lower part of the clothes there). No frame, no border.
+    continuity: |
+      Same series style as the reference pictures: fine woodcut-like line work with hatching, visible paper grain,
+      muted palette — warm sandstone ochres on the left, deep indigo blue on the right, the ochre-red thread the
+      strongest colour accent.
+    avoid:
+      - A minotaur, monsters, weapons being drawn, blood, or any other figures.
+      - A cinema screen, curtain, audience, frame or border.
+      - The two hands touching or overlapping; the ball hidden by a hand.
+      - Ornate temples, columns with rich capitals, jewellery, elaborate patterns on the clothes.
+      - Anything important in the lowest fifth of the picture.
+    refs:
+      - path: images/27.png
+        role: style
+        take: line work, hatching, paper grain and the warm stone colours.
+        ignore: the bridge, the river, the landscape.
+        take_zh: 只取线条、纸纹和暖色石头的画法；不取石桥和风景。
+      - path: images/28.png
+        role: style
+        take: how figures, hands and cloth are drawn in this series; the night-blue tones.
+        ignore: the lamp keeper himself, the lamp, the setting.
+        take_zh: 只取这一系列画人物、手和衣料的方式和夜蓝色调；不取守灯人、灯和场景。

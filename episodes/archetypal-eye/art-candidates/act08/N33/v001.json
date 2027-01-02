@@ -1,0 +1,124 @@
+{
+ "version": "v001",
+ "job": "N33",
+ "act": "act08",
+ "episode": "archetypal-eye",
+ "shot": "H09",
+ "type": "new",
+ "mock": false,
+ "fingerprint": "5a9232f7a1c536822a944ccd6f3c1512bd3aa08009e88d670a95d16b1a917ef4",
+ "params": {
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "medium",
+  "complexity": "high",
+  "api_size": "1792x1008",
+  "output": {
+   "width": 1672,
+   "height": 941,
+   "format": "png"
+  },
+  "type": "new"
+ },
+ "request": {
+  "kind": "images.edit",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1792x1008",
+  "quality": "medium",
+  "complexity": "high",
+  "n": 1,
+  "images": [
+   {
+    "name": "ref01-style.png",
+    "from": "images/27.png",
+    "bytes": 2103709
+   },
+   {
+    "name": "ref02-style.png",
+    "from": "images/28.png",
+    "bytes": 2045990
+   }
+  ],
+  "mask_bytes": null,
+  "prompt_chars": 5013
+ },
+ "refs": [
+  {
+   "n": 1,
+   "path": "images/27.png",
+   "role": "style",
+   "sha256": "7e2cbeade556d64de8d14cf1e1ac5f84cbd2fa90bff81a2e719fc7fed57a6520",
+   "sent_size": [
+    1280,
+    720
+   ],
+   "take": "line work, hatching, paper grain and the warm stone colours.",
+   "ignore": "the bridge, the river, the landscape."
+  },
+  {
+   "n": 2,
+   "path": "images/28.png",
+   "role": "style",
+   "sha256": "3cc01d0eeaba96c7b774a42978716c2941f55e9e552a7aa4eda35308c0f4719d",
+   "sent_size": [
+    1280,
+    720
+   ],
+   "take": "how figures, hands and cloth are drawn in this series; the night-blue tones.",
+   "ignore": "the lamp keeper himself, the lamp, the setting."
+  }
+ ],
+ "created": "2027-01-02T16:24:47Z",
+ "call_id": "20270102T162447Z-b5bdd3",
+ "status": "review",
+ "notes": [],
+ "request_id": "req_a8febb76fa894bdc9355c3bce83127fd",
+ "usage": {
+  "input_tokens": 3004,
+  "output_tokens": 1056,
+  "total_tokens": 4060,
+  "input_tokens_details": {
+   "text_tokens": 1164,
+   "image_tokens": 1840
+  }
+ },
+ "usd_estimate": 0.0522,
+ "usd_if_real": null,
+ "elapsed_s": 23.9,
+ "raw": {
+  "width": 1792,
+  "height": 1008,
+  "mode": "RGB",
+  "bytes": 3906230,
+  "sha256": "872468c00a5f6af4095dc4be2d74dab69363ef7fb20d0ba70c563da7f0ca6ee1",
+  "problems": [],
+  "file": "v001.raw.png"
+ },
+ "convert": {
+  "from": [
+   1792,
+   1008
+  ],
+  "scale": 0.93353,
+  "scaled": [
+   1673,
+   941
+  ],
+  "cropped": [
+   1,
+   0
+  ],
+  "stretch": 7e-05
+ },
+ "file": "v001.png",
+ "tech": {
+  "ok": true,
+  "problems": [],
+  "bytes": 3044650,
+  "sha256": "74a43f08fba8cb29ece9bd1d8d5465ef9fe8d95c932a67a8d3c428ba94b70eee",
+  "width": 1672,
+  "height": 941,
+  "mode": "RGB",
+  "format": "PNG",
+  "nonopaque": 0
+ }
+}
