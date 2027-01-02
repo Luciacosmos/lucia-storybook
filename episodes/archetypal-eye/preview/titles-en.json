@@ -1,0 +1,33 @@
+{
+ "model": "gpt-6.3-astra",
+ "zh": [
+  "通过星图，重新观看生命",
+  "序幕｜重新观看",
+  "第一幕｜一个寻常的早晨",
+  "第二幕｜一座熟悉的办公楼",
+  "第三幕｜父亲的钥匙",
+  "第四幕｜一本空白的计划手册",
+  "第五幕｜让我们再看一遍",
+  "第六幕｜从万千事物中感受星体的象征意义",
+  "第七幕｜打开她的星图",
+  "第八幕｜合上星图"
+ ],
+ "en": [
+  "Seeing Life Anew Through the Lens of a Chart",
+  "Prologue: Looking Again",
+  "Act 1: An Ordinary Morning",
+  "Act 2: A Familiar Office Building",
+  "Act 3: Her Father's Keys",
+  "Act 4: A Blank Planner",
+  "Act 5: Let Us Look Again",
+  "Act 6: What the Planets Symbolize in Everyday Life",
+  "Act 7: Opening Her Chart",
+  "Act 8: Closing the Chart"
+ ],
+ "usage": {
+  "in": 3079,
+  "out": 421,
+  "reason": 313,
+  "calls": 1
+ }
+}

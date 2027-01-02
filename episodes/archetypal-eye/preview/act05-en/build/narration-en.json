@@ -1,0 +1,276 @@
+{
+ "model": "gpt-6.3-astra（effort high，一步）",
+ "zh": [
+  "故事讲到这里，|让我们暂时停下来。",
+  "一家正在经历重组的公司。",
+  "一位记忆力逐渐衰退的父亲。",
+  "还有一个渐渐失去了生活目标的中年女人。",
+  "这些事情，|各自有着不同的成因。",
+  "不过今天，|让我们暂时放下对于原因的追问。",
+  "也暂时不去考虑，|她接下来应该怎么办。",
+  "只是安静地，|再看一遍这些画面。",
+  "看看在这些看似彼此无关的事情之间，|我们能否感受到某种相似之处。",
+  "一家公司之所以能够有条不紊地运转，|除了我们看得见的办公楼、桌椅和工作人员之外，|还有许多平日里不太容易被我们注意到的东西。",
+  "比如，|人与人之间的职责划分，|上下级之间的隶属关系，|以及一套大家共同遵循的办事规则。",
+  "它们如同一座建筑内部的骨架，|支撑着整个公司的日常运转。",
+  "在一个人的一生中，|也有许多这样看不见的支撑。",
+  "对于年幼的她来说，|父亲就是其中之一。",
+  "在那个她还不太了解这个世界的年纪，|父亲的经验与判断，|曾经为她提供了一份关于生活的确定感。",
+  "后来，她渐渐长大。",
+  "她开始建立自己的生活准则，|为自己设定目标，|安排未来。",
+  "一家公司的规章制度。",
+  "一个孩子眼中的父亲。",
+  "一个成年人内心深处的人生信念。",
+  "它们在形式上是如此不同，|却都在以各自的方式，|为我们的生命提供着|结构、秩序、支撑与方向。",
+  "那么，过去这一年，|这些曾经支撑着她的事物，|又发生了怎样的变化呢？",
+  "让我们回到故事开始的那个早晨。",
+  "她站在办公室的窗前，|望着远处笼罩在晨雾中的城市。",
+  "雾是一种很奇妙的东西。",
+  "它没有坚硬的形体，|也没有清晰的边界。",
+  "它只是静静地弥漫开来，|穿过街道，漫过屋顶，|萦绕在一栋栋高楼之间。",
+  "渐渐地，|那些原本轮廓分明的建筑，|开始融入同一片朦胧的白色之中。",
+  "建筑与天空之间的分界，|也变得越来越难以辨认。",
+  "如果我们将目光从窗外收回来，|再看看这个女人过去一年的生活……",
+  "我们是否也能在其中感受到这样一片雾？",
+  "它仿佛弥漫在那张反复修改的组织架构图上。",
+  "弥漫在父亲日渐模糊的记忆里。",
+  "也弥漫在她曾经清晰可见的未来。"
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "segments": [
+    "At this point in the story,",
+    "let us pause for a moment."
+   ]
+  },
+  {
+   "n": 2,
+   "segments": [
+    "A company in the midst of a reorganization."
+   ]
+  },
+  {
+   "n": 3,
+   "segments": [
+    "A father whose memory is slowly fading."
+   ]
+  },
+  {
+   "n": 4,
+   "segments": [
+    "And a woman in midlife who's gradually losing her sense of purpose."
+   ]
+  },
+  {
+   "n": 5,
+   "segments": [
+    "Each of these things",
+    "has its own causes."
+   ]
+  },
+  {
+   "n": 6,
+   "segments": [
+    "But today,",
+    "let us set aside for a moment the question of why."
+   ]
+  },
+  {
+   "n": 7,
+   "segments": [
+    "Nor do we need to ask ourselves just yet",
+    "what she should do next."
+   ]
+  },
+  {
+   "n": 8,
+   "segments": [
+    "Let us simply take a quiet moment",
+    "to look at these images again."
+   ]
+  },
+  {
+   "n": 9,
+   "segments": [
+    "Let us see if, among these seemingly unrelated events,",
+    "we can sense something they have in common."
+   ]
+  },
+  {
+   "n": 10,
+   "segments": [
+    "It takes more to keep a company running smoothly",
+    "than what we can see: the office building, the desks and chairs, the staff.",
+    "It also takes a great many things we rarely notice."
+   ]
+  },
+  {
+   "n": 11,
+   "segments": [
+    "For instance,",
+    "how responsibilities are divided up,",
+    "who reports to whom,",
+    "and the rules everyone follows to get things done."
+   ]
+  },
+  {
+   "n": 12,
+   "segments": [
+    "Like the framework inside a building,",
+    "they support everything the company does from day to day."
+   ]
+  },
+  {
+   "n": 13,
+   "segments": [
+    "Over the course of a lifetime,",
+    "we too rely on many such unseen supports."
+   ]
+  },
+  {
+   "n": 14,
+   "segments": [
+    "When she was little,",
+    "her father was one of them."
+   ]
+  },
+  {
+   "n": 15,
+   "segments": [
+    "When she was still so young and knew so little about the world,",
+    "her father's experience and judgment",
+    "gave her a sense of certainty about life."
+   ]
+  },
+  {
+   "n": 16,
+   "segments": [
+    "In time, she grew up."
+   ]
+  },
+  {
+   "n": 17,
+   "segments": [
+    "She began to develop her own set of principles to live by,",
+    "to set her own goals",
+    "and to plan for the future."
+   ]
+  },
+  {
+   "n": 18,
+   "segments": [
+    "A company's rules and regulations."
+   ]
+  },
+  {
+   "n": 19,
+   "segments": [
+    "A father seen through a child's eyes."
+   ]
+  },
+  {
+   "n": 20,
+   "segments": [
+    "An adult's deepest convictions about life."
+   ]
+  },
+  {
+   "n": 21,
+   "segments": [
+    "They take such different forms,",
+    "yet each in its own way",
+    "gives our lives",
+    "structure, order, support and direction."
+   ]
+  },
+  {
+   "n": 22,
+   "segments": [
+    "So, over the past year,",
+    "what of the things that once supported her?",
+    "How have they changed?"
+   ]
+  },
+  {
+   "n": 23,
+   "segments": [
+    "Let us go back to the morning our story began."
+   ]
+  },
+  {
+   "n": 24,
+   "segments": [
+    "She's standing by the office window,",
+    "looking out at the city in the distance, shrouded in morning fog."
+   ]
+  },
+  {
+   "n": 25,
+   "segments": [
+    "Fog is a curious thing."
+   ]
+  },
+  {
+   "n": 26,
+   "segments": [
+    "It has no solid form,",
+    "no clear boundaries."
+   ]
+  },
+  {
+   "n": 27,
+   "segments": [
+    "It simply spreads in silence,",
+    "drifting through the streets and over the rooftops,",
+    "lingering among the tall buildings."
+   ]
+  },
+  {
+   "n": 28,
+   "segments": [
+    "Little by little,",
+    "the buildings, once so sharply outlined,",
+    "begin to merge into a single white haze."
+   ]
+  },
+  {
+   "n": 29,
+   "segments": [
+    "And the line between the buildings and the sky",
+    "grows harder and harder to make out."
+   ]
+  },
+  {
+   "n": 30,
+   "segments": [
+    "If we turn from the view outside the window",
+    "and look again at the past year of this woman's life,"
+   ]
+  },
+  {
+   "n": 31,
+   "segments": [
+    "can we sense something of that same fog there, too?"
+   ]
+  },
+  {
+   "n": 32,
+   "segments": [
+    "It seems to spread across that org chart, redrawn so many times."
+   ]
+  },
+  {
+   "n": 33,
+   "segments": [
+    "It spreads through her father's fading memories."
+   ]
+  },
+  {
+   "n": 34,
+   "segments": [
+    "And it spreads across the future she could once see so clearly."
+   ]
+  }
+ ]
+}

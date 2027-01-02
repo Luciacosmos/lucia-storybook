@@ -1,0 +1,121 @@
+{
+ "model": "gpt-6.3-astra（effort high，一步）",
+ "zh": [
+  "也是在这一年，|她开始频繁地往父母家里跑。",
+  "父亲的记忆力越来越差了。",
+  "有一天下午，|她接到了一个陌生人的电话。",
+  "父亲在离家不远的|一条街道上迷了路。",
+  "她赶到的时候，|父亲正坐在路边的一张长椅上，|手里紧紧地攥着|一串家门的钥匙。",
+  "看见她来了，|老人有些不好意思地笑了笑。",
+  "他说，这几条路，|看起来怎么都那么像呢？",
+  "那是一条她再熟悉不过的街道。",
+  "小时候，每天放学，|父亲都会牵着她的手，|从这里走回家。",
+  "在她童年的记忆里，|父亲似乎什么都知道。",
+  "他知道应该走哪一条路，|知道坏了的东西应该怎样修理，|也知道遇到困难的时候|应该怎么办。",
+  "即使后来她长大了，|有了自己的家庭和事业，|每当人生中遇到一些|难以抉择的事情时，|她依然习惯于|给父亲打一个电话。",
+  "那天下午，|她接过父亲手里的钥匙，|牵着他的手，|沿着那条走过无数次的街道，|慢慢地往家走。"
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "segments": [
+    "That same year,",
+    "she started going over to her parents' house more and more often."
+   ]
+  },
+  {
+   "n": 2,
+   "segments": [
+    "Her father's memory was getting worse."
+   ]
+  },
+  {
+   "n": 3,
+   "segments": [
+    "One afternoon,",
+    "she got a call from a stranger."
+   ]
+  },
+  {
+   "n": 4,
+   "segments": [
+    "Her father was on a street not far from home,",
+    "and he'd lost his way."
+   ]
+  },
+  {
+   "n": 5,
+   "segments": [
+    "When she got there,",
+    "her father was sitting on a bench by the side of the road,",
+    "his hand clenched tight",
+    "around a set of house keys."
+   ]
+  },
+  {
+   "n": 6,
+   "segments": [
+    "When he saw her,",
+    "he gave her a sheepish smile."
+   ]
+  },
+  {
+   "n": 7,
+   "segments": [
+    "He said, \"How come these streets",
+    "all look so much alike?\""
+   ]
+  },
+  {
+   "n": 8,
+   "segments": [
+    "She knew that street by heart."
+   ]
+  },
+  {
+   "n": 9,
+   "segments": [
+    "When she was little, every day after school,",
+    "her father would take her by the hand",
+    "and walk her home along this very street."
+   ]
+  },
+  {
+   "n": 10,
+   "segments": [
+    "In her memories of childhood,",
+    "her father seemed to know everything."
+   ]
+  },
+  {
+   "n": 11,
+   "segments": [
+    "He knew which way to go,",
+    "he knew how to fix things when they broke,",
+    "and when things got difficult,",
+    "he knew what to do."
+   ]
+  },
+  {
+   "n": 12,
+   "segments": [
+    "Even after she'd grown up",
+    "and had a family and a career of her own,",
+    "whenever she came to a point in her life",
+    "where she faced a difficult choice,",
+    "she'd still do what she'd always done",
+    "and give her father a call."
+   ]
+  },
+  {
+   "n": 13,
+   "segments": [
+    "That afternoon,",
+    "she took the keys from her father's hand,",
+    "took his hand in hers,",
+    "and along that street they'd walked countless times before,",
+    "they slowly made their way home."
+   ]
+  }
+ ]
+}

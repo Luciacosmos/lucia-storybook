@@ -1,0 +1,205 @@
+{
+ "model": "gpt-6.3-astra（effort high，一步）",
+ "zh": [
+  "我们是否都有过|这样的经验？",
+  "有时候，|认识一个人很多年之后，|我们会在某一个不经意的瞬间，|突然发现，|原来他还有这样的一面。",
+  "有时候，|一本年轻时读过的书，|多年以后重新翻开，|同样的文字，|却读出了许多当年未曾领会的意味。",
+  "我们自己的生命，|也常常如此。",
+  "有些事情，|在发生的时候，|我们并不知道|它们对于自己意味着什么。",
+  "直到许多年以后，|当我们重新回望，|才渐渐看清，|那些曾经散落在岁月里的、|看似毫不相干的人与事，|彼此之间|竟然有着如此微妙的联系。",
+  "有时候，|只是观看的角度发生了变化，|我们便能在那些早已熟悉的事物之间，|发现一些过去未曾察觉的秩序与规律。",
+  "而占星学，|恰恰为我们提供了|这样一种观看生命的视角。",
+  "一种新的观看方式，|或许也会渐渐改变|我们理解自己、|理解这个世界，|乃至度过这一生的方式。",
+  "让我们从|一个平凡的女人的故事讲起。",
+  "那天早晨，|城里起了很大的雾。",
+  "从办公室的窗户望出去，|往日清晰可见的高楼，|只剩下了一些模模糊糊的轮廓。",
+  "她站在窗前，|手里端着一杯刚刚冲好的咖啡。",
+  "在这座办公楼里，|她已经工作了十五年。",
+  "十五年前，|她还是一个刚刚入职的年轻姑娘。",
+  "如今，|她已经四十三岁，|是一个部门的主管，|也是两个孩子的母亲。",
+  "这些年来，|她一直很努力地经营着自己的生活。",
+  "每年年初，|她都会为自己准备|一本新的计划手册。",
+  "她尤其喜欢在年末的时候，|翻看那些写得满满当当的纸页，|看看自己是如何|一步一步地，|走到了今天。",
+  "她也一直相信，|只要这样走下去，|未来的生活，|大致会是她所期望的样子。",
+  "然而，|最近这一年，|有些事情开始变得|不那么确定了。"
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "segments": [
+    "Haven't we all",
+    "had an experience like this?"
+   ]
+  },
+  {
+   "n": 2,
+   "segments": [
+    "Sometimes,",
+    "after knowing someone for years,",
+    "when we least expect it,",
+    "we suddenly discover",
+    "a side of them we've never seen before."
+   ]
+  },
+  {
+   "n": 3,
+   "segments": [
+    "Sometimes,",
+    "when we pick up a book we read when we were young",
+    "and open it again years later,",
+    "we find in the very same words",
+    "a wealth of meaning we missed the first time."
+   ]
+  },
+  {
+   "n": 4,
+   "segments": [
+    "Our own lives",
+    "are often like that, too."
+   ]
+  },
+  {
+   "n": 5,
+   "segments": [
+    "Some things happen to us,",
+    "and at the time,",
+    "we have no idea",
+    "what they mean to us."
+   ]
+  },
+  {
+   "n": 6,
+   "segments": [
+    "It's only many years later,",
+    "when we look back,",
+    "that we slowly come to see",
+    "how, scattered across the years,",
+    "people and events that seemed entirely unrelated",
+    "were connected to one another",
+    "in surprisingly subtle ways."
+   ]
+  },
+  {
+   "n": 7,
+   "segments": [
+    "Sometimes,",
+    "all it takes is a change of perspective",
+    "for us to see, among things we've long been familiar with,",
+    "an order and a pattern we never noticed before."
+   ]
+  },
+  {
+   "n": 8,
+   "segments": [
+    "And astrology",
+    "offers us just such",
+    "a way of seeing life."
+   ]
+  },
+  {
+   "n": 9,
+   "segments": [
+    "A new way of seeing",
+    "may gradually change",
+    "how we understand ourselves,",
+    "how we understand the world,",
+    "and even how we live our lives."
+   ]
+  },
+  {
+   "n": 10,
+   "segments": [
+    "Let us begin with",
+    "the story of an ordinary woman."
+   ]
+  },
+  {
+   "n": 11,
+   "segments": [
+    "That morning,",
+    "a thick fog had settled over the city."
+   ]
+  },
+  {
+   "n": 12,
+   "segments": [
+    "From the office window,",
+    "the tall buildings she could usually see so clearly",
+    "were little more than vague outlines."
+   ]
+  },
+  {
+   "n": 13,
+   "segments": [
+    "She stood by the window,",
+    "a cup of freshly brewed coffee in her hands."
+   ]
+  },
+  {
+   "n": 14,
+   "segments": [
+    "She'd worked in this office building",
+    "for fifteen years."
+   ]
+  },
+  {
+   "n": 15,
+   "segments": [
+    "Fifteen years earlier,",
+    "she was a young woman just starting out at the company."
+   ]
+  },
+  {
+   "n": 16,
+   "segments": [
+    "Now,",
+    "at forty three,",
+    "she was a department head",
+    "and the mother of two children."
+   ]
+  },
+  {
+   "n": 17,
+   "segments": [
+    "Over the years,",
+    "she'd worked hard to build a life for herself."
+   ]
+  },
+  {
+   "n": 18,
+   "segments": [
+    "At the start of every year,",
+    "she'd get herself",
+    "a new planner."
+   ]
+  },
+  {
+   "n": 19,
+   "segments": [
+    "At the end of the year, she especially loved",
+    "to leaf through those pages, filled from top to bottom,",
+    "and see how,",
+    "step by step,",
+    "she'd made her way to where she was."
+   ]
+  },
+  {
+   "n": 20,
+   "segments": [
+    "And she'd always believed",
+    "that if she kept going like this,",
+    "the life ahead of her",
+    "would be much as she'd hoped."
+   ]
+  },
+  {
+   "n": 21,
+   "segments": [
+    "But",
+    "over the past year,",
+    "some things had begun to feel",
+    "a little less certain."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "model": "gpt-6.3-astra（effort high，一步）",
+ "zh": [
+  "半年前，|她所在的公司|被一家新的集团收购了。",
+  "几位共事多年的领导相继离职，|公司的组织架构图|也已经更换了好几个版本。",
+  "有一天下午，|她拿着一份需要审批的文件，|在几个部门之间|来来回回地跑了好几趟。",
+  "过去，|这样一份文件应该交给谁，|经过哪些人的签字，|她几乎闭着眼睛都能说出来。",
+  "可是那一天，|每个人都告诉她，|这件事情如今|已经不再归自己负责了。",
+  "至于究竟应该由谁来负责，|却没有人能够给她|一个确切的答复。",
+  "去年年底，|老上司曾经和她谈起过|一次晋升的事情。",
+  "如今，|那位上司已经离开了公司。",
+  "那次谈话，|也仿佛从来没有发生过一样。"
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "segments": [
+    "Six months earlier,",
+    "the company she worked for",
+    "had been taken over by a new corporate group."
+   ]
+  },
+  {
+   "n": 2,
+   "segments": [
+    "One by one, several senior managers she'd worked with for years had left,",
+    "and the company's org chart",
+    "had been redrawn several times."
+   ]
+  },
+  {
+   "n": 3,
+   "segments": [
+    "One afternoon,",
+    "carrying a document that needed approval,",
+    "she went from one department to another",
+    "and back again, several times over."
+   ]
+  },
+  {
+   "n": 4,
+   "segments": [
+    "In the past,",
+    "if you'd asked her who should get a document like that",
+    "and whose signatures it needed,",
+    "she could have told you in her sleep."
+   ]
+  },
+  {
+   "n": 5,
+   "segments": [
+    "But that day,",
+    "everyone she spoke to told her",
+    "that sort of thing",
+    "was no longer their responsibility."
+   ]
+  },
+  {
+   "n": 6,
+   "segments": [
+    "And as for whose responsibility it was,",
+    "no one could give her",
+    "a definite answer."
+   ]
+  },
+  {
+   "n": 7,
+   "segments": [
+    "At the end of the previous year,",
+    "her longtime boss had spoken to her",
+    "about a promotion."
+   ]
+  },
+  {
+   "n": 8,
+   "segments": [
+    "Now,",
+    "her boss had left the company."
+   ]
+  },
+  {
+   "n": 9,
+   "segments": [
+    "And that conversation",
+    "might as well never have happened."
+   ]
+  }
+ ]
+}

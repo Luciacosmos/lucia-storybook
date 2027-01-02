@@ -14,5 +14,7 @@ Lucia 定的做法：文稿用 GPT 翻译（gpt-6.1-terra 初译 + gpt-6.1-sol �
 
 英文一般比中文短 10%–25%。每句录音在标点的停顿处切开，每块放在中文版同一条字幕的时刻，所以画面时刻、全长和中文版一样，整集播放器（`preview/episode-en`）里裁剪和取景对位的数字可以照抄中文版。
 
+新集《通过星图，重新观看生命》（2027-01-02）：Lucia 要「GPT 的最高能力的模型」，文稿改用 `translate_episode.py`（gpt-6.3-astra 一步，前面各幕的英文带着往下翻；影片介绍和术语在 `context-archetypal-eye.txt`）。八份 `episodes/archetypal-eye/preview/<幕>-en/build/narration-en.json` + `titles-en.json`；对照稿 `script-en.md` 和沙盒对照页由 `review_page_archetypal_eye.py` 生成。只有文稿，还没配音、没做英文版画面。
+
 第一集：`act01-v2-en`（第一幕试片，Lucia 2026-12-29 看过说可以）、`act01-v2-ending-en`（整集里用的第一幕）、`act02-red-shawl-clock-en` … `act07-red-shawl-en`、`episode-en`。
 第五幕第 3 句在中文版里是把英文原句再念一遍，英文版这一句不出声、不出字幕。
