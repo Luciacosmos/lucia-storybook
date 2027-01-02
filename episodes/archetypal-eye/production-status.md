@@ -14,7 +14,7 @@
 | 05 | 让我们再看一遍 | 原第五、六、七幕 | [分镜](storyboard-act05.md) 与 [要图单](art-requests/act05.md) 已按决定同步；N26 已[验收通过](storyboard-act05-art-check.md)，原画齐备，[试片已交](preview/act05/README.md)，待 Lucia 审看 |
 | 06 | 从万千事物中，感受原型 | 原第八、九幕 | [分镜](storyboard-act06.md)、[要图单](art-requests/act06.md)；六张原画[全部验收通过](storyboard-act06-art-check.md)；[试片已交](preview/act06/README.md)，并接成[序幕到第六幕](preview/act00-06/README.md)一段，待 Lucia 审看 |
 | 07 | 打开她的星图 | 原第十、十一幕 | [分镜](storyboard-act07.md)、[要图单](art-requests/act07.md) 已交，已按 Lucia 确认方案修订；N32 三张[验收通过](storyboard-act07-art-check.md)；[试片已交](preview/act07/README.md)，并接成[序幕到第七幕](preview/act00-07/README.md)一段，待 Lucia 审看 |
-| 08 | 合上星图 | 原第十二幕 | [分镜](storyboard-act08.md)与[要图单](art-requests/act08.md)草稿已交；[制作检查](storyboard-act08-check.md)已交，Lucia 三件已定（见报告第十一节），待同步源稿并画 N33、M04、M05 |
+| 08 | 合上星图 | 原第十二幕 | [分镜](storyboard-act08.md)与[要图单](art-requests/act08.md)已按[检查及决定](storyboard-act08-check.md)同步，先试 M05 |
 
 第四幕原画结论以 [复验报告第十四节](storyboard-act04-art-check.md) 为准（d71017d）；25.png 头部与倒影复修通过，框外差异为 0。
 
@@ -56,6 +56,6 @@
 
 ## 当前任务：第八幕（08）合上星图
 
-- [13 镜分镜](storyboard-act08.md) · [要图单](art-requests/act08.md)。沿用原第十二幕旁白和留白，分镜草稿待审，动画待制作。
+- [13 镜分镜](storyboard-act08.md) · [要图单](art-requests/act08.md)。沿用原第十二幕旁白和留白，分镜已按检查报告修订，动画待制作。
 - Lucia 确认从红披肩女子阅读、观察和思考的视角收尾。接 G12 试片末帧，先按乙案让脸与暖窗同留。最后从窗前女子退到 P12 右页，读者合起绘本，抬头回到 P01 的山谷。
-- 现成 13 份。拟新画 N33 神话递线，局改 M04 肩后合书、M05 山坡远景，均未画。先核对收圆、钥匙与笔并置、右页回拉、合书与仰望衔接及手机横屏。
+- 现成 13 份。拟新画 N33 神话递线，局改 M04 肩后合书、M05 山坡远景，均未画。先用 GPT Image API 试 M05 一张，核对合书效果、框外差异和费用。N33、M04 暂缓。
