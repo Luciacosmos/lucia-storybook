@@ -95,55 +95,61 @@ jobs:
       - Changing the sleeve or the dress folds outside the blemish.
 
   - id: N33
+    # v001（2027-01-02）是写实画法，Lucia 看后说「缺乏神话的感觉，无法与普通生活画面区分」，同意改成古希腊陶瓶画的样子。
+    # v001 的提示词原样存在 art-candidates/act08/N33/v001.prompt.md。下面是 v002 用的。
     shot: H09
     type: new
-    title: 神话：阿里阿德涅把线团递给忒修斯
+    title: 神话：阿里阿德涅把线团递给忒修斯（古希腊陶瓶画风格）
     status: pending
     adopt_as: images/33.png
     api_size: 1792x1008
     narration: 渐渐地，我们开始在一部电影里，在一个古老的神话中，……辨认出这些熟悉的身影。
     brief: |
-      一幅独立的古希腊神话插画，画满幅。迷宫入口：左边的阿里阿德涅把一团赭红色的线递给右边即将入内的忒修斯，
-      两只手将接未接，线头垂下。近处暖色石墙，忒修斯身后的回廊折入靛蓝暗处。手和线团在 (795,505) 附近（横 47.5%、纵 54%），
-      线团直径约 110–140 像素（画宽的 7–8%）。脸和手在字幕线以上，y 750（80%）以下不放要紧的东西。
-      不画银幕边、影院、文字。先缩在银幕里看（0.6 倍），所以线团要和底色分明，两手之间留空。服饰和建筑从简。
+      画成古希腊陶瓶画的样子，让它一眼就和片中的日常画面分开：人物纯侧面、平涂、勾线、略带程式化；只用三四种颜色
+      （浅赤陶色的底、墨黑、米白，线团是唯一的亮红）；迷宫不画成真实的石廊，画成忒修斯身后的一大块回纹；上下各一条细回纹边饰。
+      构图不变：左边阿里阿德涅递线团，右边忒修斯伸手，两手将接未接，线头垂下；两手之间的空当在 (795,505) 附近（横 47.5%、纵 54%），
+      线团直径约 110–140 像素。脸和手在字幕线以上，y 750（80%）以下只有边饰。仍保留这一系列的细线和纸纹。
     scene: |
-      A standalone illustration of an ancient Greek myth, at the entrance of the labyrinth. On the left stands a young
-      woman (Ariadne) in a simple long pale chiton, dark hair bound up with a ribbon; on the right a young man
-      (Theseus) in a short plain tunic with a cloak over one shoulder, about to step into the dark passage behind him.
-      She is holding out a ball of ochre-red thread to him with one hand; his open hand reaches towards it — the two
-      hands are close but NOT yet touching, with a clear gap of background between them. A loose end of the red
-      thread hangs down from the ball in a gentle curve. Both look at the ball, calm and serious: she is giving him a
-      way to come back.
-      Near us, on the left and along the bottom, warm sunlit sandstone blocks of the labyrinth wall and a plain
-      threshold. Behind Theseus, on the right, the stone corridor turns and falls into deep indigo shadow. Simple,
-      plain architecture and clothing; no ornament.
+      The myth of Ariadne and Theseus at the entrance of the labyrinth, drawn in the manner of an ANCIENT GREEK VASE
+      PAINTING (Attic black-figure / white-ground style) — it must look like a painted scene on an ancient vessel or
+      frieze, clearly NOT like a realistic everyday scene.
+      On the left stands Ariadne in strict profile facing right, in a long pleated chiton, hair bound up with a
+      ribbon; on the right Theseus in strict profile facing left, in a short tunic with a cloak. She holds out a
+      ball of thread in one hand; his open hand reaches towards it — the two hands are close but NOT touching, with a
+      clear gap of plain ground between them. A loose end of the thread hangs down from the ball in one elegant curve.
+      The figures are flat, stylised silhouettes with fine incised inner lines (hair, pleats, eyes, fingers): archaic
+      almond eyes, simple noble profiles, no realistic shading, no cast shadows, no perspective depth.
+      Behind Theseus, filling the right third of the picture, the labyrinth is shown as a large square MEANDER
+      (Greek key) maze pattern drawn in black lines — a symbol of the labyrinth, not a real corridor.
+      A narrow band of meander ornament runs along the top edge and another along the bottom edge, like the borders
+      on a vase.
     composition: |
-      Wide 16:9 picture, both figures seen from about the knees up, in profile or three-quarter view, facing each
-      other. The ball of thread and the two hands are the centre of the picture: the ball sits just left of the
-      horizontal centre (about 47% across) and slightly below the vertical centre (about 54% down). The ball is about
-      7–8% of the picture width in diameter. Behind the ball and the gap between the hands the background is a plain,
-      fairly dark tone so that the ochre-red ball stands out clearly even when the picture is shown small.
-      Both faces are in the upper half. Keep the lowest fifth of the picture free of anything important (only stone
-      floor and the lower part of the clothes there). No frame, no border.
+      Wide 16:9 frieze. Both figures are shown full-length or from the knees up, standing on the lower ornament band
+      as a ground line, facing each other across the centre. The gap between the two hands and the ball of thread are
+      the centre of the picture: the ball sits just left of the horizontal centre (about 45% across) and slightly
+      below the vertical centre (about 54% down); it is about 7–8% of the picture width in diameter. The area around
+      the ball and the hands is plain ground with nothing else in it.
+      Both heads are in the upper half. The lowest fifth of the picture holds only the figures' lower garments, the
+      ground line and the bottom ornament band. No frame other than the two ornament bands; the picture fills the
+      whole canvas (do not draw a vase, a pot shape, a museum or a photograph of an object).
     continuity: |
-      Same series style as the reference pictures: fine woodcut-like line work with hatching, visible paper grain,
-      muted palette — warm sandstone ochres on the left, deep indigo blue on the right, the ochre-red thread the
-      strongest colour accent.
+      LIMITED PALETTE, flat colours: a pale warm terracotta-buff ground (like fired clay), glossy ink-black for the
+      figures' hair, cloak, maze pattern and ornament, warm cream-white for Ariadne's skin and chiton (as women are
+      shown in black-figure painting), terracotta-brown for Theseus' skin. The ball of thread and its hanging end are
+      a saturated deep red — the ONLY saturated colour in the picture — outlined in black so that it stands out
+      clearly even when the picture is shown very small.
+      Keep the fine hand-drawn line quality and the visible paper grain of the reference picture, so that it still
+      belongs to the same illustrated series; slight irregularity of an old painted surface is welcome.
     avoid:
-      - A minotaur, monsters, weapons being drawn, blood, or any other figures.
-      - A cinema screen, curtain, audience, frame or border.
+      - Realistic modelling, chiaroscuro, sunlight and cast shadows, photographic or cinematic depth, realistic stone walls.
+      - A minotaur, monsters, weapons, blood, or any other figures.
+      - A drawn vase or pot outline, handles, a museum display, cracks that break the figures.
+      - Greek letters or any inscriptions.
       - The two hands touching or overlapping; the ball hidden by a hand.
-      - Ornate temples, columns with rich capitals, jewellery, elaborate patterns on the clothes.
-      - Anything important in the lowest fifth of the picture.
+      - Any other saturated colour (no blue, no green, no gold).
     refs:
-      - path: images/27.png
+      - path: images/30.png
         role: style
-        take: line work, hatching, paper grain and the warm stone colours.
-        ignore: the bridge, the river, the landscape.
-        take_zh: 只取线条、纸纹和暖色石头的画法；不取石桥和风景。
-      - path: images/28.png
-        role: style
-        take: how figures, hands and cloth are drawn in this series; the night-blue tones.
-        ignore: the lamp keeper himself, the lamp, the setting.
-        take_zh: 只取这一系列画人物、手和衣料的方式和夜蓝色调；不取守灯人、灯和场景。
+        take: only the fine line quality and the visible warm paper grain of this series.
+        ignore: the bowl, the water, the pigment, the colours and the realistic shading.
+        take_zh: 只取这一系列的细线和暖色纸纹；不取碗、水、颜料、配色和写实的明暗。

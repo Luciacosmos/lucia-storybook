@@ -1,0 +1,107 @@
+{
+ "version": "v002",
+ "job": "N33",
+ "act": "act08",
+ "episode": "archetypal-eye",
+ "shot": "H09",
+ "type": "new",
+ "mock": false,
+ "fingerprint": "cc137753dad861c8d7273c7696fd58c5aa419fb71c6d3eaef3e0ca7a55506c18",
+ "params": {
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "medium",
+  "complexity": "high",
+  "api_size": "1792x1008",
+  "output": {
+   "width": 1672,
+   "height": 941,
+   "format": "png"
+  },
+  "type": "new"
+ },
+ "request": {
+  "kind": "images.edit",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1792x1008",
+  "quality": "medium",
+  "complexity": "high",
+  "n": 1,
+  "images": [
+   {
+    "name": "ref01-style.png",
+    "from": "images/30.png",
+    "bytes": 1586440
+   }
+  ],
+  "mask_bytes": null,
+  "prompt_chars": 5700
+ },
+ "refs": [
+  {
+   "n": 1,
+   "path": "images/30.png",
+   "role": "style",
+   "sha256": "7928236c7ca79a6689b0d8228efe39727076f4dd7891500008bd959fea5c1679",
+   "sent_size": [
+    1280,
+    720
+   ],
+   "take": "only the fine line quality and the visible warm paper grain of this series.",
+   "ignore": "the bowl, the water, the pigment, the colours and the realistic shading."
+  }
+ ],
+ "created": "2027-01-02T16:30:00Z",
+ "call_id": "20270102T163000Z-ea5bdf",
+ "status": "review",
+ "notes": [],
+ "request_id": "req_dc98dbd432e8404c9b3c21c8a7104f7e",
+ "usage": {
+  "input_tokens": 2239,
+  "output_tokens": 1056,
+  "total_tokens": 3295,
+  "input_tokens_details": {
+   "text_tokens": 1319,
+   "image_tokens": 920
+  }
+ },
+ "usd_estimate": 0.0456,
+ "usd_if_real": null,
+ "elapsed_s": 22.0,
+ "raw": {
+  "width": 1792,
+  "height": 1008,
+  "mode": "RGB",
+  "bytes": 3683237,
+  "sha256": "a0e4a499c195bf3de8df1cfd199e7cc87c64522f5502e9136d2c1ec2362088c4",
+  "problems": [],
+  "file": "v002.raw.png"
+ },
+ "convert": {
+  "from": [
+   1792,
+   1008
+  ],
+  "scale": 0.93353,
+  "scaled": [
+   1673,
+   941
+  ],
+  "cropped": [
+   1,
+   0
+  ],
+  "stretch": 7e-05
+ },
+ "file": "v002.png",
+ "tech": {
+  "ok": true,
+  "problems": [],
+  "bytes": 2872818,
+  "sha256": "fbc2d73bc0509ffdbc0d99b671cbb187b7f2a9d9f909b4c5d8063a4a3db31c8b",
+  "width": 1672,
+  "height": 941,
+  "mode": "RGB",
+  "format": "PNG",
+  "nonopaque": 0
+ }
+}
