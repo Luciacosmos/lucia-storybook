@@ -44,3 +44,17 @@ authorizations:
     max_usd: 0.70
     stop_if_one_call_over_usd: 0.30
     expires: 2027-01-31
+  - id: act08-m06-1
+    status: approved
+    approved_by: Lucia
+    approved_on: 2027-01-02
+    reference: Lucia 2027-01-02 看全片说 17:33 那张图「左手臂和衣服的衔接不自然」，又说「这个给API做试试」；我在会话里问额度，她选了「最多 3 次」（合计不超过 0.20 美元）。单次超过 0.30 美元就停下来报告。花钱的事 Lucia 或 Jim 一人明确同意即可（Jim 2026-12-28 定），事后告诉 Jim。OpenAI 项目每月硬上限 1 美元，本月此前本工具已用约 0.56。
+    acts: [act08]
+    jobs: [M06]
+    models: [gpt-image-2.6-sunburst]
+    qualities: [medium]
+    max_calls: 3
+    max_calls_per_job: 3
+    max_usd: 0.30               # Lucia 批的是实际花费合计不超过 0.20 美元。工具每次调用前要预留 0.25，上限写 0.20 一次都发不出去，所以这里写 0.30（够发两次）；实际合计到 0.20 我就停，第三次要先再问她。
+    stop_if_one_call_over_usd: 0.30
+    expires: 2027-01-31

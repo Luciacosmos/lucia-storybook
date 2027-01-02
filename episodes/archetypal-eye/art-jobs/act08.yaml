@@ -94,6 +94,44 @@ jobs:
       - Bright highlights.
       - Changing the sleeve or the dress folds outside the blemish.
 
+  - id: M06
+    # 2027-01-02 Lucia 看全片（新版 17:33）：「那张图左手臂和衣服的衔接不自然」。R11 里左手从头发后面伸出来，手腕是光的，没有袖子。
+    shot: H11（合书之前，摊开的书）
+    type: edit
+    title: 肩后近景（书摊开）：左手腕加上深蓝毛衣的袖口
+    status: pending
+    adopt_as: images/M06.png
+    narration: 有时候，我们所生活的世界，尚未发生任何改变。
+    brief: |
+      母图是 R11（ep02-yogacara-world/images/act01-red-shawl/01.png）。只改左手腕：从头发右缘到手掌根之间那一小段光着的手腕
+      （约 x 632–690、y 225–325），画成和右手、和 M04 一样的深蓝色针织袖子，带一圈罗纹袖口。手指、书、头发、披肩都不动。
+    base: ../ep02-yogacara-world/images/act01-red-shawl/01.png
+    pad: 96
+    feather: 3
+    region:
+      - polygon: [[636, 214], [668, 222], [700, 262], [712, 300], [690, 330], [640, 334], [626, 300], [628, 250]]
+    scene: |
+      An enlarged detail of a night scene seen from above and behind: on the left the back of a woman's head with short
+      dark wavy hair; her LEFT hand reaches out from behind her hair towards the upper right and rests on the left edge
+      of an open book with cream pages; below is the lap of her dark speckled blue knitted dress.
+      Problem to repair: the short piece of bare wrist and forearm between the edge of her hair and the base of her palm
+      looks as if the hand grew straight out of the hair. Repaint ONLY this piece so that the wrist is covered by the
+      long SLEEVE of her dark speckled blue knitted dress: the sleeve comes out from behind the hair, follows the
+      direction of the forearm towards the hand, and ends in a neat ribbed cuff at the wrist, just before the base of
+      the palm. The hand itself (palm, thumb, all fingers) stays exactly as it is, bare skin, emerging from the cuff.
+    composition: |
+      The sleeve is as wide as a forearm in a knitted sleeve (a little wider than the wrist), with a clear cuff band
+      about one finger-width wide across the wrist. Nothing else is added. The fingers and the book are not moved.
+    continuity: |
+      Same woodcut-like fine line work and paper grain. The sleeve is the same dark speckled blue knit as the dress
+      in the lap below it (dark navy-blue with tiny lighter flecks), slightly lit on its upper side by the warm light
+      from the pages. Hair strands may overlap the beginning of the sleeve naturally.
+    avoid:
+      - Bare skin between the hair and the cuff.
+      - Changing, moving or redrawing the fingers, the thumb or the book edge.
+      - A red sleeve, a white cuff, a bracelet, a watch or any jewellery.
+      - Bright highlights.
+
   - id: N33
     # v001（2027-01-02）是写实画法，Lucia 看后说「缺乏神话的感觉，无法与普通生活画面区分」，同意改成古希腊陶瓶画的样子。
     # v001 的提示词原样存在 art-candidates/act08/N33/v001.prompt.md。下面是 v002 用的。
