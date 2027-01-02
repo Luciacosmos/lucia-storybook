@@ -21,7 +21,7 @@
   var NEP = 'M0,-10V10M-5,5.5H5M-7,-10C-7,-3 -4,0 0,0C4,0 7,-3 7,-10M-8.6,-8L-7,-10L-5.4,-8M5.4,-8L7,-10L8.6,-8M-1.6,-8L0,-10L1.6,-8';
 
   /* 星图（和第七幕同一套：两圈 285、210，12 个刻度，四分相虚线，土星在左、海王星在上）。mono 给颜色就全用这一种颜色 */
-  function chart(parent, mono) {
+  function chart(parent, mono, bare) {      // bare：印在书页上的那一张，符号底下不垫纸色
     var g = el('g', {}, parent), ink = mono || INK, red = mono || RED;
     el('circle', { cx: CX, cy: CY, r: 285, fill: 'none', stroke: ink, 'stroke-width': mono ? 2.4 : 3, 'stroke-opacity': mono ? 0.9 : 0.75 }, g);
     el('circle', { cx: CX, cy: CY, r: 210, fill: 'none', stroke: ink, 'stroke-width': mono ? 1.8 : 2.2, 'stroke-opacity': mono ? 0.8 : 0.6 }, g);
@@ -32,7 +32,7 @@
     el('line', { x1: 686, y1: 390, x2: 836, y2: 240, stroke: red, 'stroke-width': mono ? 3 : 4, 'stroke-dasharray': '15 9', 'stroke-linecap': 'round' }, g);
     el('circle', { cx: 686, cy: 390, r: 6.5, fill: red }, g); el('circle', { cx: 836, cy: 240, r: 6.5, fill: red }, g);
     [[SAT, 626, 390, 'rgb(142,61,34)'], [NEP, 836, 105, 'rgb(50,93,120)']].forEach(function (q) {
-      if (!mono) el('path', { d: q[0], fill: 'none', stroke: '#f1e1c2', 'stroke-width': 4.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', transform: 'translate(' + q[1] + ',' + q[2] + ') scale(3)' }, g);   // 压住底下的圈线
+      if (!mono && !bare) el('path', { d: q[0], fill: 'none', stroke: '#f1e1c2', 'stroke-width': 4.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', transform: 'translate(' + q[1] + ',' + q[2] + ') scale(3)' }, g);   // 压住底下的圈线
       el('path', { d: q[0], fill: 'none', stroke: mono || q[3], 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', transform: 'translate(' + q[1] + ',' + q[2] + ') scale(3)' }, g);
     });
     return g;
@@ -121,6 +121,7 @@
     };
   };
 
+  /* 书的左页印着那张星图（和 H01 合上的是同一张）：R04 左页正中 (552,390)、0.7 倍；R11 左页按透视 (822,236)、0.21 倍 */
   var PAGE = [858, 241, 520, 293];                                                   // R04 右页上贴画的位置（和序幕 P12 同一处）
   var DESK = [view(M.z09, 557, 0, 1.5), view(M.z09 + 1.9, 400, 314, 1.5)], SHD = [view(0, 420, 0, 1.5)];
   var SHOTS = [
@@ -137,9 +138,9 @@
     { n: 'H09d', img: 'n05', t0: M.z16c, fade: 0.8, cam: [view(C(16, 5) - 0.4, 730, 135, 1.78), [L(17).s0 - 0.6, 1254, 400, 2.0]] },   // 书架（不横移，句尾推向星扣）
     { n: 'H10a', img: 'n3w', t0: M.z17, fade: 1.0, fx: ['fog'], cam: [full(0)] },                                                // 回到窗前
     { n: 'H10b', img: 'r04', t0: M.z17b, fade: 0,                                                                                // 退回书页（序幕 P12 反过来走）
-      over: [{ img: 'n3wp', box: PAGE }, { img: 'n3w', box: PAGE, op: function (t, c) { return ss(2.1, 3.0, c[2]); } }],
+      over: [{ chart: [0.7, 0, 0, 0.7, -33.2, 117] }, { img: 'n3wp', box: PAGE }, { img: 'n3w', box: PAGE, op: function (t, c) { return ss(2.1, 3.0, c[2]); } }],
       cam: [[M.z17b, 1118, 387.5, 3.2154], full(M.z17c)] },
-    { n: 'H11a', img: 'r11', t0: M.z18, fade: 0.8, over: [{ img: 'pgs', mat: [173 / W, 47 / W, -35 / H, 94 / H, 941, 197] }], cam: SHD },   // 肩后：她读到这里
+    { n: 'H11a', img: 'r11', t0: M.z18, fade: 0.8, over: [{ chart: [0.1966, 0.0739, -0.0914, 0.189, 693.3, 100.5], thick: 2.2 }, { img: 'pgs', mat: [173 / W, 47 / W, -35 / H, 94 / H, 941, 197] }], cam: SHD },   // 肩后：她读到这里
     { n: 'H11b', img: 'm04', t0: M.z18b, fade: 0.4, cam: SHD },                                                                  // 合上书
     { n: 'H12a', img: 'e02', t0: M.z19, fade: 0.6, cam: [full(M.z19), [M.z19b + 0.4, 836, 440, 1.05]] },                         // 仰望
     { n: 'H12b', img: 'm05', t0: M.z19b, fade: 0.8, cam: [full(M.z19b), [TL.dur, 836, 440, 1.03]] }                              // 山谷；片名
@@ -168,6 +169,7 @@
       s.cg = el('g', {}, s.g);
       if (s.img) pic(s.cg, s.img);
       (s.over || []).forEach(function (o) {
+        if (o.chart) { o.e = chart(s.cg, null, 1); o.e.setAttribute('transform', 'matrix(' + o.chart.join(',') + ')'); o.e.setAttribute('opacity', o.thick ? 0.95 : 0.82); if (o.thick) [].forEach.call(o.e.childNodes, function (c) { var w = c.getAttribute('stroke-width'); if (w) c.setAttribute('stroke-width', w * o.thick); }); return; }   // 左页上的星图（Lucia 2027-01-02 定）
         o.e = pic(s.cg, o.img);
         if (o.box) { o.e.setAttribute('x', o.box[0]); o.e.setAttribute('y', o.box[1]); o.e.setAttribute('width', o.box[2]); o.e.setAttribute('height', o.box[3]); }
         if (o.mat) o.e.setAttribute('transform', 'matrix(' + o.mat.map(function (v) { return Math.round(v * 1e6) / 1e6; }).join(',') + ')');
