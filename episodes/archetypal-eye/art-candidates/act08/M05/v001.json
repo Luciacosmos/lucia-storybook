@@ -48,7 +48,7 @@
  ],
  "created": "2027-01-02T15:51:56Z",
  "call_id": "20270102T155156Z-d0a9c7",
- "status": "review",
+ "status": "adopted",
  "notes": [],
  "request_id": "req_ee25e92f26804888a6234144bcaaf3c0",
  "usage": {
@@ -130,5 +130,22 @@
   "mode": "RGB",
   "format": "PNG",
   "nonopaque": 0
+ },
+ "reviews": [
+  {
+   "at": "2027-01-02T16:18:17Z",
+   "by": "Lucia",
+   "status": "approved",
+   "note": "2027-01-02 会话里：我问 M05 用不用，她回「1，可以」"
+  }
+ ],
+ "adopted": {
+  "at": "2027-01-02T16:18:18Z",
+  "by": "Lucia",
+  "version": "v001",
+  "to": "episodes/archetypal-eye/images/M05.png",
+  "sha256": "23ded75b31f0e2d9a39bc45fc9d7a2ff5dba342efed3ea13ca7ae1fbddea30b6",
+  "replaced_old_kept_as": null,
+  "note": ""
  }
 }

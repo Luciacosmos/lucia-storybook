@@ -160,3 +160,9 @@ F08 已由单次并置改为两组 依次出现的静态对照：N27／N28-old �
 [分镜](../storyboard-act07.md) · [要图单](../art-requests/act07.md) · [检查报告](../storyboard-act07-check.md)
 
 三份 1672×941 RGB PNG。以 [32-window.png](32-window.png) 为底，[32-reflection.png](32-reflection.png) 黑底滤色，肩部至 y800 淡尽。眼位约 (1130,320)，脸偏侧面，发髻比初拟范围更靠右，未碰右框。邻家暖窗约 (575,452)。远楼有小于10像素的点光，辨认主要靠近处的暖窗与街灯。[32-ref.png](32-ref.png) 为静留参考，每通道取 round(底 + (255−底) × 倒影 × 0.8 / 255)。同步推近时两层共用同一变换。请复验三态、25 衔接、手机横屏和收圆。未做动画。
+
+## 第八幕｜M05 山坡远景（合书）· Lucia 2027-01-02 通过
+
+[分镜](../storyboard-act08.md) · [要图单](../art-requests/act08.md) · [候选记录](../art-candidates/act08/M05/v001.json)
+
+- **M05｜[M05.png](M05.png)** 1672×941 RGB PNG。以第一集尾帧 R01（`ep01-destiny/images/act07-red-shawl/03.png`）为底，由 Claude Code 调 GPT Image 接口（gpt-image-2.6-sunburst，medium）局部修改一次后合成：膝上的绘本合拢，暖棕封面、无字，右侧一线浅色书口，手仍从下面托着。只改了书和手指轮廓的多边形（实际变化 x 550–629、y 632–698，3900 像素），**区域外与 R01 逐像素相同**，可以和序幕 P01 交替使用。原左页位置补出的远山比周围略亮，放大 6 倍才看得出一条淡边。合拢的书约在 x 563–624、y 648–690；M04 的封面颜色照它。
