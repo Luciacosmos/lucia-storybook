@@ -22,11 +22,11 @@ center(d, y, '命运真的可以被', f(76), INK); y += 100
 center(d, y, '计算和预测吗？', f(76), INK); y += 128
 d.line((W/2 - 60, y, W/2 + 60, y), fill=GOLD, width=3); y += 40
 qx = (W - QS) // 2; d.rounded_rectangle((qx - 22, y - 22, qx + QS + 22, y + QS + 22), 18, fill='#FFFFFF', outline=GOLD, width=3); im.paste(qr, (qx, y)); y += QS + 56
-center(d, y, '扫码观看 · 绘本动画 · 约 23 分钟', f(40), INK); y += 64
+center(d, y, '扫码观看 · 绘本动画 · 约 21 分钟', f(40), INK); y += 64
 center(d, y, '请打开声音，把手机横过来看', f(34), SOFT)
 im.save(os.path.join(OUT, 'qr-poster.png')); print(im.size)
 # 只有二维码和两行字的小卡片（贴在别处用）
 C = Image.new('RGB', (700, 860), PAPER); d = ImageDraw.Draw(C); W = 700
 center(d, 36, '命运真的可以被计算和预测吗？', f(40), INK)
-C.paste(qr, (100, 112)); center(d, 640, '占星世界观 · 第一集 · 绘本动画', f(32), GOLD); center(d, 700, '扫码观看，把手机横过来', f(32), INK); center(d, 760, '约 23 分钟 · 有旁白和字幕', f(28), SOFT)
+C.paste(qr, (100, 112)); center(d, 640, '占星世界观 · 第一集 · 绘本动画', f(32), GOLD); center(d, 700, '扫码观看，把手机横过来', f(32), INK); center(d, 760, '约 21 分钟 · 有旁白和字幕', f(28), SOFT)
 C.save(os.path.join(OUT, 'qr-card.png'))
