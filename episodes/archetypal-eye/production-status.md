@@ -14,7 +14,7 @@
 | 05 | 让我们再看一遍 | 原第五、六、七幕 | [分镜](storyboard-act05.md) 与 [要图单](art-requests/act05.md) 已按决定同步；N26 已[验收通过](storyboard-act05-art-check.md)，原画齐备，[试片已交](preview/act05/README.md)，待 Lucia 审看 |
 | 06 | 从万千事物中，感受原型 | 原第八、九幕 | [分镜](storyboard-act06.md)、[要图单](art-requests/act06.md)；六张原画[全部验收通过](storyboard-act06-art-check.md)；[试片已交](preview/act06/README.md)，并接成[序幕到第六幕](preview/act00-06/README.md)一段，待 Lucia 审看 |
 | 07 | 打开她的星图 | 原第十、十一幕 | [分镜](storyboard-act07.md)、[要图单](art-requests/act07.md) 已交，已按 Lucia 确认方案修订；N32 三张[验收通过](storyboard-act07-art-check.md)；[试片已交](preview/act07/README.md)，并接成[序幕到第七幕](preview/act00-07/README.md)一段，待 Lucia 审看 |
-| 08 | 合上星图 | 原第十二幕 | [分镜](storyboard-act08.md)与[要图单](art-requests/act08.md)草稿已交，待静帧检查 |
+| 08 | 合上星图 | 原第十二幕 | [分镜](storyboard-act08.md)与[要图单](art-requests/act08.md)草稿已交；[制作检查](storyboard-act08-check.md)已交，待 Lucia 定三件 |
 
 第四幕原画结论以 [复验报告第十四节](storyboard-act04-art-check.md) 为准（d71017d）；25.png 头部与倒影复修通过，框外差异为 0。
 
