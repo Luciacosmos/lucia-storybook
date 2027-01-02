@@ -13,7 +13,7 @@
 | 04 | 一本空白的计划手册 | 第四幕 | 七张原画全部定稿；动画按 Lucia 指示另行启动 |
 | 05 | 让我们再看一遍 | 原第五、六、七幕 | [分镜](storyboard-act05.md) 与 [要图单](art-requests/act05.md) 已按决定同步；N26 已[验收通过](storyboard-act05-art-check.md)，原画齐备，[试片已交](preview/act05/README.md)，待 Lucia 审看 |
 | 06 | 从万千事物中，感受原型 | 原第八、九幕 | [分镜](storyboard-act06.md)、[要图单](art-requests/act06.md)；六张原画[全部验收通过](storyboard-act06-art-check.md)；[试片已交](preview/act06/README.md)，并接成[序幕到第六幕](preview/act00-06/README.md)一段，待 Lucia 审看 |
-| 07 | 打开她的星图 | 原第十、十一幕 | [分镜初稿](storyboard-act07.md)、[要图单](art-requests/act07.md) 已交，已按 Lucia 确认方案修订，N32 一组待画，先静态检查 |
+| 07 | 打开她的星图 | 原第十、十一幕 | [分镜](storyboard-act07.md)、[要图单](art-requests/act07.md) 已交，已按 Lucia 确认方案修订，N32 三份 PNG 已交待复验 |
 | 08 | 合上星图 | 原第十二幕 | 待规划 |
 
 第四幕原画结论以 [复验报告第十四节](storyboard-act04-art-check.md) 为准（d71017d）；25.png 头部与倒影复修通过，框外差异为 0。
@@ -49,7 +49,7 @@
 
 旁白范围：原第十幕「打开她的星图」、原第十一幕「心灵与世界」。全文和原录音章节号不变。
 
-- [第七幕分镜](storyboard-act07.md) 与 [要图单](art-requests/act07.md) 已按 Lucia 确认方案修订。12 镜，复用 10 张本集原画，新增 N32 夜窗一组，拟交窗外底图和透明倒影两份同源素材，尚未绘制。
+- [第七幕分镜](storyboard-act07.md) 与 [要图单](art-requests/act07.md) 已按 Lucia 确认方案修订。12 镜，复用 10 张本集原画，新增 N32 夜窗一组，已交窗外底图、黑底倒影和滤色参考。
 - F19 双符号进入简化星图，以 90° 中心角说明四分。G04 穿过图心进入走廊，G05–G08 两枚符号持续同在。G08 组织图到走廊、童年归家到长椅、满页到空白，三格依次变化。
 - G11–G12 从倒影转向灯火，最后两者同时可辨。第七幕停在夜窗。第八幕从同一帧收回圆窗，合上星图后再回晨雾。
-- 下一步先由 Claude Code 按修订稿做静态检查，N32 用 25 试构图。重点查星图和圆孔、三联画四态、手机横屏与录音节奏。检查后再交 N32 原画。暂不做动画。
+- [检查报告](storyboard-act07-check.md)第二至六、十节已同步。Lucia 补充确认双符号保持稳定，夜窗两层同步推近。下一步复验 [N32](images/32-ref.png) 三态及前后衔接，暂不做动画。
