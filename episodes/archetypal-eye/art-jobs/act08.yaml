@@ -1,0 +1,58 @@
+# 《通过星图，重新观看生命》第八幕「合上星图」｜接口试画任务清单
+# 格式说明见 tools/art_pipeline/README.md。这份清单由人写，程序只读不改；运行状态记在 art-candidates/act08/<图号>/job.json。
+# 依据：art-requests/act08.md（e2885e1）第三节「M05」「M05 单张试画」「验收与费用」，以及 storyboard-act08-check.md 第七节。
+# 坐标是 1672×941 原画像素。本轮只试 M05 一张、调一次；N33、M04 不在这里。
+episode: archetypal-eye
+act: act08
+title: 第八幕 · 合上星图（接口试画）
+
+defaults:
+  model: gpt-image-2.6-sunburst
+  quality: medium
+  complexity: high
+  output: {width: 1672, height: 941, format: png}
+  max_calls: 2
+
+jobs:
+  - id: M05
+    shot: H12、H13
+    type: edit
+    title: 山坡远景：膝上的绘本合上了
+    status: pending
+    adopt_as: images/M05.png
+    narration: 然而，当我们观看生命的方式发生变化时，我们所经验到的世界，或许已经开始悄然改变了。／通过星图，重新观看生命。
+    brief: |
+      母图是第一集尾帧 R01（ep01-destiny/images/act07-red-shawl/03.png）。只改膝上那本摊开的绘本（x 553–624、y 636–684）
+      和托着它的手指：左半本向右合上，书落在原来右半本的位置；封面朴素暖棕、无字，留一线浅色书口；
+      不再有两页亮纸和星图的圆。人物、披肩、草坡、树苗、星空、河谷灯火都不动。
+      允许修改的区域是照书和手指轮廓画的多边形，全部在 x 520–660、y 610–710 以内；区域外由程序贴回母图，逐像素不变。
+    base: ../ep01-destiny/images/act07-red-shawl/03.png
+    pad: 96                 # 取块 272×272（约 x 453–725、y 528–800），带上她的头、披肩、膝和树苗；放大 4 倍成 1088×1088 送接口
+    feather: 2              # 区域很小，软边只收 2 像素
+    region:
+      - polygon: [[550, 635], [574, 632], [602, 641], [628, 648], [628, 664], [612, 690], [600, 697], [566, 697], [560, 678], [552, 664]]
+    scene: |
+      This is an enlarged detail of a wide night landscape: a woman in a red shawl sits on a grassy hillside, seen from
+      behind and to the side, looking up at the stars. In the original she holds an OPEN picture book on her lap, with
+      two bright cream pages and a small circular diagram on the right-hand page.
+      Repaint only the book and the fingers holding it so that the book is now CLOSED: the left half has been folded
+      over to the right, and the closed book rests flat on her lap exactly where the right-hand half of the open book
+      was. We see its plain warm-brown cover from above and slightly from the side, in the same perspective as before,
+      with a thin line of pale cream page-edges along the near/right side. Her hand still supports the book from
+      underneath at the lower edge, fingers relaxed, just as before.
+      Where the raised left-hand page used to be, continue what lies behind it: the dark blue-green hills in the
+      distance and the edge of her blue dress.
+    composition: |
+      The closed book is small and stays inside the editable area with a margin: about the same footprint as the old
+      right-hand page (roughly the centre-right part of the editable area), not larger. Keep the same tilt of the book
+      and the same position of the supporting hand.
+    continuity: |
+      Same fine woodcut-like line work, same paper grain, same night-time palette as the surrounding picture. The cover
+      is a muted warm brown (like old cloth or leather), clearly darker than the former cream pages but still readable
+      against the dark blue dress; the page-edge line is pale cream. No highlights brighter than the red shawl.
+    avoid:
+      - Any open pages, bright cream double-page spread, or circular diagram / star chart on the book.
+      - Any text, title, letters, symbols or decoration on the cover.
+      - Changing the red shawl, its fringe, her dress, her posture, the young plant or the grass.
+      - A second book, or a book larger than the old one.
+      - A glowing or very bright book.

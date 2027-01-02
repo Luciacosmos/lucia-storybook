@@ -1,0 +1,134 @@
+{
+ "version": "v001",
+ "job": "M05",
+ "act": "act08",
+ "episode": "archetypal-eye",
+ "shot": "H12、H13",
+ "type": "edit",
+ "mock": false,
+ "fingerprint": "9a4e49740681bedfe15ba98c913ced95ee1828e4f644c2f2b40d79b811915eaa",
+ "params": {
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "medium",
+  "complexity": "high",
+  "api_size": null,
+  "output": {
+   "width": 1672,
+   "height": 941,
+   "format": "png"
+  },
+  "type": "edit"
+ },
+ "request": {
+  "kind": "images.edit",
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1088x1088",
+  "quality": "medium",
+  "complexity": "high",
+  "n": 1,
+  "images": [
+   {
+    "name": "base-crop.png",
+    "from": "../ep01-destiny/images/act07-red-shawl/03.png",
+    "bytes": 1325225
+   }
+  ],
+  "mask_bytes": 1488691,
+  "prompt_chars": 4191
+ },
+ "refs": [
+  {
+   "n": 1,
+   "path": "../ep01-destiny/images/act07-red-shawl/03.png",
+   "role": "base",
+   "sha256": "7fc5d7b70585a46426ceefdee4d276b070869908a087be675a51e472757bc892",
+   "take": "the whole picture",
+   "ignore": ""
+  }
+ ],
+ "created": "2027-01-02T15:51:56Z",
+ "call_id": "20270102T155156Z-d0a9c7",
+ "status": "review",
+ "notes": [],
+ "request_id": "req_ee25e92f26804888a6234144bcaaf3c0",
+ "usage": {
+  "input_tokens": 2090,
+  "output_tokens": 1515,
+  "total_tokens": 3605,
+  "input_tokens_details": {
+   "text_tokens": 934,
+   "image_tokens": 1156
+  }
+ },
+ "usd_estimate": 0.0594,
+ "usd_if_real": null,
+ "elapsed_s": 25.6,
+ "raw": {
+  "width": 1088,
+  "height": 1088,
+  "mode": "RGBA",
+  "bytes": 2329016,
+  "sha256": "30df1fd8c5b78e964f5f703d4c7766001103add51327d72249a1c2c65bbc877e",
+  "problems": [],
+  "file": "v001.raw.png"
+ },
+ "edit": {
+  "outside_diff_pixels": 0,
+  "changed_pixels": 3900,
+  "changed_bbox": [
+   550,
+   632,
+   629,
+   698
+  ],
+  "region_pixels": 3944,
+  "region_bbox": [
+   550,
+   632,
+   629,
+   698
+  ],
+  "max_diff": 243,
+  "problems": [],
+  "ok": true,
+  "plan": {
+   "box": [
+    454,
+    529,
+    272,
+    272
+   ],
+   "k": 4,
+   "api_size": [
+    1088,
+    1088
+   ],
+   "bbox": [
+    550,
+    632,
+    629,
+    698
+   ]
+  },
+  "feather": 2,
+  "base": "../ep01-destiny/images/act07-red-shawl/03.png",
+  "base_sha256": "7fc5d7b70585a46426ceefdee4d276b070869908a087be675a51e472757bc892",
+  "files": {
+   "mask": "v001.mask.png",
+   "diff": "v001.diff.png",
+   "zoom": "v001.zoom.jpg"
+  }
+ },
+ "file": "v001.png",
+ "tech": {
+  "ok": true,
+  "problems": [],
+  "bytes": 2766125,
+  "sha256": "23ded75b31f0e2d9a39bc45fc9d7a2ff5dba342efed3ea13ca7ae1fbddea30b6",
+  "width": 1672,
+  "height": 941,
+  "mode": "RGB",
+  "format": "PNG",
+  "nonopaque": 0
+ }
+}

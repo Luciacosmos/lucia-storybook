@@ -16,3 +16,17 @@ authorizations:
     max_usd: 1.00               # 本工具记账的上限（按接口返回的用量估算，不等于账单）；OpenAI 项目每月硬上限也是 1 美元
     stop_if_one_call_over_usd: 0.30
     expires: 2027-01-31
+  - id: act08-m05-trial-1
+    status: approved
+    approved_by: Lucia
+    approved_on: 2027-01-02
+    reference: Lucia 2027-01-02 贴来任务单要求用 GPT Image API 试画 M05 一张；我在会话里问额度，她选了「批最多 2 次」（第一张有明显问题就改提示词再画一次，合计不超过 0.30 美元，单次超过 0.30 美元就停下来报告）。花钱的事 Lucia 或 Jim 一人明确同意即可（Jim 2026-12-28 定），事后告诉 Jim。
+    acts: [act08]
+    jobs: [M05]
+    models: [gpt-image-2.6-sunburst]
+    qualities: [medium]
+    max_calls: 2
+    max_calls_per_job: 2
+    max_usd: 0.30
+    stop_if_one_call_over_usd: 0.30
+    expires: 2027-01-31
