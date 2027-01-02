@@ -6,6 +6,8 @@
 
 旁白：to-seat/tts/2027-01-01-storybook-archetypal-eye-act10、act11 两个目录共 16 句（家里 Qwen3-TTS），
 接成一个时间表：第 1–9 句是原第十幕，10–16 是原第十一幕。录音一字没动，不变速，没有加静音（停顿都加在句与句之间）。
+2027-01-02 旁白局部修订（Lucia 定，见 production-status.md）：第 8、13、14 句换成重配的录音（…-fix1 目录），句数不变。
+哪一句用哪个录音文件写在 narration/act10.json、act11.json 里（有 src 的用 src，没有的用原目录里同名的 wav）。修订前的版本留在 ../act07-v1/。
 出：audio/mix.mp3、audio/voice.mp3（网址加 ?amb=0 用它）、js/timeline.js、img/*、font/kai-subset.woff2。
 原画文件本身不改。img/ 里前面几幕用过的图从它们的 img/ 原样拷来（同一个文件，接成一段时不重复），所以先要在
 ../act02/ 到 ../act06/ 里各跑过 build。这里新出的：e09m（组织图，第二、三层之间的连线洇开）、n16s（岔路口，远处柔化）、
@@ -21,7 +23,8 @@ EP = OUT.parent.parent
 FONT = Path.home() / '.local/share/fonts/LXGWWenKai-Regular.ttf'
 TTSROOT = Path('/srv/lucia-exchange/to-seat/tts')
 PARTS = [('10', 9, '第十幕'), ('11', 7, '第十一幕')]      # 原文稿的两幕：目录号、句数、文稿里的标题
-SRC = [(a, k + 1) for a, n, _ in PARTS for k in range(n)]                       # 第 i 句 → （哪个目录，第几个 wav）
+NARR = [(a, q) for a, _, _ in PARTS for q in json.loads((EP / f'narration/act{a}.json').read_text(encoding='utf-8'))]
+SRC = [TTSROOT / q['src'] if 'src' in q else TTSROOT / f'2027-01-01-storybook-archetypal-eye-act{a}' / f'{q["id"]}.wav' for a, q in NARR]   # 第 i 句 → 录音文件
 N = 16
 OVER = 0.7                      # 接在第六幕后面时，这一幕的开头和第六幕结尾（暖纸上的两枚符号）重叠这么多秒（../act00-07/ 用）
 LABELS = '本命土星她出生时行进海王星现在的天空故事示意四分90°'          # 星图上的字（字体子集要带上）
@@ -35,20 +38,20 @@ CUES = [
     "一个曾经有着/明确分工与层级的组织，|它原有的界限正在变得模糊。",
     "一个曾经为整个家庭/指引方向的人，|如今却渐渐失去了/辨认方向的能力。",
     "一个曾经对未来/有着清晰规划的女人，|她内心深处的确定感，|也在一点一点地消退。",
-    "海王星与土星之间的原型张力，|就这样以不同的面貌，|出现在了她生命中的不同角落。",
+    "土星与海王星所象征的/两种力量之间的张力，|就这样以不同的面貌，|出现在了她生命中的不同角落。",
     "仿佛同一段旋律，|经过不同的乐器，|在不同的音域里，|奏出了各自的声音。",
     "这里，|还有一个十分耐人寻味的现象。",
     "我们通常会将一个人的/迷茫、困惑，|以及她对未来的种种感受，|称为她的内在世界。",
     "而一家公司的重组、|一位老人的衰老，|则属于她所生活的外在世界。",
-    "然而，|当我们透过原型/去观看这段生命经验时，|却发现，同一种原型动力，|既呈现于她的心灵深处，|也呈现于她所置身的/现实环境之中。",
-    "那么，|这些原型究竟属于我们的心灵，|还是属于我们所生活的世界呢？",
+    "然而，|当我们透过星图/重新观看这段生命经验时，|却发现，行星所象征的/某些性质与动力，|既呈现于她的心灵深处，|也呈现于她所置身的/现实环境之中。",
+    "那么，|行星所象征的这些力量，|究竟属于我们的心灵，|还是属于我们所生活的世界呢？",
     "又或者，|我们的心灵与这个世界之间，|存在着某种比我们/平日所意识到的，|更为深刻的联系？",
     "这是一个值得我们/在今后慢慢探索的问题。",
 ]
 STRETCH = {}
 # 句中切点（秒，从这一句录音开头算）：手写的都取在录音自己的停顿正中；None = 让程序找最近的停顿
 CUTS = [[], [3.62, 6.04, 9.19], [1.87], [None], [4.29], [3.76], [4.11, 6.48], [None, None], [2.20, 3.95, 5.53], [None],
-        [None, None], [2.37, 4.09], [1.08, 4.98, 8.10, 10.51], [None, None], [None, None, None], []]
+        [None, None], [2.37, 4.09], [None, None, None, None], [None, None, None], [None, None, None], []]
 HIDE = {}
 LEAD = 0.8                      # 开头：第六幕末帧的暖纸和两枚符号，原样停住
 GAP = 1.0
@@ -88,7 +91,7 @@ def script_lines():
 
 
 def timing():
-    lines = [q['subtitle'] for a, _, _ in PARTS for q in json.loads((EP / f'narration/act{a}.json').read_text(encoding='utf-8'))]
+    lines = [q['subtitle'] for _, q in NARR]
     assert len(lines) == N == len(CUES), len(lines)
     assert ''.join(lines) == ''.join(script_lines()), '朗读稿和文稿不一致'
     for i, (l, c) in enumerate(zip(lines, CUES)):
@@ -102,7 +105,7 @@ def timing():
         parts = CUES[i].split('|')
         n_ch = [len(x.replace('/', '')) for x in parts]
         p = v0 / f'n{i+1:02d}.wav'
-        src = TTSROOT / f'2027-01-01-storybook-archetypal-eye-act{SRC[i][0]}' / f'n{SRC[i][1]:02d}.wav'
+        src = SRC[i]
         if i + 1 in STRETCH: stretch(src, p, STRETCH[i + 1])
         else: shutil.copyfile(src, p)
         with wave.open(str(p)) as w: d = w.getnframes() / w.getframerate()
@@ -151,9 +154,9 @@ def marks(shots, dur):
         'h10': L(10)['s0'] - 1.0, 'h10f': L(10)['s1'] - 0.2,                           # 右格放大；铺满
         'h11': L(11)['s0'] - 0.3, 'h11b': L(11)['s0'] + 2.9,                           # 灯下的她；望着窗外的侧脸
         'h12': L(12)['s0'] - 1.0, 'h12b': C(12, 1) - 0.1,                              # 空办公室；父亲和女儿
-        'h13': L(13)['s0'] - 0.9, 'h13x': L(13)['n0'] + 6.65,                          # 回到窗前；叠入夜窗（中点）
-        'h13b': L(13)['n0'] + 11.5,                                                   # 「现实环境」：转向窗外的灯火（中点）
-        'h14a': C(14, 1) + 0.8, 'h14b': C(14, 2) + 0.8,                                # 「属于我们的心灵」；「属于世界」
+        'h13': L(13)['s0'] - 0.9, 'h13x': C(13, 3) - 1.45,                             # 回到窗前；叠入夜窗（中点；「心灵深处」开口前叠完）
+        'h13b': C(13, 4) + 1.0,                                                       # 「现实环境」：转向窗外的灯火（中点）
+        'h14a': C(14, 2) - 0.5, 'h14b': C(14, 3) + 0.8,                                # 「属于我们的心灵」；「属于世界」
         'h15': C(15, 1) + 1.6,                                                        # 两层同时可辨（中点）
     }
     M = {k: round(v, 2) for k, v in M.items()}

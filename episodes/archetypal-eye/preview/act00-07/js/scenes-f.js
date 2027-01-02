@@ -1,6 +1,6 @@
 /* build 从 ../act06/js/scenes.js 拷来的，别改这里 */
 window.TIMELINE = window.TL_PARTS[5];
-/* 《通过星图，重新观看生命》第六幕「从万千事物中，感受原型」（原文稿第八、九幕）　整幕试片
+/* 《通过星图，重新观看生命》第六幕「从万千事物中感受星体的象征意义」（原文稿第八、九幕）　整幕试片
    原画原样使用（听音乐那张推近时换成窗外柔化过的 n31b；童年的街 sp 是第三幕处理过的那一版）。
    镜头只做推拉、平移和叠化，放大不超过 1.5 倍。换画和动作的时刻在 build/build.py 的 marks() 里（js/timeline.js 的 marks）。
    程序加上去的：山间的薄雾、两幅并置（F08，两组）、灯的呼吸光、回忆的暖色纸边、
@@ -72,7 +72,7 @@ window.TIMELINE = window.TL_PARTS[5];
   };
 
   var KEEP = [full(M.f03 + 0.3), view(L(3).s0 + 3.2, 260, 40, 1.3)];                   // 守灯人：青年、老年同一套镜头，在 1.3 倍上叠化
-  var MUS = [full(M.f18p), view(L(17).s1 + 0.3, 450, 0, 1.37)];                        // 听音乐：全幅 → 推近，唱臂和她同框
+  var MUS = [full(M.f18p), view(L(16).s1 + 0.3, 450, 0, 1.37)];                        // 听音乐：全幅 → 推近，唱臂和她同框
   var SHOTS = [
     { n: 'F01a', img: 'd6b', t0: 0, fade: 0, cam: [view(0, 0, 105, 1.5)] },                                                    // 第五幕末帧：空白的纸页，停住
     { n: 'F01b', img: 'n27', t0: M.f01b, fade: 2.4, cam: [view(L(2).s0 + 0.6, 0, 85, 1.5), full(L(2).s1 + 0.5)] },             // 纸页化成石桥的石纹；退开，看见整座桥和河
@@ -85,7 +85,7 @@ window.TIMELINE = window.TL_PARTS[5];
     { n: 'F07b', img: 'e09', t0: M.f07b, fade: 0.7, cam: [view(M.f07b, 330, 40, 1.3)] },                                       // 人类社会中的制度
     { n: 'F07c', img: 'n25', t0: M.f07c, fade: 0.7, cam: [view(M.f07c, 530, 0, 1.44), view(M.f08, 557, 0, 1.5)] },             // 内心深处的感受
     { n: 'F08', img: 'pp', t0: M.f08, fade: 1.4, fx: ['duo'], cam: [full(0)] },                                                // 两幅并置，两组
-    { n: 'F09', img: 'mt', t0: M.f09m, fade: 0, fx: ['mfog'], cam: [view(M.f09u, 557, 290, 1.5), view(L(10).s0 + 1.6, 557, 35, 1.5)] },   // 同一片山谷满幅；抬头看银河
+    { n: 'F09', img: 'mt', t0: M.f09m, fade: 0, fx: ['mfog'], cam: [view(M.f09u, 557, 290, 1.5), view(M.f09e, 557, 35, 1.5)] },   // 同一片山谷满幅；抬头看银河
     { n: 'F09p', img: 'n29', t0: M.f09p, fade: 2.0, cam: [full(0)] },                                                          // 两颗行星
     { n: 'SKY', img: 'sky', t0: M.pf + 0.65, fade: 1.3, cam: [full(0)] },                                                      // 行星淡进夜空
     { n: 'F12', img: 'pp', t0: M.pap, fade: 1.6, cam: [full(0)] },                                                             // 夜空化成暖纸
