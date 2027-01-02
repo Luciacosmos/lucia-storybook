@@ -187,14 +187,21 @@ def art():
     save(Image.fromarray(np.clip(np.tile(t, (4, 7, 1))[:941, :1672], 0, 255).astype(np.uint8)), 'pp')
     # n31b：听音乐那张，窗玻璃里的夜景柔化、压暗（Lucia 定的甲：石拱桥退成一片灯光和水色）。窗框、窗帘、音箱、唱机盖、人都不动
     a = np.asarray(pics['n31']).astype(float)
-    m = np.zeros((941, 1672)); m[0:443, 548:1100] = 1
-    m[58:102, :] = 0; m[:, 668:716] = 0; m[:, 960:990] = 0                       # 横竖窗框
-    m[345:, :612] = 0; m[411:, 612:795] = 0                                       # 唱机盖、右音箱
-    side = np.zeros_like(m, bool); side[:, :585] = True; side[:, 1078:] = True     # 两侧贴着窗帘的地方：只取偏蓝的（夜色），窗帘是米色
-    m[side & ~(a[:, :, 2] >= a[:, :, 0] - 6)] = 0
-    mk = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(3))
-    soft = pics['n31'].filter(ImageFilter.GaussianBlur(7)); s = np.asarray(soft).astype(float)
+    from PIL import ImageDraw
+    mi = Image.new('L', (1672, 941), 0); d = ImageDraw.Draw(mi)
+    d.polygon([(571, 0), (569, 60), (563, 110), (556, 200), (541, 267), (531, 343), (531, 424), (612, 424), (612, 414), (795, 414), (795, 437), (1103, 437), (1102, 380), (1099, 200), (1094, 100), (1092, 0)], fill=255)   # 玻璃：两侧沿着窗帘的边，下边沿着窗台和右音箱的顶
+    d.polygon([(540, 55), (668, 58), (1100, 86), (1100, 110), (668, 83), (540, 82)], fill=0)                              # 横窗框（是斜的）
+    d.rectangle([666, 0, 716, 445], fill=0); d.rectangle([962, 0, 984, 445], fill=0)                                      # 两根竖窗框
+    d.polygon([(520, 343), (592, 343), (614, 372), (588, 445), (520, 445)], fill=0)                                       # 唱机盖
+    d.polygon([(996, 445), (1000, 434), (1009, 416), (1022, 400), (1039, 388), (1058, 381), (1078, 377), (1100, 374), (1100, 445)], fill=0)   # 椅背的左上角
+    m = np.asarray(mi).astype(float) / 255
+    mh = Image.fromarray((m * 255).astype(np.uint8))
+    # 只拿玻璃里的颜色来柔化（窗框、椅子的颜色不会渗进来）
+    num = np.asarray(Image.fromarray((a * m[:, :, None]).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7))).astype(float)
+    den = np.asarray(mh.filter(ImageFilter.GaussianBlur(7))).astype(float)[:, :, None] / 255
+    s = num / np.maximum(den, 0.02)
     g = s.mean(2, keepdims=True); s = (g + (s - g) * 0.8) * 0.74                   # 降一点饱和、压暗
+    mk = mh.filter(ImageFilter.GaussianBlur(1.2))
     out = Image.composite(Image.fromarray(np.clip(s, 0, 255).astype(np.uint8)), pics['n31'], mk)
     save(out, 'n31b')
 

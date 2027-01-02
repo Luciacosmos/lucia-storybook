@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var SB = window.SB, el = SB.el, ss = SB.ss, clamp = SB.clamp, tf = SB.tf, f1 = SB.f1, show = SB.show, lerp = SB.lerp;
-  var TL = window.TIMELINE, M = TL.marks, W = 1672, H = 941, K = 1920 / W, G = {}, V = '?v=1';
+  var TL = window.TIMELINE, M = TL.marks, W = 1672, H = 941, K = 1920 / W, G = {}, V = '?v=2';
   function L(k) { return TL.shots[k - 1]; }
   function C(k, j) { return TL.shots[k - 1].cues[j].t0; }
   function full(t) { return [t, 836, 470.5, 1.0]; }
