@@ -1,9 +1,35 @@
 {
- "status": "review",
+ "status": "adopted",
  "versions": {
   "v001": "review",
-  "v002": "review"
+  "v002": "adopted"
  },
- "adopted": null,
- "history": []
+ "adopted": {
+  "at": "2027-01-02T16:33:03Z",
+  "by": "Lucia",
+  "version": "v002",
+  "to": "episodes/archetypal-eye/images/33.png",
+  "sha256": "fbc2d73bc0509ffdbc0d99b671cbb187b7f2a9d9f909b4c5d8063a4a3db31c8b",
+  "replaced_old_kept_as": null,
+  "note": ""
+ },
+ "history": [
+  {
+   "at": "2027-01-02T16:33:02Z",
+   "by": "Lucia",
+   "version": "v002",
+   "status": "approved",
+   "note": "2027-01-02 会话里：我问 N33 用不用陶瓶画版，她回「1，可以画的不错」"
+  },
+  {
+   "at": "2027-01-02T16:33:03Z",
+   "by": "Lucia",
+   "version": "v002",
+   "to": "episodes/archetypal-eye/images/33.png",
+   "sha256": "fbc2d73bc0509ffdbc0d99b671cbb187b7f2a9d9f909b4c5d8063a4a3db31c8b",
+   "replaced_old_kept_as": null,
+   "note": "",
+   "status": "adopted"
+  }
+ ]
 }

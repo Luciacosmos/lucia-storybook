@@ -48,7 +48,7 @@
  ],
  "created": "2027-01-02T16:23:51Z",
  "call_id": "20270102T162351Z-6cf86a",
- "status": "review",
+ "status": "adopted",
  "notes": [],
  "request_id": "req_44b9a556c35546428f8617737a0aa060",
  "usage": {
@@ -130,5 +130,22 @@
   "mode": "RGB",
   "format": "PNG",
   "nonopaque": 0
+ },
+ "reviews": [
+  {
+   "at": "2027-01-02T16:33:03Z",
+   "by": "Lucia",
+   "status": "approved",
+   "note": "2027-01-02 会话里：我问 M04 用不用，她回「2，用啊」"
+  }
+ ],
+ "adopted": {
+  "at": "2027-01-02T16:33:03Z",
+  "by": "Lucia",
+  "version": "v003",
+  "to": "episodes/archetypal-eye/images/M04.png",
+  "sha256": "8f29a697f6d178540c0645be4f3caec50eb4252a754039e76d98a110e1e3b339",
+  "replaced_old_kept_as": null,
+  "note": ""
  }
 }

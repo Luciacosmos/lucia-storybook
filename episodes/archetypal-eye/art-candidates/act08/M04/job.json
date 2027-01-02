@@ -1,10 +1,36 @@
 {
- "status": "review",
+ "status": "adopted",
  "versions": {
   "v001": "review",
   "v002": "review",
-  "v003": "review"
+  "v003": "adopted"
  },
- "adopted": null,
- "history": []
+ "adopted": {
+  "at": "2027-01-02T16:33:03Z",
+  "by": "Lucia",
+  "version": "v003",
+  "to": "episodes/archetypal-eye/images/M04.png",
+  "sha256": "8f29a697f6d178540c0645be4f3caec50eb4252a754039e76d98a110e1e3b339",
+  "replaced_old_kept_as": null,
+  "note": ""
+ },
+ "history": [
+  {
+   "at": "2027-01-02T16:33:03Z",
+   "by": "Lucia",
+   "version": "v003",
+   "status": "approved",
+   "note": "2027-01-02 会话里：我问 M04 用不用，她回「2，用啊」"
+  },
+  {
+   "at": "2027-01-02T16:33:03Z",
+   "by": "Lucia",
+   "version": "v003",
+   "to": "episodes/archetypal-eye/images/M04.png",
+   "sha256": "8f29a697f6d178540c0645be4f3caec50eb4252a754039e76d98a110e1e3b339",
+   "replaced_old_kept_as": null,
+   "note": "",
+   "status": "adopted"
+  }
+ ]
 }
