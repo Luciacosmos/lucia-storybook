@@ -151,8 +151,16 @@ def main():
                     '-ar', '44100', '-ac', '2', '-c:a', 'libmp3lame', '-b:a', '128k', str(OUT / 'audio' / cfg['audio'])], check=True)
     raw.unlink()
     tl = dict(zt); tl.update({'audio': 'audio/' + cfg['audio'] + '?v=' + str(int(spoken * 100)), 'lang': 'en', 'marks': marks, 'shots': shots})
+    tl.pop('audioVoice', None)
+    if cfg.get('ambient'):                        # 中文版的环境声（相对中文版目录的 wav）：旁白 + 环境声另出一个文件，默认放它；?amb=0 只放旁白
+        mixn = cfg['audio'].replace('.mp3', '-mix.mp3')
+        subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(OUT / 'audio' / cfg['audio']), '-i', str(SRC / cfg['ambient']), '-filter_complex',
+                        '[0:a]aresample=44100[v];[1:a]aresample=44100,pan=stereo|c0=c0|c1=c0[am];[v][am]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[o]',
+                        '-map', '[o]', '-c:a', 'libmp3lame', '-b:a', '128k', str(OUT / 'audio' / mixn)], check=True)
+        tl['audioVoice'] = tl['audio']; tl['audio'] = 'audio/' + mixn + '?v=' + str(int(spoken * 100))
     if 'marks' not in zt: tl.pop('marks')
-    (OUT / 'js/timeline.js').write_text('window.TIMELINE = ' + json.dumps(tl, ensure_ascii=False, indent=1) + ';\n', encoding='utf-8')
+    (OUT / 'js/timeline.js').write_text('window.TIMELINE = ' + json.dumps(tl, ensure_ascii=False, indent=1) + ';\n' +
+        ('if (/[?&]amb=0/.test(location.search) && window.TIMELINE.audioVoice) window.TIMELINE.audio = window.TIMELINE.audioVoice;\n' if tl.get('audioVoice') else ''), encoding='utf-8')
 
     # 脚本：换字的生成，别的链接到中文版
     swaps = dict(cfg.get('swaps') or {}); swaps['engine.js'] = ENGINE + swaps.get('engine.js', [])
