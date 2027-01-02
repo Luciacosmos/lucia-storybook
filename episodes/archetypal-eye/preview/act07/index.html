@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>通过星图，重新观看生命｜第七幕</title>
+<link rel="stylesheet" href="css/player.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="stagebox">
+    <svg id="stage" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="sub"></div>
+    <button id="big" aria-label="播放">▶</button>
+  </div>
+  <div id="bar">
+    <button id="pp">播放</button>
+    <button id="re">重播</button>
+    <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="进度">
+    <span id="tm">0:00</span>
+    <button id="fs">横屏</button>
+  </div>
+  <p id="note">通过星图，重新观看生命 · <b>第七幕「打开她的星图」（整幕试片；原文稿第十、十一幕）</b>　｜　原画原样使用；简化的星图（故事示意）、圆形的窗、左上角的符号小签、三联画的并排是程序做的；组织图的连线洇开、岔路口远处的柔化、夜窗两层的合成和虚实变化也是程序做的　｜　空格键播放 / 暂停，进度条可以拖动　｜　手机上点「横屏」</p>
+</div>
+<audio id="au" preload="auto"></audio>
+<script src="js/timeline.js?v=1"></script>
+<script src="js/engine.js?v=1"></script>
+<script src="js/scenes.js?v=1"></script>
+<script src="js/boot.js?v=1"></script>
+</body>
+</html>
